@@ -184,6 +184,7 @@ describe('courses', () => {
     const english = await (await t.api.raw(path, { headers: en })).text();
     expect(english).toContain('<html lang="en">');
     expect(english).toContain('Send sign-in link');
+    expect(english).toContain('Members area');
     const german = await (await t.api.raw(path, { headers: de })).text();
     expect(german).toContain('<html lang="de">');
     expect(german).toContain('Login-Link senden');

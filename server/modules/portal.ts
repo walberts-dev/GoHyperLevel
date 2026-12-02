@@ -43,6 +43,7 @@ export interface Portal {
   loc: LocationRow;
   base: string;
   title: string;
+  usesDefaultTitle?: boolean;
   name: string;
   color: string;
   logo: string;
@@ -221,6 +222,7 @@ export const portalModule: Module = {
         loc,
         base: `/portal/${encodeURIComponent(row?.slug || loc.id)}`,
         title: s.title || `${name} – Mitgliederbereich`,
+        usesDefaultTitle: !s.title,
         name,
         color: [s.color, brand.color].find((c) => HEX.test(c ?? '')) ?? '#2563eb',
         logo: s.logo_url || brand.logo_url || loc.logo_url || '',
@@ -238,15 +240,19 @@ export const portalModule: Module = {
       return (s.startsWith(`${p.base}/c/`) || s.startsWith(`${p.base}/community`) || extra) && /^[\w\-/%.]+$/.test(s) && !s.includes('..') && !s.includes('//') ? s : '';
     };
 
+    const titleFor = (p: Portal, locale: UiLocale = 'de') =>
+      p.usesDefaultTitle ? `${p.name} – ${portalAuthTranslator(locale)('Mitgliederbereich')}` : p.title;
+
     const page = (p: Portal, opts: { title: string; body: string; member?: Member; status?: number; preview?: boolean; head?: string; scripts?: string[]; locale?: UiLocale }): RawResult => {
       const links = opts.member ? (app.services.portalHeader ?? []).map((fn: (p: Portal, m: Member) => string) => fn(p, opts.member!)).join('') : '';
       const who = opts.member
         ? `<div class="who">${links}<span class="name">${escapeHtml(opts.member.contact.first_name || opts.member.contact.email)}</span><form method="post" action="${p.base}/logout"><button class="linkbtn">Abmelden</button></form></div>`
         : '';
       const brand = p.logo ? `<img src="${escapeHtml(p.logo)}" alt="${escapeHtml(p.name)}">` : `<span class="mark">${escapeHtml(p.name.slice(0, 1).toUpperCase())}</span><span>${escapeHtml(p.name)}</span>`;
+      const title = titleFor(p, opts.locale);
       const doc = `<!doctype html>
 <html lang="${opts.locale ?? 'de'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(opts.title === p.title ? p.title : `${opts.title} · ${p.title}`)}</title>
+<title>${escapeHtml(opts.title === p.title ? title : `${opts.title} · ${title}`)}</title>
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="same-origin"><meta name="theme-color" content="${p.color}">
 ${p.favicon ? `<link rel="icon" href="${escapeHtml(p.favicon)}">` : ''}
 <style>:root{--brand:${p.color};--soft:${p.color}1f}@media (prefers-color-scheme: dark){:root{--soft:${p.color}33}}${CSS}</style>${(app.services.portalHead ?? []).map((fn: (p: Portal) => string) => fn(p)).join('')}${opts.head ?? ''}${(opts.scripts ?? []).map((src) => `<script src="${escapeHtml(src)}" defer></script>`).join('')}</head>
@@ -374,7 +380,7 @@ ${p.favicon ? `<link rel="icon" href="${escapeHtml(p.favicon)}">` : ''}
         status: opts.status,
         body: `<div class="auth"><div class="panel">
   ${p.logo ? `<img class="logo" src="${escapeHtml(p.logo)}" alt="">` : ''}
-  <h1>${escapeHtml(p.title)}</h1>
+  <h1>${escapeHtml(titleFor(p, locale))}</h1>
   <p class="muted">${p.welcome ? escapeHtml(p.welcome) : t('Melde dich mit deiner E-Mail-Adresse an. Du bekommst einen Link, mit dem du ohne Passwort hineinkommst.')}</p>
   <form method="post" action="${p.base}/login">
     <label for="email">${t('E-Mail-Adresse')}</label>

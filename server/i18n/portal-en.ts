@@ -2,6 +2,7 @@ import type { UiLocale } from '../modules/language.js';
 
 const PORTAL_AUTH_EN: Readonly<Record<string, string>> = {
   Anmelden: 'Sign in',
+  Mitgliederbereich: 'Members area',
   'Melde dich mit deiner E-Mail-Adresse an. Du bekommst einen Link, mit dem du ohne Passwort hineinkommst.':
     'Enter your email address and we’ll send you a link to sign in without a password.',
   'E-Mail-Adresse': 'Email address',
