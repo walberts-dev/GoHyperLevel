@@ -1,3 +1,4 @@
+import { DEFAULT_UI_LOCALE } from './language.js';
 import { SESSION_COOKIE, type LocationRow, type Module } from '../core/app.js';
 import { HttpError, bad, html, notFound, redirect, type Ctx } from '../core/http.js';
 import { publicPage } from '../core/page.js';
@@ -201,7 +202,7 @@ export const saasSignupModule: Module = {
         user = { id: id(), email: signup.email, name: signup.name || signup.company, role: 'member', locations: [loc.id], created_at: now() };
         // Unknown random password: the customer sets their own through the invite.
         // No usable password at all ('!…' never verifies) until the invite is accepted.
-        db.insert('users', { ...user, password_hash: `!unset-${token(12)}` });
+        db.insert('users', { lang: DEFAULT_UI_LOCALE, ...user, password_hash: `!unset-${token(12)}` });
         isNew = true;
       }
       const fields = stripe?.sub

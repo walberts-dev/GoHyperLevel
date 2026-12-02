@@ -1,3 +1,4 @@
+import { DEFAULT_UI_LOCALE } from './language.js';
 import { createHmac } from 'node:crypto';
 import { createReadStream, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { safeFetch } from '../services/net.js';
@@ -187,7 +188,7 @@ export const coreModule: Module = {
       const email = str(ctx.body.email, 'E-Mail', { required: true }).toLowerCase();
       const password = checkPassword(ctx.body.password, 'Passwort');
       const user = { id: id(), email, name: str(ctx.body.name, 'Name') || email, password_hash: hashPassword(password), role: 'admin', locations: [], created_at: now() };
-      db.insert('users', user);
+      db.insert('users', { lang: DEFAULT_UI_LOCALE, ...user });
       createLocation(db, str(ctx.body.locationName, 'Firma') || 'Meine Firma', str(ctx.body.timezone, 'Zeitzone') || 'Europe/Berlin');
       startSession(ctx, app, user.id);
       return { user: userOut({ ...user, locations: '[]' }) };
@@ -287,7 +288,7 @@ export const coreModule: Module = {
         permissions: cleanPermissions(ctx.body.permissions),
         created_at: now(),
       };
-      db.insert('users', u);
+      db.insert('users', { lang: DEFAULT_UI_LOCALE, ...u });
       return userOut({ ...u, locations: JSON.stringify(u.locations) });
     });
     router.patch('/api/users/:id', 'admin', async (ctx) => {

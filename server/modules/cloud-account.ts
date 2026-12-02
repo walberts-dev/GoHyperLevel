@@ -1,3 +1,4 @@
+import { DEFAULT_UI_LOCALE } from './language.js';
 import type { App, Module } from '../core/app.js';
 import { normalizeDomain } from '../core/domains.js';
 import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
@@ -141,7 +142,7 @@ export const cloudAccountModule: Module = {
       const perms = Array.isArray(b.permissions) ? cleanPermissions(b.permissions) : allLocations ? ALL_AREAS.filter((a) => a !== 'personal' || b.hr) : CLIENT_AREAS;
       const user = { id: id(), email, name: str(b.name, 'Name', { max: 120 }) || email, password_hash: `!unset-${token(12)}`, role: 'member', locations: locs, permissions: perms, created_at: now(), password_set: 0 };
       db.tx(() => {
-        db.insert('users', user);
+        db.insert('users', { lang: DEFAULT_UI_LOCALE, ...user });
         db.insert('cloud_members', { user_id: user.id, tenant_id: t.id, role: 'member', all_locations: allLocations, created_at: now() });
       });
       const link = createInvite(app, user.id, locs[0]);

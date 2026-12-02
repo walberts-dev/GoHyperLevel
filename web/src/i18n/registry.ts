@@ -26,6 +26,7 @@ export const LOCALES = {
 } as const;
 export type Locale = keyof typeof LOCALES;
 export const SOURCE_LOCALE = 'de' satisfies Locale;
+export const DEFAULT_LOCALE = 'en' satisfies Locale;
 
 /**
  * Namespaces: the texts of a group of files (paths relative to web/src). `complete: true` means every text in those files
@@ -60,7 +61,7 @@ export const NAMESPACES = {
     // Mein Konto's panels from other files (sign-in methods, push, app devices, iPhone app, calendar connections)
     files: ['pages/Settings.tsx', 'pages/SignInMethods.tsx', 'pages/PushSettings.tsx', 'ios/push-flow.ts', 'pages/MobileApp.tsx#AppDevices', 'ios/IosAppCard.tsx', 'ios/install.ts', 'pages/OAuthConnect.tsx#CalendarConnections,ConnectionCard'],
   },
-  invoices: { complete: true, files: ['pages/Payments.tsx', 'pages/InvoiceLegal.tsx#StateBadge', 'pages/Stripe.tsx#StripeStatusBadge,StripePaidBadge'] },
+  invoices: { complete: true, files: ['pages/Payments.tsx', 'pages/InvoiceSettings.tsx', 'pages/InvoiceLegal.tsx#StateBadge', 'pages/Stripe.tsx#StripeStatusBadge,StripePaidBadge'] },
   // Live-Zusammenarbeit überall (top bar, sidebar avatars, banners, the Canvas header's people)
   presence: { complete: true, files: ['presence/Presence.tsx', 'presence/canvas.tsx'] },
   // phase 2 – automations: list, editor (builder, trigger and step settings, action picker, conditions), runs, test run, versions, import, AI builder
@@ -133,6 +134,10 @@ export const NAMESPACES = {
   reviewsources: { complete: true, files: ['pages/ReviewSources.tsx'] },
   // social comments in the inbox (reply, hide, AI suggestion) and which platforms are read
   socialcomments: { complete: true, files: ['pages/SocialComments.tsx'] },
+  agency: { complete: true, files: ['pages/Agency.tsx#Agency,Clients,NewClient,DomainBadge'] },
+  aisubs: { complete: true, files: ['pages/AiSubscriptions.tsx'] },
+  aiconn: { complete: true, files: ['pages/AiConnections.tsx', 'pages/AiEffort.tsx', 'pages/AiGallery.tsx', 'pages/ai-gallery-filter.ts#FILTERS'] },
+  aiprov: { complete: true, files: ['pages/AiProvider.tsx'] },
   aistudio: { complete: true, files: ['pages/AiStudio.tsx', 'pages/AiStudioPublish.tsx'] },
   // several Facebook pages / Instagram accounts under Einstellungen → Kanäle
   metapages: { complete: true, files: ['pages/MetaPages.tsx'] },
@@ -220,6 +225,10 @@ export const CATALOGS: { [L in Exclude<Locale, typeof SOURCE_LOCALE>]: Partial<R
     templates: () => import('./en/templates'),
     reviewsources: () => import('./en/reviewsources'),
     socialcomments: () => import('./en/socialcomments'),
+    agency: () => import('./en/agency'),
+    aisubs: () => import('./en/aisubs'),
+    aiconn: () => import('./en/aiconn'),
+    aiprov: () => import('./en/aiprov'),
     aistudio: () => import('./en/aistudio'),
     metapages: () => import('./en/metapages'),
     voiceout: () => import('./en/voiceout'),

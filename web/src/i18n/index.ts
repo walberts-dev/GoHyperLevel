@@ -1,5 +1,5 @@
 import { use, useSyncExternalStore } from 'react';
-import { CATALOGS, LOCALES, SOURCE_LOCALE, type Catalog, type Locale, type Namespace, type PluralForms } from './registry';
+import { CATALOGS, DEFAULT_LOCALE, LOCALES, SOURCE_LOCALE, type Catalog, type Locale, type Namespace, type PluralForms } from './registry';
 
 /**
  * The language layer of the app – no library, about 1.5 KB gzip in the first download (docs/translating.md):
@@ -106,13 +106,13 @@ export function storedLocale(): Locale | null {
   }
 }
 
-/** First supported language in a list like navigator.languages / Accept-Language order; German when none matches. */
+/** First supported language in a list like navigator.languages / Accept-Language order; English when none matches. */
 export function pickLocale(tags: readonly string[] | undefined): Locale {
   for (const tag of tags ?? []) {
     const base = String(tag).trim().toLowerCase().split(/[-_]/)[0];
     if (isLocale(base)) return base;
   }
-  return SOURCE_LOCALE;
+  return DEFAULT_LOCALE;
 }
 const browserTags = (): readonly string[] => (typeof navigator === 'undefined' ? [] : navigator.languages?.length ? navigator.languages : [navigator.language]);
 /** What this browser asks for (the same list it sends as Accept-Language). */
