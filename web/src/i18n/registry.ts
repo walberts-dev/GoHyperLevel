@@ -61,7 +61,7 @@ export const NAMESPACES = {
     // Mein Konto's panels from other files (sign-in methods, push, app devices, iPhone app, calendar connections)
     files: ['pages/Settings.tsx', 'pages/SignInMethods.tsx', 'pages/PushSettings.tsx', 'ios/push-flow.ts', 'pages/MobileApp.tsx#AppDevices', 'ios/IosAppCard.tsx', 'ios/install.ts', 'pages/OAuthConnect.tsx#CalendarConnections,ConnectionCard'],
   },
-  invoices: { complete: true, files: ['pages/Payments.tsx', 'pages/InvoiceSettings.tsx', 'pages/InvoiceLegal.tsx#StateBadge', 'pages/Stripe.tsx#StripeStatusBadge,StripePaidBadge'] },
+  invoices: { complete: true, files: ['pages/Payments.tsx', 'pages/InvoiceSettings.tsx', 'pages/InvoiceLegal.tsx', 'pages/Stripe.tsx#StripeStatusBadge,StripePaidBadge'] },
   // Live-Zusammenarbeit überall (top bar, sidebar avatars, banners, the Canvas header's people)
   presence: { complete: true, files: ['presence/Presence.tsx', 'presence/canvas.tsx'] },
   // phase 2 – automations: list, editor (builder, trigger and step settings, action picker, conditions), runs, test run, versions, import, AI builder
@@ -134,7 +134,12 @@ export const NAMESPACES = {
   reviewsources: { complete: true, files: ['pages/ReviewSources.tsx'] },
   // social comments in the inbox (reply, hide, AI suggestion) and which platforms are read
   socialcomments: { complete: true, files: ['pages/SocialComments.tsx'] },
-  agency: { complete: true, files: ['pages/Agency.tsx#Agency,Clients,NewClient,DomainBadge'] },
+  projects: { complete: true, files: ['pages/Project.tsx'] },
+  integrations: { complete: true, files: ['pages/Integrations.tsx'] },
+  assistant: { complete: true, files: ['pages/AiAssistant.tsx'] },
+  agentconfig: { complete: true, files: ['agent/AgentsPage.tsx', 'agent/AgentEditor.tsx'] },
+  tourplayer: { complete: true, files: ['tour/engine.tsx#StepView', 'tour/help.tsx#HelpButton', 'tour/catalog.ts#composeSteps'] },
+  agency: { complete: true, files: ['pages/Agency.tsx', 'pages/PermissionPicker.tsx', 'theme/BrandingLook.tsx#SLOTS,LogoSet,LogoPreview'] },
   aisubs: { complete: true, files: ['pages/AiSubscriptions.tsx'] },
   aiconn: { complete: true, files: ['pages/AiConnections.tsx', 'pages/AiEffort.tsx', 'pages/AiGallery.tsx', 'pages/ai-gallery-filter.ts#FILTERS'] },
   aiprov: { complete: true, files: ['pages/AiProvider.tsx'] },
@@ -225,6 +230,11 @@ export const CATALOGS: { [L in Exclude<Locale, typeof SOURCE_LOCALE>]: Partial<R
     templates: () => import('./en/templates'),
     reviewsources: () => import('./en/reviewsources'),
     socialcomments: () => import('./en/socialcomments'),
+    projects: () => import('./en/projects'),
+    integrations: () => import('./en/integrations'),
+    assistant: () => import('./en/assistant'),
+    agentconfig: () => import('./en/agentconfig'),
+    tourplayer: () => import('./en/tourplayer'),
     agency: () => import('./en/agency'),
     aisubs: () => import('./en/aisubs'),
     aiconn: () => import('./en/aiconn'),

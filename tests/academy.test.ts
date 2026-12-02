@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { startTestApp } from './helpers';
 import { GROUPS, JOURNEY, MODULE_TOURS, TOURS, badges, composeSteps, journeyStatus, resumeIndex, searchTours, stepVisible, tourById, toursForPath, tourTargets, visibleTours, type Access } from '../web/src/tour/catalog';
-import { HANDBOOK_FILES, handbookDoc, missingTranslations, unusedTranslations } from '../web/src/tour/handbook';
+import { HANDBOOK_FILES, handbookDoc, missingTranslations, tourText, unusedTranslations } from '../web/src/tour/handbook';
 import { slug } from '../web/src/tour/slug';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -74,6 +74,15 @@ describe('tour definitions', () => {
       }
     }
     expect(GROUPS.map((g) => g.id)).toEqual(expect.arrayContaining([...new Set(MODULE_TOURS.map((t) => t.group))]));
+  });
+
+  it('localises live tour steps and preserves the brand placeholder and German copy', () => {
+    const start = tourById('start-basics')!.steps[0];
+    expect(tourText(start.title, 'en')).toBe('Welcome!');
+    expect(tourText(start.text, 'en')).toContain('{brand}');
+    expect(tourText(start.text, 'de')).toBe(start.text);
+    const chapter = JOURNEY[0].steps[0];
+    expect(tourText(chapter.text, 'en')).not.toBe(chapter.text);
   });
 
   it('module tours have 5–15 steps, the journey 14 chained chapters', () => {

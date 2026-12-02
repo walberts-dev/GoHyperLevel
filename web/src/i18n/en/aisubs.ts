@@ -139,4 +139,7 @@ export default {
   'Im KI-Agent-Chat oben das Modell „Mein Abo über die Bridge“ wählen.': 'In the model menu at the top of the AI Agent chat, select “My subscription via the bridge”.',
   'Entfernen': 'Remove',
   'Die Bridge verbindet sich von selbst neu, nach Netzproblemen und nach einem Neustart von HyperLevel. Beim Anmelden des Rechners starten lassen: siehe Dokumentation „KI-Anbieter → Bridge“.': 'The bridge reconnects automatically after network issues or a HyperLevel restart. To start it when you sign in to your computer, see AI Providers → Bridge in the documentation.',
+  "Deine ChatGPT-Anmeldung ist abgelaufen oder wurde widerrufen. Bitte melde dich neu an.": "Your ChatGPT sign-in expired or was revoked. Sign in again.",
+  "OpenAI kennt diese Registrierung nicht mehr. Bitte trenne die Verbindung und melde dich neu an.": "OpenAI no longer recognises this registration. Disconnect the account and sign in again.",
+  "Die erneuerte Anmeldung gehört zu einem anderen ChatGPT-Konto. Bitte neu anmelden.": "The refreshed sign-in belongs to a different ChatGPT account. Sign in again.",
 } satisfies Catalog;

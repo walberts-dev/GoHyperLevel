@@ -1,3 +1,4 @@
+import { useT } from '../i18n';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   DENSITIES,
@@ -61,6 +62,7 @@ const readAsDataUrl = (file: File) =>
 
 /** The logo slots of the branding form (uploads go through the checked logo endpoint: no scripts in SVG). */
 export function LogoSet({ v, fb, set, client }: { v: Branding; fb: Partial<Branding>; set: (p: Partial<Branding>) => void; client: boolean }) {
+  const t = useT('agency');
   const upload = async (file: File, key: LogoKey) => {
     const data = await readAsDataUrl(file);
     const res = await act(() => api.post('/api/agency/branding/logo', { name: file.name, data }));
@@ -74,31 +76,31 @@ export function LogoSet({ v, fb, set, client }: { v: Branding; fb: Partial<Brand
           const shown = own || (client ? fb[s.key] : '') || '';
           return (
             <div key={s.key} className="ap-logo-slot">
-              <h3>{s.title}</h3>
-              <div className={`ap-logo-stage ${s.on}`}>{shown ? <img src={shown} alt="" /> : <span className="small" style={{ opacity: 0.6 }}>kein Bild</span>}</div>
-              <input type="file" accept={s.accept} aria-label={`${s.title} hochladen`} onChange={(e) => e.target.files?.[0] && upload(e.target.files[0], s.key)} />
-              <Input value={own} onChange={(x) => set({ [s.key]: x })} placeholder="oder Adresse https://…" aria-label={`${s.title}: Adresse`} />
+              <h3>{t(s.title)}</h3>
+              <div className={`ap-logo-stage ${s.on}`}>{shown ? <img src={shown} alt="" /> : <span className="small" style={{ opacity: 0.6 }}>{t('kein Bild')}</span>}</div>
+              <input type="file" accept={s.accept} aria-label={t('{v0} hochladen', { v0: t(s.title) })} onChange={(e) => e.target.files?.[0] && upload(e.target.files[0], s.key)} />
+              <Input value={own} onChange={(x) => set({ [s.key]: x })} placeholder={t('oder Adresse https://…')} aria-label={t('{v0}: Adresse', { v0: t(s.title) })} />
               <div className="muted small">
-                {s.hint}
-                {client && !own && fb[s.key] ? ' (Agentur-Bild)' : ''}
+                {t(s.hint)}
+                {client && !own && fb[s.key] ? t(' (Agentur-Bild)') : ''}
               </div>
               {own && (
                 <button className="btn small secondary" onClick={() => set({ [s.key]: '' })}>
-                  {client ? 'Agentur-Bild verwenden' : 'Entfernen'}
+                  {client ? t('Agentur-Bild verwenden') : t('Entfernen')}
                 </button>
               )}
             </div>
           );
         })}
       </div>
-      <Field label="Name neben dem Logo" hint="Wird die App-Bezeichnung neben dem Logo angezeigt?">
+      <Field label={t('Name neben dem Logo')} hint={t('Wird die App-Bezeichnung neben dem Logo angezeigt?')}>
         <Select
           value={v.show_name ?? ''}
           onChange={(x) => set({ show_name: x })}
           options={[
-            ...(client ? [['', 'Wie die Agentur'] as [string, string]] : []),
-            [client ? 'yes' : '', 'Anzeigen'],
-            ['no', 'Nicht anzeigen (nur das Logo)'],
+            ...(client ? [['', t('Wie die Agentur')] as [string, string]] : []),
+            [client ? 'yes' : '', t('Anzeigen')],
+            ['no', t('Nicht anzeigen (nur das Logo)')],
           ]}
         />
       </Field>
@@ -108,6 +110,7 @@ export function LogoSet({ v, fb, set, client }: { v: Branding; fb: Partial<Brand
 
 /** Live mock of the sidebar (full and narrow) with the logos and the name as they will appear. */
 export function LogoPreview({ shown }: { shown: Branding }) {
+  const t = useT('agency');
   const name = shown.name || 'HyperLevel';
   const wide = shown.logo_dark_url || shown.logo_url;
   const mark = shown.mark_dark_url || shown.mark_url;
@@ -115,7 +118,7 @@ export function LogoPreview({ shown }: { shown: Branding }) {
   const icon = <img src={PRODUCT_ICON} alt="" style={{ width: 24, height: 24, flex: 'none' }} />;
   return (
     <div className="row" style={{ alignItems: 'flex-start', gap: 12 }} data-tour="branding-live">
-      <div className="ap-live" style={{ flex: '1 1 180px', gridTemplateColumns: '120px 1fr' }} aria-label="Vorschau der Seitenleiste">
+      <div className="ap-live" style={{ flex: '1 1 180px', gridTemplateColumns: '120px 1fr' }} aria-label={t('Vorschau der Seitenleiste')}>
         <div className="ap-live-side" style={{ alignItems: 'flex-start' }}>
           <div style={{ display: 'flex', gap: 6, alignItems: 'center', fontWeight: 700, fontSize: 13, minWidth: 0 }}>
             {wide ? <img src={wide} alt="" style={{ height: 22, width: 'auto', maxWidth: 84, flex: 'none' }} /> : mark ? <img src={mark} alt="" style={{ width: 24, height: 24, flex: 'none' }} /> : icon}
@@ -128,11 +131,11 @@ export function LogoPreview({ shown }: { shown: Branding }) {
         <div className="ap-live-main">
           <b>Dashboard</b>
           <button className="btn small" type="button">
-            Aktion
+            {t('Aktion')}
           </button>
         </div>
       </div>
-      <div className="ap-live" style={{ flex: '0 0 96px', gridTemplateColumns: '48px 1fr', height: 150 }} aria-label="Vorschau der schmalen Seitenleiste">
+      <div className="ap-live" style={{ flex: '0 0 96px', gridTemplateColumns: '48px 1fr', height: 150 }} aria-label={t('Vorschau der schmalen Seitenleiste')}>
         <div className="ap-live-side">{mark || wide ? <img src={mark || wide} alt="" style={{ width: 28, height: 28, flex: 'none', objectFit: mark ? 'contain' : 'cover', objectPosition: 'left' }} /> : icon}<i style={{ width: 22 }} /><i style={{ width: 22 }} /><i style={{ width: 22 }} /></div>
         <div className="ap-live-main" />
       </div>

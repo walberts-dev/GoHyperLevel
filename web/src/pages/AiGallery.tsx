@@ -96,7 +96,7 @@ export function Gallery({ presets, capLabels, onPick, onSubscription }: { preset
                   {PINNED.includes(p.id) && <span className="aig-badge pin">{t("Empfohlen")}</span>}
                   {p.eu && (
                     <span className="aig-badge eu" title={t('{note} Quelle: {source}', { note: t(p.eu.note), source: p.eu.source })} data-tour="aig-eu-badge">
-                      {t('EU-Hosting · {region}', { region: p.eu.region })}
+                      {t('EU-Hosting · {region}', { region: t(p.eu.region) })}
                     </span>
                   )}
                   {SUB_PRESETS.has(p.id) && <span className="aig-badge sub">{t("Abo möglich")}</span>}
