@@ -9,6 +9,8 @@ import { getContact, logActivity } from '../services/contacts.js';
 import { courseOutline, flatLessons, computeProgress, completedLessonIds, dripOrigin, isUnlocked, portalUrl, unlockAt, type OutlineLesson, type OutlineModule } from '../services/courses.js';
 import { cssUrl, embedHtml, renderMarkdown, stripMarkdown, excerptOf, videoEmbed } from '../services/markdown.js';
 import { deliverEmail, type OutMail } from '../services/messaging.js';
+import { portalAuthTranslator } from '../i18n/portal-en.js';
+import { pickLocale, type UiLocale } from './language.js';
 
 /**
  * The member portal (/portal/<sub-account id or slug>): passwordless login by email link, the
@@ -33,6 +35,7 @@ const LINKS_PER_EMAIL = 3; // per 15 minutes
 const REQUESTS_PER_IP = 20; // per 15 minutes
 const WINDOW_MS = 15 * 60_000;
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const authLocale = (ctx: Ctx) => pickLocale(ctx.req.headers['accept-language'], 'de');
 const HEX = /^#[0-9a-f]{6}$/i;
 
 export interface Portal {
@@ -235,14 +238,14 @@ export const portalModule: Module = {
       return (s.startsWith(`${p.base}/c/`) || s.startsWith(`${p.base}/community`) || extra) && /^[\w\-/%.]+$/.test(s) && !s.includes('..') && !s.includes('//') ? s : '';
     };
 
-    const page = (p: Portal, opts: { title: string; body: string; member?: Member; status?: number; preview?: boolean; head?: string; scripts?: string[] }): RawResult => {
+    const page = (p: Portal, opts: { title: string; body: string; member?: Member; status?: number; preview?: boolean; head?: string; scripts?: string[]; locale?: UiLocale }): RawResult => {
       const links = opts.member ? (app.services.portalHeader ?? []).map((fn: (p: Portal, m: Member) => string) => fn(p, opts.member!)).join('') : '';
       const who = opts.member
         ? `<div class="who">${links}<span class="name">${escapeHtml(opts.member.contact.first_name || opts.member.contact.email)}</span><form method="post" action="${p.base}/logout"><button class="linkbtn">Abmelden</button></form></div>`
         : '';
       const brand = p.logo ? `<img src="${escapeHtml(p.logo)}" alt="${escapeHtml(p.name)}">` : `<span class="mark">${escapeHtml(p.name.slice(0, 1).toUpperCase())}</span><span>${escapeHtml(p.name)}</span>`;
       const doc = `<!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="${opts.locale ?? 'de'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(opts.title === p.title ? p.title : `${opts.title} · ${p.title}`)}</title>
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="same-origin"><meta name="theme-color" content="${p.color}">
 ${p.favicon ? `<link rel="icon" href="${escapeHtml(p.favicon)}">` : ''}
@@ -362,24 +365,27 @@ ${p.favicon ? `<link rel="icon" href="${escapeHtml(p.favicon)}">` : ''}
     };
 
     // --- pages ------------------------------------------------------------------------
-    const loginPage = (p: Portal, opts: { error?: string; email?: string; status?: number; next?: string } = {}) =>
-      page(p, {
-        title: 'Anmelden',
+    const loginPage = (p: Portal, locale: UiLocale, opts: { error?: string; email?: string; status?: number; next?: string } = {}) => {
+      const t = portalAuthTranslator(locale);
+      return page(p, {
+        locale,
+        title: t('Anmelden'),
         status: opts.status,
         body: `<div class="auth"><div class="panel">
   ${p.logo ? `<img class="logo" src="${escapeHtml(p.logo)}" alt="">` : ''}
   <h1>${escapeHtml(p.title)}</h1>
-  <p class="muted">${p.welcome ? escapeHtml(p.welcome) : 'Melde dich mit deiner E-Mail-Adresse an. Du bekommst einen Link, mit dem du ohne Passwort hineinkommst.'}</p>
+  <p class="muted">${p.welcome ? escapeHtml(p.welcome) : t('Melde dich mit deiner E-Mail-Adresse an. Du bekommst einen Link, mit dem du ohne Passwort hineinkommst.')}</p>
   <form method="post" action="${p.base}/login">
-    <label for="email">E-Mail-Adresse</label>
-    <input id="email" name="email" type="email" required autocomplete="email" value="${escapeHtml(opts.email ?? '')}" placeholder="du@beispiel.de" autofocus>
-    ${opts.error ? `<p class="err">${escapeHtml(opts.error)}</p>` : ''}
+    <label for="email">${t('E-Mail-Adresse')}</label>
+    <input id="email" name="email" type="email" required autocomplete="email" value="${escapeHtml(opts.email ?? '')}" placeholder="${t('du@beispiel.de')}" autofocus>
+    ${opts.error ? `<p class="err">${escapeHtml(t(opts.error))}</p>` : ''}
     ${opts.next ? `<input type="hidden" name="next" value="${escapeHtml(opts.next)}">` : ''}
-    <button class="btn wide">Login-Link senden</button>
+    <button class="btn wide">${t('Login-Link senden')}</button>
   </form>
-  ${p.support ? `<p class="muted small" style="margin:18px 0 0">Fragen? <a href="mailto:${escapeHtml(p.support)}">${escapeHtml(p.support)}</a></p>` : ''}
+  ${p.support ? `<p class="muted small" style="margin:18px 0 0">${t('Fragen?')} <a href="mailto:${escapeHtml(p.support)}">${escapeHtml(p.support)}</a></p>` : ''}
 </div></div>`,
       });
+    };
 
     const dashboard = (p: Portal, m: Member) => {
       const list = seats(p, m.contact.id);
@@ -526,16 +532,18 @@ ${modules || '<div class="panel empty"><p class="muted">Dieser Kurs hat noch kei
       const p = resolve(ctx.params.p);
       if (!p) return unknownPortal();
       const m = memberOf(ctx, p);
-      return m ? dashboard(p, m) : loginPage(p);
+      return m ? dashboard(p, m) : loginPage(p, authLocale(ctx));
     });
 
     router.post('/portal/:p/login', 'public', async (ctx) => {
       const p = resolve(ctx.params.p);
       if (!p) return unknownPortal();
-      if (!sameOrigin(ctx)) return loginPage(p, { error: 'Bitte die Seite neu laden und noch einmal versuchen.', status: 403 });
-      if (ipLimited(ctx.ip)) return loginPage(p, { error: 'Zu viele Versuche – bitte in ein paar Minuten noch einmal.', status: 429 });
+      const locale = authLocale(ctx);
+      const t = portalAuthTranslator(locale);
+      if (!sameOrigin(ctx)) return loginPage(p, locale, { error: 'Bitte die Seite neu laden und noch einmal versuchen.', status: 403 });
+      if (ipLimited(ctx.ip)) return loginPage(p, locale, { error: 'Zu viele Versuche – bitte in ein paar Minuten noch einmal.', status: 429 });
       const email = normalizeEmail(ctx.body?.email);
-      if (!EMAIL_RE.test(email) || email.length > 200) return loginPage(p, { error: 'Bitte eine gültige E-Mail-Adresse eingeben.', email: String(ctx.body?.email ?? '').slice(0, 200), status: 400, next: safeNext(p, ctx.body?.next) });
+      if (!EMAIL_RE.test(email) || email.length > 200) return loginPage(p, locale, { error: 'Bitte eine gültige E-Mail-Adresse eingeben.', email: String(ctx.body?.email ?? '').slice(0, 200), status: 400, next: safeNext(p, ctx.body?.next) });
       // Same answer whether or not the address is known (no account guessing).
       const known = db.get(
         `SELECT k.id, EXISTS (SELECT 1 FROM course_enrollments e WHERE e.contact_id = k.id AND e.status = 'active') AS enrolled
@@ -554,43 +562,51 @@ ${modules || '<div class="panel empty"><p class="muted">Dieser Kurs hat noch kei
         }
       }
       return page(p, {
-        title: 'E-Mail unterwegs',
-        body: `<div class="auth"><div class="panel"><div class="icon">${ICON.mail}</div><h1>Schau in dein Postfach</h1>
-<p class="muted">Wenn <strong>${escapeHtml(email)}</strong> für einen Kurs freigeschaltet ist, kommt gleich eine E-Mail mit deinem Login-Link. Er gilt 30 Minuten.</p>
-<p class="muted small">Nichts angekommen? Schau im Spam-Ordner nach oder <a href="${p.base}">fordere einen neuen Link an</a>.</p></div></div>`,
+        locale,
+        title: t('E-Mail unterwegs'),
+        body: `<div class="auth"><div class="panel"><div class="icon">${ICON.mail}</div><h1>${t('Schau in dein Postfach')}</h1>
+<p class="muted">${t('Wenn {email} für einen Kurs freigeschaltet ist, kommt gleich eine E-Mail mit deinem Login-Link. Er gilt 30 Minuten.').replace('{email}', () => `<strong>${escapeHtml(email)}</strong>`)}</p>
+<p class="muted small">${t('Nichts angekommen? Schau im Spam-Ordner nach oder {link}.').replace('{link}', `<a href="${p.base}">${t('fordere einen neuen Link an')}</a>`)}</p></div></div>`,
       });
     });
 
     const tokenRow = (p: Portal, raw: string) =>
       raw ? db.get('SELECT * FROM member_login_tokens WHERE token_hash = ? AND location_id = ? AND used_at IS NULL AND expires_at > ?', sha256(raw), p.locationId, now()) : undefined;
-    const badLink = (p: Portal) =>
-      page(p, {
-        title: 'Link ungültig',
+    const badLink = (p: Portal, locale: UiLocale) => {
+      const t = portalAuthTranslator(locale);
+      return page(p, {
+        locale,
+        title: t('Link ungültig'),
         status: 400,
-        body: `<div class="auth"><div class="panel"><h1>Link abgelaufen</h1><p class="muted">Dieser Login-Link ist abgelaufen oder wurde schon benutzt. Fordere einfach einen neuen an.</p><a class="btn wide" href="${p.base}">Neuen Link anfordern</a></div></div>`,
+        body: `<div class="auth"><div class="panel"><h1>${t('Link abgelaufen')}</h1><p class="muted">${t('Dieser Login-Link ist abgelaufen oder wurde schon benutzt. Fordere einfach einen neuen an.')}</p><a class="btn wide" href="${p.base}">${t('Neuen Link anfordern')}</a></div></div>`,
       });
+    };
     // Opening the link only shows a button: mail scanners that follow links can't use it up.
     router.get('/portal/:p/auth', 'public', (ctx) => {
       const p = resolve(ctx.params.p);
       if (!p) return unknownPortal();
       const raw = String(ctx.query.get('token') ?? '');
       const row = tokenRow(p, raw);
-      if (!row) return badLink(p);
+      const locale = authLocale(ctx);
+      if (!row) return badLink(p, locale);
+      const t = portalAuthTranslator(locale);
       return page(p, {
-        title: 'Anmelden',
-        body: `<div class="auth"><div class="panel">${p.logo ? `<img class="logo" src="${escapeHtml(p.logo)}" alt="">` : ''}<h1>Willkommen zurück</h1><p class="muted">Angemeldet wirst du als <strong>${escapeHtml(row.email)}</strong>.</p>
-<form method="post" action="${p.base}/auth"><input type="hidden" name="token" value="${escapeHtml(raw)}"><button class="btn wide">Jetzt anmelden ${ICON.right}</button></form></div></div>`,
+        locale,
+        title: t('Anmelden'),
+        body: `<div class="auth"><div class="panel">${p.logo ? `<img class="logo" src="${escapeHtml(p.logo)}" alt="">` : ''}<h1>${t('Willkommen zurück')}</h1><p class="muted">${t('Angemeldet wirst du als {email}.').replace('{email}', () => `<strong>${escapeHtml(row.email)}</strong>`)}</p>
+<form method="post" action="${p.base}/auth"><input type="hidden" name="token" value="${escapeHtml(raw)}"><button class="btn wide">${t('Jetzt anmelden')} ${ICON.right}</button></form></div></div>`,
       });
     });
     router.post('/portal/:p/auth', 'public', (ctx) => {
       const p = resolve(ctx.params.p);
       if (!p) return unknownPortal();
-      if (!sameOrigin(ctx)) return badLink(p);
+      const locale = authLocale(ctx);
+      if (!sameOrigin(ctx)) return badLink(p, locale);
       const raw = String(ctx.body?.token ?? '');
       const row = tokenRow(p, raw);
       // Single use: only the request that flips used_at gets a session.
-      if (!row || !db.run('UPDATE member_login_tokens SET used_at = ? WHERE token_hash = ? AND used_at IS NULL AND expires_at > ?', now(), row.token_hash, now()).changes) return badLink(p);
-      if (!getContact(app, p.locationId, row.contact_id)) return badLink(p);
+      if (!row || !db.run('UPDATE member_login_tokens SET used_at = ? WHERE token_hash = ? AND used_at IS NULL AND expires_at > ?', now(), row.token_hash, now()).changes) return badLink(p, locale);
+      if (!getContact(app, p.locationId, row.contact_id)) return badLink(p, locale);
       const sid = token(32);
       db.insert('member_sessions', { token_hash: sha256(sid), location_id: p.locationId, contact_id: row.contact_id, created_at: now(), expires_at: new Date(Date.now() + SESSION_DAYS * 864e5).toISOString(), last_seen_at: now() });
       ctx.setCookie(cookieName(p), sid, { maxAge: SESSION_DAYS * 86400 });
@@ -610,7 +626,7 @@ ${modules || '<div class="panel empty"><p class="muted">Dieser Kurs hat noch kei
       const p = resolve(ctx.params.p);
       if (!p) return unknownPortal();
       const m = memberOf(ctx, p);
-      if (!m) return ctx.method === 'GET' ? loginPage(p, { status: 401, next: safeNext(p, ctx.path) }) : redirect(p.base, 303);
+      if (!m) return ctx.method === 'GET' ? loginPage(p, authLocale(ctx), { status: 401, next: safeNext(p, ctx.path) }) : redirect(p.base, 303);
       return fn(p, m);
     };
     router.get('/portal/:p/c/:course', 'public', (ctx) =>

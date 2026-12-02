@@ -5,6 +5,8 @@ the English UI) and of automations, marketing, the builders, projects, reports, 
 wiki and team chat, and courses (phase 2). This page explains how the language layer works, how to translate a page and how to add a
 language. The [roadmap](roadmap.md) lists what comes next.
 
+See the [English localisation progress register](english-localisation.md) for the NeoWorx workstream and review evidence.
+
 ## What is translated
 
 **Phase 1 (English):**
@@ -57,18 +59,18 @@ and lesson, a report widget's title).
 
 ## Choosing the language
 
-- **Signed in:** the language saved at the user – *Einstellungen → Mein Konto → Sprache* or the language button in
-  the sidebar's account corner (next to *Darstellung*). It applies on every device.
+- **Signed in:** new profiles start in English. A language selected under *Settings → My account → Language* or from
+  the sidebar account menu applies on every device. Profiles without a saved language still follow the browser.
 - **Signed out** (login, setup, the AI app consent screen): the language picked on this device before, else what the
   browser asks for (`Accept-Language`). The login card has a *Deutsch · English* switch; a choice made there is
   saved to the profile with the next sign-in.
-- When the browser asks for no supported language, the app is German.
+- When the browser asks for no supported language, the app uses English.
 
 The server side lives in `server/modules/language.ts`:
 
 | Route | Auth | |
 | --- | --- | --- |
-| `GET /api/language` | public | `{ lang, locales }` – the language `Accept-Language` asks for (weights honoured), German when none matches |
+| `GET /api/language` | public | `{ lang, locales }` – the language `Accept-Language` asks for (weights honoured), English when none matches |
 | `GET /api/me/language` | user | `{ lang, auto, locales }` – the saved choice (or `null`) and the `Accept-Language` pick |
 | `PUT /api/me/language` | user | `{ lang: "de" \| "en" \| null }` – `null` follows the browser again |
 
