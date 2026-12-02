@@ -46,11 +46,13 @@ See the [English localisation progress register](english-localisation.md) for th
 of record pages, the opened/clicked note of e-mails, the *Konto anlegen ↗* links next to provider key fields, and the
 uploads browser, image picker and Markdown editor of the blog and course editors.
 
+**NeoWorx localisation** adds Agency navigation and client management, AI providers and connections, subscription interfaces, invoice settings and public portal sign-in. The progress register lists the specific components and remaining gaps.
+
 **Still German** (they fall back cleanly – a missing translation shows the German text, never a raw key): every other
 page – among them the community, calls and the phone system, accounting, inventory, HR, the AI and video studios,
-SaaS/agency and the integrations pages –, the panels other areas render inside the translated pages (e.g. mailbox
+the remaining SaaS/agency panels and the integrations pages –, the panels other areas render inside the translated pages (e.g. mailbox
 and channel settings, the legal panels of an invoice), the guided tours themselves (the tour bubble, the *?* help menu, the handover status and the steps of the module tours),
-server-rendered public pages (booking pages, forms, funnels, invoice, portal and course member pages), e-mails the
+server-rendered public pages (booking pages, forms, funnels, invoice, signed-in portal and course member pages), e-mails the
 server sends, and the server's messages to other clients (API keys, MCP, scripts). Texts that come from the server as
 data stay German as well: the line "Anna hat zugewiesen …" in the inbox timeline, the undo journal's labels, the
 names and descriptions in the workflow trigger/action catalogue, the starter templates of the email, form and site

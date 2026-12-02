@@ -1,12 +1,12 @@
 # NeoWorx English localisation progress
 
-Baseline: GoHyperLevel v1.0.77, `09ea313`. Development: `neoworx/english-localisation`.
+The work starts from GoHyperLevel v1.0.77 (`09ea313`) on `neoworx/english-localisation`.
 
 Scope is British English UI copy for South Africa, the UK and the US. The native runtime uses the browser’s regional English locale for formatting and falls back to `en-GB`. German remains the source language and an explicit user option. Production account creation paths initialise new profiles in English using the existing language column. Existing saved choices, the browser-language API option and the login language switch retain their behaviour. The demo fixture keeps its language-neutral test data.
 
 ## Coverage audit and progress
 
-Coverage below is based on the native registry and source inspection. A registered entry covers the files and components listed in the registry.
+The native registry contains 62 English catalogues, with 61 namespaces marked complete across 244 file and component entries. A complete namespace covers the entries registered for it. The audit also considers unregistered screens and server-rendered copy.
 
 | Priority | Area | Baseline and current milestone | Open work |
 | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ Coverage below is based on the native registry and source inspection. A register
 | 1 | Company and account settings | Company, locale, team, password, 2FA, devices, calendar connections and other main settings are already registered. | Route-by-route visual audit of embedded panels and server validation. |
 | 1 | AI providers and connections | Provider configuration, connection list and editor, provider gallery, model pricing dialog, routing, reasoning levels, known status messages and server capability labels now use native catalogues. | Remaining preset notes and provider messages. |
 | 1 | ChatGPT and Claude | Subscription cards, usage controls, hosted availability notices ChatGPT sign-in and Claude Code/Codex CLI pairing now use the English catalogue. | End-to-end sign-in with authorised test accounts and additional server messages. |
-| 1 | Assistant, Agent, Focus and tours | Assistant chat panel, Focus and Companion are already registered. The Academy has English handbook content. | Assistant configuration, agent editor and list, tour player, handover, help prompts and module tour steps. |
+| 1 | Assistant, Agent, Focus and tours | Assistant chat panel, Focus and Companion are already registered. The Academy has English handbook content. Guided-tour launch buttons and tooltips now use the core catalogue. | Assistant configuration, agent editor and list, tour player, handover, help prompts and module tour steps. |
 | 1 | Invoices and integrations | Invoice settings, sender metadata, number sequences and recognised tax option labels now use the invoice catalogue. Existing invoice state and payment badges were registered. | Invoice legal and integration panels, public documents, and untranslated validation. Review jurisdiction-specific wording before changing generated invoice text. |
 | 1 | System notifications and dialogs | Core UI, app shell and generic server errors already have catalogues. This milestone adds messages and confirmations for the screens above. | Area-specific notifications, titles, hints and validation messages outside the registered components. |
 | 2 | CRM and contacts | Contacts, pipelines, deals, inbox and common list actions are registered. | Audit embedded consent, contact supplements and server-generated activity. |
@@ -37,6 +37,32 @@ For future work, start with built-in public UI copy and resolve its locale from 
 ## Validation and release gate
 
 The upstream validation recorded 6,000 passed, 11 failed and 8 skipped across completed files. The run also had a privacy teardown timeout and incomplete MCP sweep. Baseline failures involve presence, demo counts, clock-sensitive races, workflow CRM, spatial styles, Docker Compose parsing, custom roles and isolation tests. The MCP worker exited with an IPC error. Use those results as a comparison point, and investigate differences if the same file fails on the localisation branch. The draft remains open for review while coverage gaps remain.
+
+### Targeted results
+
+| Check | Result |
+| --- | --- |
+| Native i18n check | Passed on the candidate |
+| Type checking and production build | Passed on Node.js 22.23.5 |
+| Chromium smoke | English and German client creation, AI providers and Claude pairing dialog, invoice settings, and public portal sign-in. A fresh profile opened in English with a German browser preference. |
+| Agency, i18n, server errors, AI providers and connections, AI effort, invoice flow | 102 tests passed across eight suites in the single-worker run |
+| AI subscriptions | 23 tests passed on repeat |
+| Courses, portal files and portal appointments | 25 tests passed after the shared login renderer fix, including the new English and German sign-in assertions |
+
+The first concurrent run reported i18n and subscription timeouts. Both suites completed within their original limits in later single-worker runs. One subscription run matched the broad `eyJ` substring check in the sealed-token test. The same test passed on repeat, and the assertion is unchanged. The initial portal localisation caused two existing unauthenticated route assertions to return 200 instead of 401. The renderer now accepts the original options object and all three targeted portal suites pass.
+
+The complete 425-file suite was not rerun for this milestone. The upstream failures remain open in `presence.test.ts`, `demo.test.ts`, `races2.test.ts`, `wfx-crm.test.ts`, `xr-spatial.test.ts`, `docker.test.ts`, `gaps-sites-marketing.test.ts`, `cloud-isolation.test.ts` and `tenant-isolation.test.ts`. The upstream `privacy-coverage.test.ts` teardown timed out and `mcp-sweep.test.ts` did not complete. The targeted subscription and portal MCP assertions passed.
+
+### Screenshots
+
+The captures use fictional demo data and the same 1440 × 1000 Chromium viewport. The before captures are from `09ea313` with English selected.
+
+| Screen | Baseline, English selected | Candidate, English | Candidate, German |
+| --- | --- | --- | --- |
+| Agency client creation | [Before](assets/english-localisation/before-en-clients.png) | [English](assets/english-localisation/after-en-clients.png) | [German](assets/english-localisation/after-de-clients.png) |
+| AI providers and subscriptions | [Before](assets/english-localisation/before-en-providers.png) | [English](assets/english-localisation/after-en-providers.png) | [German](assets/english-localisation/after-de-providers.png) |
+| Invoice settings | [Before](assets/english-localisation/before-en-invoice.png) | [English](assets/english-localisation/after-en-invoice.png) | [German](assets/english-localisation/after-de-invoice.png) |
+| Public portal sign-in |  | [English](assets/english-localisation/after-en-portal.png) | [German](assets/english-localisation/after-de-portal.png) |
 
 ## Docker staging and rollback
 
