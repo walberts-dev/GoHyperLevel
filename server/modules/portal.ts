@@ -365,7 +365,8 @@ ${p.favicon ? `<link rel="icon" href="${escapeHtml(p.favicon)}">` : ''}
     };
 
     // --- pages ------------------------------------------------------------------------
-    const loginPage = (p: Portal, locale: UiLocale, opts: { error?: string; email?: string; status?: number; next?: string } = {}) => {
+    const loginPage = (p: Portal, opts: { error?: string; email?: string; status?: number; next?: string; locale?: UiLocale } = {}) => {
+      const locale = opts.locale ?? 'de';
       const t = portalAuthTranslator(locale);
       return page(p, {
         locale,
@@ -532,7 +533,7 @@ ${modules || '<div class="panel empty"><p class="muted">Dieser Kurs hat noch kei
       const p = resolve(ctx.params.p);
       if (!p) return unknownPortal();
       const m = memberOf(ctx, p);
-      return m ? dashboard(p, m) : loginPage(p, authLocale(ctx));
+      return m ? dashboard(p, m) : loginPage(p, { locale: authLocale(ctx) });
     });
 
     router.post('/portal/:p/login', 'public', async (ctx) => {
@@ -540,10 +541,10 @@ ${modules || '<div class="panel empty"><p class="muted">Dieser Kurs hat noch kei
       if (!p) return unknownPortal();
       const locale = authLocale(ctx);
       const t = portalAuthTranslator(locale);
-      if (!sameOrigin(ctx)) return loginPage(p, locale, { error: 'Bitte die Seite neu laden und noch einmal versuchen.', status: 403 });
-      if (ipLimited(ctx.ip)) return loginPage(p, locale, { error: 'Zu viele Versuche – bitte in ein paar Minuten noch einmal.', status: 429 });
+      if (!sameOrigin(ctx)) return loginPage(p, { locale, error: 'Bitte die Seite neu laden und noch einmal versuchen.', status: 403 });
+      if (ipLimited(ctx.ip)) return loginPage(p, { locale, error: 'Zu viele Versuche – bitte in ein paar Minuten noch einmal.', status: 429 });
       const email = normalizeEmail(ctx.body?.email);
-      if (!EMAIL_RE.test(email) || email.length > 200) return loginPage(p, locale, { error: 'Bitte eine gültige E-Mail-Adresse eingeben.', email: String(ctx.body?.email ?? '').slice(0, 200), status: 400, next: safeNext(p, ctx.body?.next) });
+      if (!EMAIL_RE.test(email) || email.length > 200) return loginPage(p, { locale, error: 'Bitte eine gültige E-Mail-Adresse eingeben.', email: String(ctx.body?.email ?? '').slice(0, 200), status: 400, next: safeNext(p, ctx.body?.next) });
       // Same answer whether or not the address is known (no account guessing).
       const known = db.get(
         `SELECT k.id, EXISTS (SELECT 1 FROM course_enrollments e WHERE e.contact_id = k.id AND e.status = 'active') AS enrolled
@@ -626,7 +627,7 @@ ${modules || '<div class="panel empty"><p class="muted">Dieser Kurs hat noch kei
       const p = resolve(ctx.params.p);
       if (!p) return unknownPortal();
       const m = memberOf(ctx, p);
-      if (!m) return ctx.method === 'GET' ? loginPage(p, authLocale(ctx), { status: 401, next: safeNext(p, ctx.path) }) : redirect(p.base, 303);
+      if (!m) return ctx.method === 'GET' ? loginPage(p, { locale: authLocale(ctx), status: 401, next: safeNext(p, ctx.path) }) : redirect(p.base, 303);
       return fn(p, m);
     };
     router.get('/portal/:p/c/:course', 'public', (ctx) =>
