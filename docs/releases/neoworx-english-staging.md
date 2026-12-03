@@ -1,6 +1,6 @@
 # NeoWorx English candidate staging gate
 
-Latest image identity and verified remediated rehearsal are recorded in the [remediated manifest](neoworx-english-remediated-candidate.json) and the [security review](2026-12-03-security-remediation.md). Historical measurements below refer to the original candidate.
+Latest image identity and verified remediated rehearsal are recorded in the [remediated manifest](neoworx-english-remediated-candidate.json) and the [security review](2026-12-03-security-remediation.md). The [Alpine patch procedure](2026-12-03-alpine-remediation.md) contains the verification checklist for a new image once the official repository is accessible. Historical measurements below refer to the original candidate.
 
 Production remains **NO-GO**. The application candidate is `fef7348ab829cfa9f54bb24c28ad9cc3cda2a17f`, replacing `d91fcf6`. It was built and scanned locally on 3 December 2026. No registry publication, production deployment, production account connection or RackZar access occurred. See the [immutable manifest](neoworx-english-candidate.json), [verification report](2026-12-03-staging-verification.md) and [progress register](../english-localisation.md).
 

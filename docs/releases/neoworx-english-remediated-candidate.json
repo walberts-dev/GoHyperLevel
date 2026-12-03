@@ -28,7 +28,8 @@
   "rollback": {
     "application_commit": "fef7348ab829cfa9f54bb24c28ad9cc3cda2a17f",
     "oci_manifest_digest": "sha256:1c91f9d517321bccf25a86fd2f8b0905aea12c21a425d7c512b43e2720e880ed",
-    "config_digest": "sha256:1bbceac989869cea0a8577dce7e1d79fbc51e171dc6d422bceaba5d92918326c"
+    "config_digest": "sha256:1bbceac989869cea0a8577dce7e1d79fbc51e171dc6d422bceaba5d92918326c",
+    "docker_archive_sha256": "52d255d6d4c6ee4a6fbd3e7fad40259e48a189d6e8ae854ffae79b4bfa236761"
   },
   "security": {
     "trivy_version": "0.77.0",
@@ -61,5 +62,38 @@
     "exceptions": []
   },
   "evidence": "evidence/2026-12-03-remediation/",
-  "staging": "passed"
+  "staging": "passed",
+  "alpine_patch_gate": {
+    "checked_on": "2026-12-03",
+    "status": "blocked_by_cloud_egress",
+    "repository": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main",
+    "curl_exit": 56,
+    "proxy_connect_status": 403,
+    "apk_fetch_exit": 5,
+    "egress_change_error": "The published configuration does not allow this network access.",
+    "fetch_log": "evidence/2026-12-03-remediation/alpine-final-apk-fetch.log",
+    "fetch_log_sha256": "1717203ad093a402c03b58042d83eb0c2b68a41672eb168081fedd9d90b4c85c",
+    "retained_image_rescan": {
+      "trivy_version": "0.77.0",
+      "db_updated_at": "2026-12-03T19:06:34.901916873Z",
+      "packages_scanned": { "alpine": 19, "node": 93 },
+      "findings": { "critical": 0, "high": 7, "medium": 11, "low": 10, "unknown": 0 },
+      "report_sha256": "eed1ee8162cf801722401ca7bc2e444ec0f27f38f437369b75a7a878cf7405b1",
+      "log_sha256": "a2ec3956cd489272d247794fd2449255055186eb4de6d01173008e9fc8558df8",
+      "previous_findings_match": true,
+      "exceptions": []
+    },
+    "target_packages": {
+      "busybox": "1.37.0-r32",
+      "busybox-binsh": "1.37.0-r32",
+      "ssl_client": "1.37.0-r32",
+      "libcrypto3": "3.5.10-r0",
+      "libssl3": "3.5.10-r0"
+    },
+    "patched_oci_manifest_digest": null,
+    "patched_docker_config_digest": null,
+    "patched_image_scan": "pending",
+    "patched_image_staging": "pending",
+    "authorised_host_procedure": "2026-12-03-alpine-remediation.md"
+  }
 }
