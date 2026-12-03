@@ -5,16 +5,33 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      alpine_handoff_run_id:
+        description: 'Private handoff run ID for Alpine release verification. Leave empty for regular CI.'
+        type: string
+        required: false
+      alpine_resources_confirmed:
+        description: 'Confirm the private handoff and runner requirements in the Alpine runbook.'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && inputs.alpine_handoff_run_id != '' && 'alpine' || 'standard' }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' || inputs.alpine_handoff_run_id == '' }}
 
 jobs:
+  alpine-remediation:
+    if: github.event_name == 'workflow_dispatch' && inputs.alpine_handoff_run_id != ''
+    uses: ./.github/workflows/neoworx-alpine-remediation.yml
+    with:
+      handoff_run_id: ${{ inputs.alpine_handoff_run_id }}
+      resources_confirmed: ${{ inputs.alpine_resources_confirmed }}
+
   changes:
+    if: github.event_name != 'workflow_dispatch' || inputs.alpine_handoff_run_id == ''
     name: Detect changes
     runs-on: ubuntu-latest
     outputs:
@@ -30,6 +47,7 @@ jobs:
               - '.github/workflows/ci.yml'
 
   server-web:
+    if: github.event_name != 'workflow_dispatch' || inputs.alpine_handoff_run_id == ''
     name: Server & web (Node 22)
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -49,6 +67,7 @@ jobs:
         run: npm run oss:check
 
   docker:
+    if: github.event_name != 'workflow_dispatch' || inputs.alpine_handoff_run_id == ''
     name: Docker image builds
     runs-on: ubuntu-latest
     timeout-minutes: 30

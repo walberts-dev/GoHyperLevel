@@ -24,6 +24,39 @@ The [script](build-alpine-candidate.sh) verifies the loaded image config, platfo
 
 If a revision has rotated out, review the available signed `v3.24/main` versions against the three advisories before changing the pins. Keep all three BusyBox packages at the same version and both OpenSSL packages at the same version. Verify the dependency transaction with the existing Alpine keys and TLS verification. Stop on a signature, checksum or dependency error.
 
+## Manual GitHub Actions run
+
+The [Alpine workflow](../../.github/workflows/neoworx-alpine-remediation.yml) is called by the already registered [CI workflow](../../.github/workflows/ci.yml) only for a manual dispatch with a handoff run ID. Select `neoworx/english-localisation` as the dispatch ref. GitHub requires a `workflow_dispatch` entry point on the default branch, which is why the workflow uses the existing CI entry point. [GitHub manual workflow documentation](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
+
+1. From an authorised private repository, provide a successful Actions run with one unexpired artifact named `neoworx-verified-image-inputs`. Its root must contain `candidate.docker.tar` for `e6a7bca` and `rollback.docker.tar` for `fef7348`. Use the retained archives and verify these SHA-256 values before transferring them. The workflow has the same pins and verifies both again. App source provenance is read from the release manifest. The application source archive is not needed for the package-only build.
+
+   | File | SHA-256 |
+   | --- | --- |
+   | `candidate.docker.tar` | `ea3be3141fef52532201a442544ac42eee5c1afba240833615eb341072ce0815` |
+   | `rollback.docker.tar` | `52d255d6d4c6ee4a6fbd3e7fad40259e48a189d6e8ae854ffae79b4bfa236761` |
+
+2. In GoHyperLevel, configure the `neoworx-alpine-review` Actions environment with required reviewers, prevention of self-review and deployment branch access limited to `neoworx/english-localisation`. Set `NEOWORX_HANDOFF_REPOSITORY` to the approved `owner/repo` and `NEOWORX_EVIDENCE_AGE_RECIPIENT` to the reviewers' verified `age1…` public key. Store `NEOWORX_HANDOFF_READ_TOKEN` as an environment secret, using an expiring fine-grained credential with Actions read access to that private repository alone. Keep the age private key outside GitHub Actions. Regular repository readers can download the encrypted artifact in this public repository. Reviewers need the private key to open it. [GitHub artifact access](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts)
+
+3. Confirm access to a standard GitHub-hosted `ubuntu-24.04` x64 runner with at least two CPUs, 6 GiB RAM, 12 GiB free on the runner and Docker filesystems, platform-aware Docker image export, the default Docker Buildx driver, and matching Chrome and ChromeDriver. Confirm the private artifact is ready before setting `alpine_resources_confirmed=true`. The runtime preflight checks these resources and stops on a failed requirement. The job allows 45 minutes. The build requires HTTPS access to Alpine, official tool release downloads and the official Trivy database.
+
+4. With repository write access, dispatch **CI** from the localisation branch using the private handoff run ID. A designated reviewer should approve the gated job after checking the selected commit, private artifact run and encryption recipient. Leave the handoff ID empty to run regular CI.
+
+   ```bash
+   gh workflow run ci.yml --repo walberts-dev/GoHyperLevel \
+     --ref neoworx/english-localisation \
+     -f alpine_handoff_run_id=PRIVATE_HANDOFF_RUN_ID \
+     -f alpine_resources_confirmed=true
+   ```
+
+5. Open the resulting CI run and check its conclusion. Download the seven-day `neoworx-alpine-review-evidence` artifact and decrypt it in a protected local directory. The image and input archives stay on the disposable runner. The encrypted evidence includes the OCI identity, APK verification traces, CycloneDX and SPDX SBOMs, the complete Trivy report and gate outcomes. Staging checks run after a passing scan and use an internal Docker network with fictional data, bilingual Chrome, tenant and custom-role denials, disabled subscription endpoints, and separate-volume recovery. These checks complement the preserved native test evidence. [Staging checklist](#repeat-staging-on-the-new-config-digest)
+
+   ```bash
+   gh run download ACTIONS_RUN_ID --repo walberts-dev/GoHyperLevel \
+     -n neoworx-alpine-review-evidence -D evidence-review
+   age --decrypt -i /secure/reviewer-age-key.txt \
+     -o evidence-review/evidence.tar.gz evidence-review/neoworx-alpine-evidence.tar.gz.age
+   ```
+
 ## Record and scan the built image
 
 Use verified installations of Trivy and Syft. Record their versions and binary checksums. Use an empty scan configuration, the current official Trivy vulnerability database and no ignored findings. Keep all output even if the severity gate fails. Run the following from the script's output directory in Bash.
