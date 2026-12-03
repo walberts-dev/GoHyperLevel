@@ -1,0 +1,26 @@
+import { afterAll, beforeAll, expect, it } from 'vitest';
+import { startTestApp } from './helpers';
+import { client } from './security-fixtures';
+import { cleanPermissions, grants } from '../server/core/permissions';
+let t: Awaited<ReturnType<typeof startTestApp>>;
+beforeAll(async()=>{t=await startTestApp();await t.setup();});
+afterAll(async()=>{await t?.close();});
+it('preserves documented legacy contacts access while keeping a tasks-only role narrower', async()=>{
+ expect(cleanPermissions(['contacts'])).toEqual(['contacts','tasks']);
+ expect(grants(['contacts'],'tasks')).toBe(true);
+ expect(grants(['tasks'],'contacts')).toBe(false);
+ const user=(await t.api.post('/api/users',{name:'Role fixture',email:'role-fixture@example.com',password:'fictional-password-123',locations:[t.api.location],permissions:['dashboard']})).data;
+ const role=(await t.api.post('/api/role-templates',{name:'Fixture reader',permissions:['contacts'],readonly:['contacts']})).data;
+ expect((await t.api.post(`/api/role-templates/${role.id}/assign`,{user_ids:[user.id]})).status).toBe(200);
+ const member=client(t.base,{'x-pghl':'1','x-location-id':t.api.location});
+ expect((await member('POST','/api/auth/login',{email:'role-fixture@example.com',password:'fictional-password-123'})).status).toBe(200);
+ expect((await member('GET','/api/contacts')).status).toBe(200);
+ expect((await member('GET','/api/tasks')).status).toBe(200);
+ expect((await member('POST','/api/contacts',{first_name:'Denied'})).status).toBe(403);
+ expect((await member('POST','/api/tasks',{title:'Denied'})).status).toBe(403);
+ await t.api.patch(`/api/role-templates/${role.id}`,{permissions:['tasks'],readonly:[]});
+ expect((await member('GET','/api/tasks')).status).toBe(200);
+ expect((await member('POST','/api/tasks',{title:'Allowed task'})).status).toBe(200);
+ expect((await member('GET','/api/contacts')).status).toBe(403);
+ expect((await member('POST','/api/contacts',{first_name:'Still denied'})).status).toBe(403);
+});

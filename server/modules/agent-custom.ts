@@ -1,3 +1,4 @@
+import { localiseAgentTemplate } from '../i18n/agent-templates-en.js';
 import type { Module } from '../core/app.js';
 import { HttpError, bad, notFound, str, type Ctx, type User } from '../core/http.js';
 import { render } from '../core/template.js';
@@ -309,14 +310,14 @@ export const agentCustomModule: Module = {
       const list = ctx.query.get('usable') === 'automation' ? rows.filter((a) => a.visibility !== 'private' || a.owner_id === u.id) : rows;
       return list.map((a) => out(a, u));
     });
-    router.get('/api/agents/templates', 'location', () => TEMPLATES);
+    router.get('/api/agents/templates', 'location', (ctx) => TEMPLATES.map((template) => localiseAgentTemplate(template, ctx.req.headers['x-pghl-lang'])));
     router.post('/api/agents', 'location', (ctx) => {
       const u = needUser(ctx);
       const b = ctx.body ?? {};
       if (b.template) {
         const t = templateByKey(String(b.template));
         if (!t) throw bad('Vorlage nicht gefunden');
-        const { key, suggestion: _s, knowledge, web_fetch, ...rest } = t;
+        const { key, suggestion: _s, knowledge, web_fetch, ...rest } = localiseAgentTemplate(t, ctx.req.headers['x-pghl-lang']);
         return create(u, ctx.locationId, { ...rest, knowledge: { sources: knowledge, text: '' }, web_fetch: !!web_fetch, ...b, template: undefined }, key);
       }
       return create(u, ctx.locationId, b);

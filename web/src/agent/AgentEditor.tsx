@@ -48,6 +48,7 @@ const MODE_TEXT: Record<string, string> = {
 
 export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: () => void; onSaved: (a: any) => void }) {
   const t = useT('agentconfig');
+  const metadata = useT('agentmetadata');
   const session = useSession();
   const admin = session.user.role === 'admin';
   const [tab, setTab] = useState('basics');
@@ -199,8 +200,8 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
                       checked={has(tool.name)}
                       onChange={(v) => toggleTool(tool.name, v)}
                       label={
-                        <span title={t(tool.description)}>
-                          {t(tool.title)}
+                        <span title={t(metadata(tool.description))}>
+                          {t(metadata(tool.title))}
                           {tool.klass === 'write' && <span className="agent-klass k-write">{t('ändert')}</span>}
                           {tool.klass === 'sensitive' && <span className="agent-klass k-sensitive">{t('versendet')}</span>}
                         </span>

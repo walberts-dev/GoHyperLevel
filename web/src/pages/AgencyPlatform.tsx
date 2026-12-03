@@ -1,4 +1,4 @@
-import { useT } from '../i18n';
+import { composedText, useT } from '../i18n';
 import { useState } from 'react';
 import { api, dt } from '../api';
 import { useSession } from '../session';
@@ -134,7 +134,7 @@ export function AuditLog() {
                   </td>
                   <td>
                     <code>{e.action}</code>
-                    {e.summary && <div className="small">{e.summary}</div>}
+                    {e.summary && <div className="small">{composedText('agencyplatform', e.summary, t.locale)}</div>}
                   </td>
                   <td className="small">{e.location ?? '–'}</td>
                   <td>

@@ -151,6 +151,7 @@ function argSummary(args?: Record<string, unknown>) {
 
 export function ToolCardView({ t: card, onNavigate }: { t: ToolCard; onNavigate: (to: string) => void }) {
   const t = useT('agent');
+  const metadata = useT('agentmetadata');
   const [openDetail, setOpenDetail] = useState(false);
   return (
     <div className={`agent-tool s-${card.status}`} data-tour="agent-tool">
@@ -158,7 +159,7 @@ export function ToolCardView({ t: card, onNavigate }: { t: ToolCard; onNavigate:
         <span className="agent-tool-icon">
           <StatusIcon status={card.status} />
         </span>
-        <span className="agent-tool-title">{card.title}</span>
+        <span className="agent-tool-title">{metadata(card.title)}</span>
         <span className="agent-tool-sum">{card.error && card.status !== 'ok' ? card.error : argSummary(card.args) || t(STATUS_TEXT[card.status] ?? card.status)}</span>
         {openDetail ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
       </button>

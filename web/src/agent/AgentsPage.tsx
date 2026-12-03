@@ -277,6 +277,7 @@ const LEGAL =
 
 function ConnectInfo() {
   const t = useT('agentconfig');
+  const metadata = useT('agentmetadata');
   const session = useSession();
   const info = useLoad(() => api.get('/api/agent/connect'), []);
   const keys = useLoad(() => api.get<any[]>('/api/agent/gpt-actions/keys'), []);
@@ -392,7 +393,7 @@ function ConnectInfo() {
                 <div key={g} className="agent-tool-group">
                   <div className="agent-tool-group-head">{t(g)}</div>
                   {(list as any[]).map((tool) => (
-                    <Check key={tool.name} checked={chosen.includes(tool.name)} onChange={(v) => setSel(v ? [...chosen, tool.name].slice(0, i.gpt_actions.max_operations) : chosen.filter((x) => x !== tool.name))} label={<span>{t(tool.title)}{tool.klass !== 'read' && <span className={`agent-klass k-${tool.klass}`}>{tool.klass === 'sensitive' ? t('versendet') : t('ändert')}</span>}</span>} />
+                    <Check key={tool.name} checked={chosen.includes(tool.name)} onChange={(v) => setSel(v ? [...chosen, tool.name].slice(0, i.gpt_actions.max_operations) : chosen.filter((x) => x !== tool.name))} label={<span>{t(metadata(tool.title))}{tool.klass !== 'read' && <span className={`agent-klass k-${tool.klass}`}>{tool.klass === 'sensitive' ? t('versendet') : t('ändert')}</span>}</span>} />
                   ))}
                 </div>
               ))}

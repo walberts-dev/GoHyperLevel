@@ -70,4 +70,6 @@ export default {
   'lesen': 'read',
   'schreiben': 'write',
   'nie': 'never',
+  'geändert: {v0}{v1}': 'changed: {v0}{v1}',
+  ' (Rolle: {v0})': ' (role: {v0})',
 } satisfies Catalog;

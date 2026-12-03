@@ -568,8 +568,12 @@ export function seedBooksSyncRows(app: App, loc: string, ids: Record<string, str
   if (ids.contact) db.insert('ads_gconv_queue', { id: `${low}gconv`, location_id: loc, event: 'deal_won', order_id: `deal_${low}`, contact_id: ids.contact, conversion_action: 'customers/1234567890/conversionActions/4711', value: 99, currency: 'EUR', occurred_at: at, status: 'failed', attempts: 1, next_at: at, error: `${tag} Google lehnt ab`, created_at: at });
 }
 
-/** Columns of every table, read once. */
+const schemaColumns = new WeakMap<App, { version: number; columns: Map<string, string[]> }>();
+/** Cache schema metadata, invalidating on DDL; do not churn thousands of prepared PRAGMAs per attack. */
 export function tableColumns(app: App): Map<string, string[]> {
+  const version = app.db.get<{ schema_version: number }>('PRAGMA schema_version')!.schema_version;
+  const cached = schemaColumns.get(app);
+  if (cached?.version === version) return cached.columns;
   const out = new Map<string, string[]>();
   for (const t of app.db.all<{ name: string }>(`SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '%_fts%'`)) {
     out.set(
@@ -577,6 +581,7 @@ export function tableColumns(app: App): Map<string, string[]> {
       app.db.all<{ name: string }>(`PRAGMA table_info("${t.name}")`).map((c) => c.name),
     );
   }
+  schemaColumns.set(app, { version, columns: out });
   return out;
 }
 
@@ -713,6 +718,8 @@ export async function crossTenantAttack(o: { app: App; who: string; call: Call; 
   const foreign = [...foreignIds(o.app, o.target, o.targetOwnerId), ...(o.also ?? []).flatMap((x) => foreignIds(o.app, x.target, x.ownerId))];
   const leaks: string[] = [];
   const needles = [o.target, ...(o.also ?? []).map((x) => x.target), ...foreign.filter((f) => f.kind === 'id' && f.id.length >= 12).map((f) => f.id)];
+  // Background seed deliveries belong to their original tenant, not to the next attempted route.
+  await o.app.events.flush();
   let snap = foreignSnapshot(o.app, needles);
   const body = referenceBody(foreign, o.target);
   const c = body.contact_id;
@@ -728,6 +735,7 @@ export async function crossTenantAttack(o: { app: App; who: string; call: Call; 
       const hit = r.text.toUpperCase().indexOf(MARK);
       if (hit >= 0) leaks.push(`${o.who} READ ${route.method} ${path} → ${r.status} ${r.text.slice(Math.max(0, hit - 80), hit + 40)}`);
     }
+    await o.app.events.flush();
     if (route.method !== 'GET') {
       const next = foreignSnapshot(o.app, needles);
       const d = diffSnapshots(snap, next);
