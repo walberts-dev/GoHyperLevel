@@ -66,7 +66,7 @@ The captures use fictional demo data and the same 1440 × 1000 Chromium viewport
 
 ## Docker staging and rollback
 
-The current candidate uses the [immutable image specification](releases/neoworx-english-candidate.json), [staging verification and rollback checklist](releases/neoworx-english-staging.md) and [isolated Compose example](../deploy/examples/neoworx-staging/compose.yaml). These replace the earlier tag-based staging instructions for this candidate. Required source and image digest fields must be resolved in the release record before execution. No image has been built or published under this specification, and no deployment was performed.
+The current candidate uses the [immutable image specification](releases/neoworx-english-candidate.json), [staging verification and rollback checklist](releases/neoworx-english-staging.md) and [isolated Compose example](../deploy/examples/neoworx-staging/compose.yaml). These replace the earlier tag-based staging instructions for this candidate. The image specification pins application source `d91fcf6`, its tree and lockfile hash, both Node image digests and the resolved Dockerfile hash. Actual candidate and rollback image digests must be resolved in the release record before execution. No image has been built or published under this specification, and no deployment was performed.
 
 The example uses a separate staging volume, localhost binding, no production credentials, `PGHL_SUBSCRIPTION_SIGNIN=off` and `PGHL_HOSTED=1`. The persisted agency setting `bridge_enabled` must be verified false before verification or rollout. There is no environment lock for the local bridge in this version. Keep both disabled pending the separate compatibility, approval and credential-security review below.
 
@@ -105,7 +105,7 @@ Review found two new localisation regressions before completion. Payment methods
 
 ## English candidate continuation from ae2b6a5
 
-This batch retains German message IDs and source definitions, saved language preferences, stored option values and the existing request/response contracts. It adds no dependency, financial calculation, statutory document wording, authentication protocol or schema change. The branch remains a draft review candidate. Production readiness is gated by the unresolved items below.
+This batch retains German message IDs and source definitions, saved language preferences, stored option values and the existing request/response contracts. It adds no dependency, financial calculation, statutory document wording, authentication protocol or schema change. The application candidate is `d91fcf6`; the following provenance-only commit records its immutable build inputs. The branch remains a draft review candidate. Production readiness is gated by the unresolved items below.
 
 | Area | Implemented in this continuation | Remaining work |
 | --- | --- | --- |

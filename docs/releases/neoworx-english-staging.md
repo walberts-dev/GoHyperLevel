@@ -2,6 +2,8 @@
 
 This is a review specification. No image has been built or published under it and no staging or production deployment has been performed. The pinned base-image index digests were resolved from Docker Hub on 3 December 2026. See [candidate specification](neoworx-english-candidate.json) and [progress and regression register](../english-localisation.md).
 
+The immutable application source for this specification is [`d91fcf6`](https://github.com/walberts-dev/GoHyperLevel/commit/d91fcf6906342e7ee72b65782801e341fadb641f). The JSON records its full commit and tree IDs, lockfile hash, resolved Dockerfile hash and exact local tag. The following provenance-only commit changes release documentation. Actual candidate/rollback registry digests remain required before execution.
+
 ## Immutable build record
 
 1. After review, resolve the exact full commit on `neoworx/english-localisation`. Require a clean source tree and record that commit, its tree ID and `sha256sum package-lock.json`. Archive that commit with `git archive` into an empty temporary build directory. A build from an uncommitted working tree does not qualify.
