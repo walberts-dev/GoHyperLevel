@@ -47,7 +47,7 @@ export function LockBar({ inv }: { inv: any }) {
     <div className="card notice-card lockbar" data-tour="invoice-lock">
       <Icon name="lock" />
       <div>
-        <strong>{inv.doc_title} {inv.number} festgeschrieben</strong> am {d(inv.finalised_at)}
+        <strong>{t('{document} {number} festgeschrieben', { document: t(inv.doc_title), number: inv.number })}</strong> {t('am {date}', { date: d(inv.finalised_at) })}
         {inv.doc_hash && <span className="muted mono"> {t('· SHA-256')} {String(inv.doc_hash).slice(0, 12)}…</span>}
         <div className="muted small">
           {t('Positionen, Beträge und Kundendaten sind gesperrt. Änderbar bleiben Hinweistext, Fälligkeit und Zahlungslink.')}
@@ -87,13 +87,13 @@ export function FinaliseModal({ inv, onClose, onDone, send, email }: { inv: any;
     const r = await act(() => api.post<any>(send ? `/api/invoices/${inv.id}/send` : `/api/invoices/${inv.id}/finalise`, {}), send ? t('Festgeschrieben und gesendet') : t('Rechnung festgeschrieben'));
     setBusy(false);
     if (r) {
-      if (r.warnings?.length) toast(t('Hinweis: {v0}', { v0: r.warnings[0] }));
+      if (r.warnings?.length) toast(t('Hinweis: {v0}', { v0: t(r.warnings[0]) }));
       onDone(r);
     }
   };
   return (
     <Modal
-      title={`${inv.kind === 'credit_note' ? t('Gutschrift') : t('Rechnung')} ${send ? t('festschreiben und senden') : 'festschreiben'}`}
+      title={`${inv.kind === 'credit_note' ? t('Gutschrift') : t('Rechnung')} ${send ? t('festschreiben und senden') : t('festschreiben')}`}
       onClose={onClose}
       footer={
         <>
@@ -293,7 +293,7 @@ export function PaymentModal({ inv, onClose, onDone }: { inv: any; onClose: () =
   const t = useT('invoices');
   const [amount, setAmount] = useState(fromCents(inv.open_cents));
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
-  const [method, setMethod] = useState(t('Überweisung'));
+  const [method, setMethod] = useState('Überweisung');
   const [note, setNote] = useState('');
   const [skonto, setSkonto] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -330,7 +330,7 @@ export function PaymentModal({ inv, onClose, onDone }: { inv: any; onClose: () =
           <Input type="date" value={date} onChange={setDate} />
         </Field>
         <Field label={t('Art')}>
-          <Select value={method} onChange={setMethod} options={[t('Überweisung'), t('Lastschrift'), t('Bar'), t('PayPal'), t('Karte'), t('Verrechnung')]} />
+          <Select value={method} onChange={setMethod} options={['Überweisung', 'Lastschrift', 'Bar', 'PayPal', 'Karte', 'Verrechnung'].map((method) => [method, t(method)])} />
         </Field>
         <Field label={t("Notiz")}>
           <Input value={note} onChange={setNote} />

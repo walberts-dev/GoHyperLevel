@@ -372,4 +372,7 @@ export default {
   "versendet": "Sent",
   "in Rechnung umgewandelt": "Converted to invoice",
   'unbekannt': 'Unknown',
+  '{document} {number} festgeschrieben': '{document} {number} finalised',
+  'am {date}': 'on {date}',
+  'festschreiben': 'finalise',
 } satisfies Catalog;

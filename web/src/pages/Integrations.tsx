@@ -138,7 +138,7 @@ export function IntegrationsCatalog({ agency, after }: { agency: boolean; after?
             {t('Alle')}
           </button>
           {cats.map((c) => (
-            <button key={t(c)} className={`chip${cat === c ? ' on' : ''}`} onClick={() => setCat(cat === c ? '' : c)}>
+            <button key={c} className={`chip${cat === c ? ' on' : ''}`} onClick={() => setCat(cat === c ? '' : c)}>
               {t(c)}
             </button>
           ))}
