@@ -1,5 +1,7 @@
 # NeoWorx English localisation progress
 
+Current release decision (3 December 2026): **production NO-GO**. Complete unfiltered gates, the actual image, security findings and verified staging/rollback results are in the [latest release report](releases/2026-12-03-staging-verification.md). Earlier sections retain their milestone history.
+
 The work starts from GoHyperLevel v1.0.77 (`09ea313`) on `neoworx/english-localisation`.
 
 Scope is British English UI copy for South Africa, the UK and the US. The native runtime uses the browser’s regional English locale for formatting and falls back to `en-GB`. German remains the source language and an explicit user option. Production account creation paths initialise new profiles in English using the existing language column. Existing saved choices, the browser-language API option and the login language switch retain their behaviour. The demo fixture keeps its language-neutral test data.
@@ -173,3 +175,68 @@ npm test -- --maxWorkers=1 --no-file-parallelism tests/tenant-isolation.test.ts 
 ```
 
 These filters are for the focused regression report. They do not replace the complete isolation release gate. Run that gate without a name filter in a stable, dedicated test session and retain its complete output.
+
+## Release-gate continuation — 3 December 2026
+
+**Production NO-GO; isolated fictional-data staging, image rollback and backup restoration executed.** The immutable application source is `fef7348ab829cfa9f54bb24c28ad9cc3cda2a17f`, replacing `d91fcf6`. Subsequent test/evidence/staging configuration changes do not change its application code. Full details, regression origins and retained evidence are in the [release verification report](releases/2026-12-03-staging-verification.md), [immutable manifest](releases/neoworx-english-candidate.json) and [Docker staging/rollback procedure](releases/neoworx-english-staging.md).
+
+### Coverage and implementation
+
+Six new native lazy catalogues contain **799 entries**: MCP server setup/approval UI (123), agency sign-in and SSO (119), partner links (44), SaaS administration/billing (219), cloud console/settings (236), and core Agent/MCP display metadata (58). Additional copy covers Agent AI-builder examples/readiness, composed agency audit summaries and eight built-in Agent templates. The templates use English for explicitly English new-template requests; ordinary/German requests preserve German source defaults, and customer overrides/existing agents are not rewritten. Names, instructions, starter prompts, tool IDs and safety settings are covered by localisation regressions.
+
+German source strings, merge tags, submitted identifiers, saved preferences, financial calculations, legal requirements, authentication protocols and API shapes remain intact. Provider/third-party tool text, stored legal/customer content and unrecognised diagnostics remain distinct from translated chrome. No dependency or migration was added. AGPL licensing and upstream attribution remain.
+
+### Verification and regression register
+
+| Check | Actual result |
+| --- | --- |
+| Native i18n, TypeScript, actual image production build/licences | Passed on the application candidate |
+| Full unfiltered tenant isolation | **11 passed**, all assertions; no additional OOM |
+| Full unfiltered cloud isolation | **9 passed**, all assertions, including deletion; no additional OOM |
+| Privacy/teardown | **11 passed**, original teardown timeout retained |
+| Full MCP sweep | **13 passed**, whole enumerated catalogue; normal write triggers plus virtual/FTS content checks |
+| Full unfiltered application | **430 files: 417 passed, 12 failed, 1 skipped. 6,017 tests passed, 21 failed, 8 skipped**; 69 minutes, no new OOM |
+| Fresh upstream comparison | All tests in the same 12 failing files at `09ea313`: **252 passed, 6 failed**; **15 candidate assertions were new** |
+| Controlled saved-German diagnostic | **77 passed** with original assertions and explicit saved German choices. Initial attempt failed with disk `ENOSPC` and skipped fixture-dependent cases; retained and not counted as success. |
+| Bilingual Chromium | **12 checks passed**, no page errors: agency sign-in/SSO, MCP setup/form, partner links, SaaS, Agent templates, public/protected portal routes |
+| Actual staging | Native auth/member/account denials, new-user English, saved English/German restart persistence, UID 1000, disabled ChatGPT/bridge verified |
+| Actual image rollback / backup restore | Prior `d91fcf6` image retained fictional data and German preference; separate-volume restoration recovered earlier data and English preference with later marker absent. Strict health passed after disk cleanup; staging stopped. |
+
+The **six reproduced upstream assertions** concern presence task mapping, two birthday/date catch-up cases, appointment cancellation, spatial hover styles and the custom-role contacts/tasks expectation. They remain visible and are not labelled harmless. Additional read-only/custom-role negative access tests pass. The historical demo/Docker failures did not recur; the invalid `.env.example` line was repaired without changing values.
+
+The **15 new assertions** in the preserved complete run were: ten Companion/Jarvis German-copy expectations after the new English default, one first-download JS budget, two Agency-tab parser expectations after native `t()` wrapping, one README documentation index and one OSS fixture heuristic. Existing German-copy fixtures now select German explicitly and check the initial English default; an additional bilingual Companion-name/customer-text regression is added. Agency source parsing now recognises native translations while retaining every tab assertion. The missing README link and synthetic password prefix are corrected without weakening documentation/secret rules. Later focused results are recorded below; the original full run remains **21 failed**, and no second full run is claimed after these harness/documentation corrections.
+
+The remaining **new application regression** is first-download JavaScript at **164,696 bytes gzip**, **856 bytes above** the unchanged 163,840-byte test budget. The prior guided-tour chunk warning does not recur (engine about 424 KB; English steps remain separate), but that does not excuse the separate first-download failure. No bundle threshold or test timeout was raised.
+
+### Immutable image and security
+
+Candidate config ID: `sha256:1bbceac989869cea0a8577dce7e1d79fbc51e171dc6d422bceaba5d92918326c`. Verified local OCI manifest: `sha256:1c91f9d517321bccf25a86fd2f8b0905aea12c21a425d7c512b43e2720e880ed`. These are different kinds of digest; no registry publication is claimed. Clean source/lockfile/recipe/archive checksums and the prior-image digest are in the manifest. The exact source archive and both OCI archives remain retained in Cloud. Actual image SBOMs and full findings are [version controlled](releases/evidence/2026-12-03/).
+
+Trivy reports **1 critical, 36 high, 29 medium, 11 low** image findings. The critical finding describes Windows `cross-spawn` behaviour in global npm on this Linux image; no exception is accepted. Alpine BusyBox/OpenSSL, global npm and runtime dependency findings require review/remediation. `npm audit` reports **4 critical, 1 high, 6 moderate, 2 low** package findings across all locked dependencies, and **5 moderate** at runtime. Unchanged upstream versions establish origin, not safety. No dependency upgrades, automatic fixes, ignored findings or production risk acceptance occurred.
+
+### Remaining Priority 1 gaps and blockers
+
+- Extension/generated MCP metadata beyond the 58 core display entries, remaining generated summaries, provider-origin diagnostics and residual server-generated copy. Mixed-language proactive digest composition needs explicit English coverage. Stored customer records and statutory legal wording are not bulk-translated.
+- The new bundle-budget regression and the six reproduced baseline assertions need resolution/assessment, followed by the appropriate final full validation. Passing focused repairs do not make the preserved full run green.
+- Serious image findings require a separately reviewed security/dependency candidate. No production approval is possible on these findings.
+- ChatGPT subscription sign-in and the local bridge remain disabled. Compatibility, hosted/paid approval, credential persistence/refresh and the lack of an environment lock on `bridge_enabled` still require separate review.
+- A future production decision requires reviewed registry identity/publication, adequate staging capacity and an approved release. No production deployment, RackZar access or merge occurred.
+
+### Bilingual candidate captures
+
+| Screen | English | German |
+| --- | --- | --- |
+| Agency sign-in | [English](assets/english-localisation/release-gate-2026-12-03/en-signin.png) | [German](assets/english-localisation/release-gate-2026-12-03/de-signin.png) |
+| MCP setup form | [English](assets/english-localisation/release-gate-2026-12-03/en-mcp-form.png) | [German](assets/english-localisation/release-gate-2026-12-03/de-mcp-form.png) |
+| Partner links | [English](assets/english-localisation/release-gate-2026-12-03/en-partners.png) | [German](assets/english-localisation/release-gate-2026-12-03/de-partners.png) |
+| SaaS administration | [English](assets/english-localisation/release-gate-2026-12-03/en-saas.png) | [German](assets/english-localisation/release-gate-2026-12-03/de-saas.png) |
+| Agent templates | [English](assets/english-localisation/release-gate-2026-12-03/en-templates.png) | [German](assets/english-localisation/release-gate-2026-12-03/de-templates.png) |
+| Public portal | [English](assets/english-localisation/release-gate-2026-12-03/en-portal.png) | [German](assets/english-localisation/release-gate-2026-12-03/de-portal.png) |
+
+### Final focused repairs
+
+Latest completed outcomes across the seven repaired files cover **127 passing tests**, no failures or skips, including the new bilingual Companion persistence check. The first focused run had 126 passes and one OSS heuristic failure on a public IP example inside a CVE advisory. The advisory line now has an explicit native `oss-check: allow` note for that public example; all original vulnerability fields are unchanged and no vulnerability exception exists. The unchanged OSS suite then passed **11/11**. Native `i18n:check`, `docs:check` and `oss:check` pass. [Focused evidence](releases/evidence/2026-12-03/focused-repairs.json) preserves the first failure and latest per-file outcomes; [raw-log checksums](releases/evidence/2026-12-03/private-log-checksums.json) index private retained logs.
+
+These focused outcomes verify repairs to **14 of the 15 newly failing assertions** from the complete run. They do not replace its 6,017 passed / 21 failed / 8 skipped result. The new bundle-budget assertion and six reproduced baseline assertions remain unresolved. Application/runtime source has not changed since the verified image; only test harness, documentation and staging configuration follow-up changes are added here.
+
+The write-tracker regression also covers writes that leave contents unchanged: native SQLite change-counter accounting supplements the virtual/shadow digests while accounting for ordinary trigger-ledger writes. Both instrumentation regressions pass, and the separate **complete MCP sweep passes 13/13 again** with this stronger instrumentation. [Repeat evidence](releases/evidence/2026-12-03/mcp-strengthened.json) retains the exact command and result. The application source in the image is unchanged.

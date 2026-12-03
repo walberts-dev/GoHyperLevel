@@ -14,6 +14,8 @@ export function trackSqliteChanges(db: Db) {
     return hash.digest('hex');
   };
   let before = new Map<string, string>();
+  const totalChanges = () => Number(db.get<{ n: number }>('SELECT total_changes() AS n')!.n);
+  let changesAtReset = 0;
   db.raw.exec('CREATE TEMP TABLE IF NOT EXISTS _sweep_changes (tbl TEXT)');
   for (const { name, type } of tables) {
     if (type !== 'table') continue;
@@ -25,10 +27,16 @@ export function trackSqliteChanges(db: Db) {
     reset() {
       db.raw.exec('DELETE FROM _sweep_changes');
       before = new Map(indirect.map(({ name }) => [name, digest(name)]));
+      changesAtReset = totalChanges();
     },
     tables() {
       const changed = new Set(db.all<{ tbl: string }>('SELECT DISTINCT tbl FROM _sweep_changes').map(row => row.tbl));
-      for (const { name } of indirect) if (before.get(name) !== digest(name)) changed.add(name);
+      let indirectChanged = false;
+      for (const { name } of indirect) if (before.get(name) !== digest(name)) { changed.add(name); indirectChanged = true; }
+      // Digests alone miss same-value or net-zero shadow writes. Each ordinary row event
+      // contributes one real change and one ledger insert; any surplus remains observable.
+      const ledgerRows = Number(db.get<{ n: number }>('SELECT COUNT(*) AS n FROM _sweep_changes')!.n);
+      if (!indirectChanged && totalChanges() - changesAtReset > 2 * ledgerRows) changed.add('__unattributed_sqlite_write__');
       return [...changed];
     },
   };

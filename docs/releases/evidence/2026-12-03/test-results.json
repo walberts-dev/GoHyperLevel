@@ -1,0 +1,323 @@
+{
+  "application_source_commit": "fef7348ab829cfa9f54bb24c28ad9cc3cda2a17f",
+  "native_test_flags": [
+    "--maxWorkers=1",
+    "--no-file-parallelism"
+  ],
+  "memory_controls": {
+    "NODE_OPTIONS": "--max-old-space-size=2048",
+    "MALLOC_ARENA_MAX": "2",
+    "MALLOC_TRIM_THRESHOLD_": "131072"
+  },
+  "assertions_or_timeouts_weakened": false,
+  "gates": {
+    "tenant": {
+      "source_commit": "fef7348ab829cfa9f54bb24c28ad9cc3cda2a17f",
+      "exit_code": 0,
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--maxWorkers=1",
+        "--no-file-parallelism",
+        "tests/tenant-isolation.test.ts",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/workspace/work/release-gate-20261203/tenant-final-bounded.vitest.json"
+      ],
+      "started_utc": "2026-12-03T09:20:13.656475+00:00",
+      "finished_utc": "2026-12-03T09:27:43.739615+00:00",
+      "files": 1,
+      "tests": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "peak_sampled_cgroup_bytes": 5566873600,
+      "memory_events_before": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0",
+      "memory_events_after": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0",
+      "raw_log_sha256": "fc5665868b53b608e80aad149411669f3573ebfca96fca137d4e1a5ce811cf63",
+      "vitest_json_sha256": "a967a07c0b9777f4200cb645bfe13009ba3b0bedfa252c5e0ddece6600a7c72c"
+    },
+    "cloud": {
+      "source_commit": "fef7348ab829cfa9f54bb24c28ad9cc3cda2a17f",
+      "exit_code": 0,
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--maxWorkers=1",
+        "--no-file-parallelism",
+        "tests/cloud-isolation.test.ts",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/workspace/work/release-gate-20261203/cloud-final-bounded.vitest.json"
+      ],
+      "started_utc": "2026-12-03T09:27:43.809243+00:00",
+      "finished_utc": "2026-12-03T09:32:03.946566+00:00",
+      "files": 1,
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "peak_sampled_cgroup_bytes": 3929300992,
+      "memory_events_before": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0",
+      "memory_events_after": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0",
+      "raw_log_sha256": "15743885f6939c2d48f757c28f636a08739a47bb6906b99aca08f66ba4e231d4",
+      "vitest_json_sha256": "2f17b4d9c966316b5dbfa0d5dfa2a8ec101ac068f3b71a439db5cf8ae4f88690"
+    },
+    "privacy": {
+      "source_commit": "fef7348ab829cfa9f54bb24c28ad9cc3cda2a17f",
+      "exit_code": 0,
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--maxWorkers=1",
+        "--no-file-parallelism",
+        "tests/privacy-coverage.test.ts",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/workspace/work/release-gate-20261203/privacy-final-bounded.vitest.json"
+      ],
+      "started_utc": "2026-12-03T09:32:04.026905+00:00",
+      "finished_utc": "2026-12-03T09:32:34.035962+00:00",
+      "files": 1,
+      "tests": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "peak_sampled_cgroup_bytes": 2286694400,
+      "memory_events_before": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0",
+      "memory_events_after": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0",
+      "raw_log_sha256": "46ea1fef3087ff1a2dbd44f44178277b16911b07f663523f93037261b4c95080",
+      "vitest_json_sha256": "cbf3c1e6342df27ac00e3215a097c50df67f31ffc8043f68a6ac140cb4f0ec6f"
+    },
+    "mcp": {
+      "source_commit": "fef7348ab829cfa9f54bb24c28ad9cc3cda2a17f",
+      "exit_code": 0,
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--maxWorkers=1",
+        "--no-file-parallelism",
+        "tests/mcp-sweep.test.ts",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/workspace/work/release-gate-20261203/mcp-final-bounded.vitest.json"
+      ],
+      "started_utc": "2026-12-03T09:32:34.083569+00:00",
+      "finished_utc": "2026-12-03T09:35:04.108492+00:00",
+      "files": 1,
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "peak_sampled_cgroup_bytes": 3173761024,
+      "memory_events_before": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0",
+      "memory_events_after": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0",
+      "raw_log_sha256": "986b764d9e4fd0e033e2526cd2935d6844b2005beb0641ac4f61398d6b3f3ea7",
+      "vitest_json_sha256": "c9cc4b4fa700028eaab33974ad3581253e7e2b22bd52b30c9e4ec124867a1a36"
+    },
+    "full": {
+      "source_commit": "fef7348ab829cfa9f54bb24c28ad9cc3cda2a17f",
+      "exit_code": 1,
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--maxWorkers=1",
+        "--no-file-parallelism",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/workspace/work/release-gate-20261203/full-final-bounded.vitest.json"
+      ],
+      "started_utc": "2026-12-03T09:35:04.389390+00:00",
+      "finished_utc": "2026-12-03T10:44:05.299922+00:00",
+      "files": 430,
+      "tests": 6046,
+      "passed": 6017,
+      "failed": 21,
+      "skipped": 8,
+      "peak_sampled_cgroup_bytes": 3051450368,
+      "memory_events_before": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0",
+      "memory_events_after": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0",
+      "raw_log_sha256": "029cd18eaf2b22fd1c3b20d02f293d273e54439c6a397a2dfa0e020a62a217da",
+      "vitest_json_sha256": "b7977c0eace7f5ea7334bb2c42318499e53379c677b3695e53ee4519ba866c58",
+      "failures": [
+        {
+          "file": "bundle-budget.test.ts",
+          "test": "web bundle keeps the first download within budget (JS and CSS, gzip)",
+          "origin": "new relative to upstream comparison",
+          "diagnostic": "AssertionError: first-download JS is 161 KB gzip: assets/index-69JODdAu.js 11.0, assets/app-BYTk4peW.js 56.5, assets/react-D8SuotAj.js 67.4, assets/icons-DHM6PEa4.js 25.9: expected 164696 to be less than 163840"
+        },
+        {
+          "file": "companion-live.test.ts",
+          "test": "Jarvis live in the app a new lead: spoken when the companion is open, a silent card for the next within 3 minutes, push when closed – deduped",
+          "origin": "new relative to upstream comparison",
+          "diagnostic": "AssertionError: expected 'New lead: Lea Neu via manuell. Shall …' to match /^Neuer Lead: Lea Neu über manuell\\. S…/"
+        },
+        {
+          "file": "companion-live.test.ts",
+          "test": "Jarvis live in the app priority digest and quiet hours: collected for the next check-in, which says so",
+          "origin": "new relative to upstream comparison",
+          "diagnostic": "AssertionError: expected 'Seit dem letzten Check-in: New lead: …' to match /^Seit dem letzten Check-in: Neuer Lea…/"
+        },
+        {
+          "file": "companion-live.test.ts",
+          "test": "Jarvis live in the app unanswered message after each person’s own threshold; the AI prepares a reply when the level allows it",
+          "origin": "new relative to upstream comparison",
+          "diagnostic": "AssertionError: expected [] to have a length of 1 but got +0"
+        },
+        {
+          "file": "companion.test.ts",
+          "test": "settings per person and sub-account starts as the neutral \"Assistent\" with the HyperLevel Agent, saves choices and refuses foreign agents",
+          "origin": "new relative to upstream comparison",
+          "diagnostic": "AssertionError: expected { …(11) } to match object { name: 'Assistent', …(5) }"
+        },
+        {
+          "file": "companion.test.ts",
+          "test": "settings per person and sub-account follows the sub-account’s and the agency’s default name, keeps an own name, and carries avatar and tone",
+          "origin": "new relative to upstream comparison",
+          "diagnostic": "AssertionError: expected 'Assistant' to be 'Assistent' // Object.is equality"
+        },
+        {
+          "file": "companion.test.ts",
+          "test": "settings per person and sub-account teaches the agent its companion role only in focus-mode runs",
+          "origin": "new relative to upstream comparison",
+          "diagnostic": "AssertionError: expected '# Plugins (Werkstatt)\\nÄußert der Nut…' to contain '„Assistent“'"
+        },
+        {
+          "file": "companion.test.ts",
+          "test": "GET /api/companion/briefing (\"Was brennt?\") ranks what burns from the viewer’s own data, with steps for the agent and live tiles – without AI",
+          "origin": "new relative to upstream comparison",
+          "diagnostic": "AssertionError: expected '1 overdue invoice · €1,200 open' to contain '1.200'"
+        },
+        {
+          "file": "companion.test.ts",
+          "test": "proactive check-ins sends one when due, waits out the interval, skips an unchanged one and respects the quiet hours",
+          "origin": "new relative to upstream comparison",
+          "diagnostic": "AssertionError: expected 'Assistant: 3 things need you' to match /^Assistent: \\d Sachen brauchen dich$/"
+        },
+        {
+          "file": "docs.test.ts",
+          "test": "the repository documentation every docs page is linked, and README.md is the index of them all",
+          "origin": "new relative to upstream comparison",
+          "diagnostic": "AssertionError: expected [ { file: 'README.md', …(3) } ] to deeply equal []"
+        },
+        {
+          "file": "easy-settings.test.ts",
+          "test": "Agentur in Einfach-Modus reads the real tab list of Agency.tsx",
+          "origin": "new relative to upstream comparison",
+          "diagnostic": "AssertionError: expected 1 to be greater than 15"
+        },
+        {
+          "file": "easy-settings.test.ts",
+          "test": "Agentur in Einfach-Modus shows every tab in Profi, the weekly ones plus the open one in Einfach-Modus",
+          "origin": "new relative to upstream comparison",
+          "diagnostic": "AssertionError: expected [ 'api' ] to deeply equal []"
+        },
+        {
+          "file": "gaps-sites-marketing.test.ts",
+          "test": "own roles assigns areas, enforces read-only areas, follows role changes and lets go on manual edits",
+          "origin": "reproduced at upstream 09ea313",
+          "diagnostic": "AssertionError: expected [ 'contacts', 'dashboard', …(2) ] to deeply equal [ 'contacts', 'dashboard', 'funnels' ]"
+        },
+        {
+          "file": "jarvis-bizdev.test.ts",
+          "test": "the scheduler: Wachstums-Briefing and Wochenbilanz respects the quiet hours, comes once a day, and stays silent when nothing is new",
+          "origin": "new relative to upstream comparison",
+          "diagnostic": "AssertionError: expected { Object (locationId, userIds, ...) } to match object { kind: 'checkin', …(1) }"
+        },
+        {
+          "file": "jarvis-bizdev.test.ts",
+          "test": "the agent: role prompt, fallback models, rules when no model answers every model fails → a rule-based answer from the numbers, different per question – not an error, not a canned sentence",
+          "origin": "new relative to upstream comparison",
+          "diagnostic": "AssertionError: expected 'The model is away for a moment – here…' to match /1\\.200\\s€/"
+        },
+        {
+          "file": "oss.test.ts",
+          "test": "oss-check rules the repository itself is clean (tracked files, generic rules)",
+          "origin": "new relative to upstream comparison",
+          "diagnostic": "AssertionError: expected [ { …(4) }, { …(4) } ] to deeply equal []"
+        },
+        {
+          "file": "presence.test.ts",
+          "test": "presence model (shared with the browser) has an area for every menu entry, the same as the menu (web/src/main.tsx)",
+          "origin": "reproduced at upstream 09ea313",
+          "diagnostic": "AssertionError: tasks: expected 'contacts' to be 'tasks' // Object.is equality"
+        },
+        {
+          "file": "races2.test.ts",
+          "test": "birthday and date workflows catch up on days the server was off (up to 3 days back, once per contact, date and year) Geburtstag (contact.birthday): a missed day is sent late; older days, a new or a paused workflow are not",
+          "origin": "reproduced at upstream 09ea313",
+          "diagnostic": "AssertionError: expected [] to deeply equal [ { …(2) } ]"
+        },
+        {
+          "file": "races2.test.ts",
+          "test": "birthday and date workflows catch up on days the server was off (up to 3 days back, once per contact, date and year) Datum erreicht (date.reached): the same rule",
+          "origin": "reproduced at upstream 09ea313",
+          "diagnostic": "AssertionError: expected +0 to be 1 // Object.is equality"
+        },
+        {
+          "file": "wfx-crm.test.ts",
+          "test": "deal, task, appointment books, reschedules and cancels appointments",
+          "origin": "reproduced at upstream 09ea313",
+          "diagnostic": "AssertionError: expected 'confirmed' to be 'cancelled' // Object.is equality"
+        },
+        {
+          "file": "xr-spatial.test.ts",
+          "test": "the Raum-Modus stylesheets shows what a pointer would only reveal: every hover-reveal in the app’s CSS is switched on here",
+          "origin": "reproduced at upstream 09ea313",
+          "diagnostic": "AssertionError: Hover-only controls need a line in web/src/xr/spatial.css (\"no hover-only actions\"): .nav-fav-x, .palette-fav: expected [ '.nav-fav-x', '.palette-fav' ] to deeply equal []"
+        }
+      ]
+    }
+  },
+  "baseline_comparison": {
+    "source_commit": "09ea313839fcc83c9c05b040aec32c392f5d0691",
+    "scope": "All assertions in the 12 files with failures in the complete candidate run; not a second full upstream run",
+    "files": 12,
+    "passed": 252,
+    "failed": 6,
+    "skipped": 0,
+    "status": {
+      "name": "baseline-failures-bounded",
+      "cwd": "/workspace/work/release-gate-20261203/upstream09",
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--maxWorkers=1",
+        "--no-file-parallelism",
+        "tests/bundle-budget.test.ts",
+        "tests/companion-live.test.ts",
+        "tests/companion.test.ts",
+        "tests/docs.test.ts",
+        "tests/easy-settings.test.ts",
+        "tests/gaps-sites-marketing.test.ts",
+        "tests/jarvis-bizdev.test.ts",
+        "tests/oss.test.ts",
+        "tests/presence.test.ts",
+        "tests/races2.test.ts",
+        "tests/wfx-crm.test.ts",
+        "tests/xr-spatial.test.ts",
+        "--reporter=verbose",
+        "--reporter=json",
+        "--outputFile=/workspace/work/release-gate-20261203/baseline-failures-bounded.vitest.json"
+      ],
+      "source_commit": "09ea313839fcc83c9c05b040aec32c392f5d0691",
+      "started_utc": "2026-12-03T12:55:06.725635+00:00",
+      "memory_events_before": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0",
+      "exit_code": 1,
+      "node_options": "--max-old-space-size=2048",
+      "malloc_arena_max": "2",
+      "pid": 71101,
+      "finished_utc": "2026-12-03T12:57:06.745783+00:00",
+      "memory_events_after": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0"
+    },
+    "new_candidate_failures": 15,
+    "reproduced_candidate_failures": 6,
+    "raw_log_sha256": "cfd45c2d21a124d9417629bedf1a0712f5b618d21f62f807d879393fab748031"
+  }
+}

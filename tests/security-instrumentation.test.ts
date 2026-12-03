@@ -21,6 +21,13 @@ it('tracks ordinary writes and FTS shadow changes without unsafe shadow-table tr
     expect(tracker.tables()).toEqual([]);
     db.run('DELETE FROM messages_fts');
     expect(tracker.tables()).toContain('messages_fts');
+    tracker.reset();
+    db.run('UPDATE messages SET id = id');
+    expect(tracker.tables()).toEqual(['messages']);
+    tracker.reset();
+    // The content is identical, but the old trigger instrumentation would still detect this write.
+    db.run('UPDATE messages_fts_config SET v = v');
+    expect(tracker.tables()).toContain('__unattributed_sqlite_write__');
   } finally { db.close(); }
 });
 

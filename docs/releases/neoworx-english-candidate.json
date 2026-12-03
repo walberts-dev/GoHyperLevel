@@ -1,34 +1,77 @@
 {
-  "status": "specification-only; blocked pending release gates; no image built or published",
+  "status": "Built, scanned and verified in isolated local staging; production NO-GO: serious vulnerabilities and test failures remain; unpublished",
   "source": {
     "repository": "https://github.com/walberts-dev/GoHyperLevel",
     "branch": "neoworx/english-localisation",
-    "baseline_commit": "ae2b6a55d8251e2ca83d588c5eab5538b1cf60a4",
-    "candidate_commit": "d91fcf6906342e7ee72b65782801e341fadb641f",
+    "baseline_commit": "09ea313839fcc83c9c05b040aec32c392f5d0691",
+    "candidate_commit": "fef7348ab829cfa9f54bb24c28ad9cc3cda2a17f",
     "lockfile": "package-lock.json from candidate_commit",
     "context": "git archive candidate_commit; clean tracked source only",
-    "tree": "ab437b9a574214a4f3795d844e1fdd7aa4c05e32",
+    "tree": "7871040a9f2e0812c384d11f3bac97c0cc05cd20",
     "lockfile_sha256": "f168892e9de5c6959dd81d275cc63a16e668626390b2d058ac7df837c953e970",
-    "review_note": "Application candidate is this immutable commit. The subsequent specification-only commit resolves provenance fields without changing runtime source."
+    "review_note": "Application/runtime source is this immutable commit. Subsequent release evidence and staging configuration changes do not change its image.",
+    "previous_candidate_commit": "d91fcf6906342e7ee72b65782801e341fadb641f",
+    "archive_sha256": "f3a443acad0b1439a4238fca767436fdb763926a113f46462b304b1e66a37d3d",
+    "source_archive": "candidate-source.tar.gz retained with the uncompressed archive checksum recorded above"
   },
   "build": {
     "platform": "linux/amd64",
     "builder_image": "node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
     "runtime_image": "node:22.23.5-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
-    "dockerfile": "Dockerfile with only the two FROM references resolved to the pinned images",
-    "tag": "neoworx-hyperlevel:english-d91fcf6906342e7ee72b65782801e341fadb641f",
-    "revision_label": "org.opencontainers.image.revision=d91fcf6906342e7ee72b65782801e341fadb641f",
+    "dockerfile": "docs/releases/evidence/2026-12-03/resolved.Dockerfile; pinned FROM references plus session CA secret mounts in npm steps only",
+    "tag": "neoworx-hyperlevel:english-fef7348ab829cfa9f54bb24c28ad9cc3cda2a17f",
+    "revision_label": "org.opencontainers.image.revision=fef7348ab829cfa9f54bb24c28ad9cc3cda2a17f",
     "dependencies": "npm ci from the unchanged lockfile; no dependency upgrades",
-    "output": "Record local image ID, build metadata and final registry manifest digest after an independently authorised publication",
-    "resolved_dockerfile_sha256": "faac74ae56764f629fb45e6c0c2a427cba40319a0983b296aca8e6a9c3e78ae5"
+    "output": "Locally built Docker image and verified OCI archive; no registry publication",
+    "resolved_dockerfile_sha256": "a3a18f833e103d294d4cd99a6fbabfb7629217ef0d7945299aa6519e2a07574b",
+    "session_trust": "BuildKit proxy_ca secret supplied to npm steps only; certificate excluded from layers; TLS verification enabled",
+    "frontend_resolved_digest": "sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e"
   },
   "release": {
-    "candidate_image": "REQUIRED: registry/repository@sha256:<64 hex>; never latest or a tag alone",
-    "known_good_image": "REQUIRED: retained registry/repository@sha256:<64 hex>",
+    "candidate_image": "sha256:1bbceac989869cea0a8577dce7e1d79fbc51e171dc6d422bceaba5d92918326c",
+    "known_good_image": "sha256:8b5aed2e3f56840ecfdf3533230d72a29859708e1c5f4869f208ffd44fadcae3",
     "sign_in": "PGHL_SUBSCRIPTION_SIGNIN=off",
     "hosted": "PGHL_HOSTED=1; omit PGHL_CHATGPT_SIGNIN_APPROVED",
     "bridge": "Verify /api/agent/agency-settings bridge_enabled=false before verification and before any rollout. No environment lock exists in this version.",
     "state": "Separate staging volume; synthetic data; no production accounts or credentials",
-    "licence": "AGPL-3.0-only; retain LICENSE, NOTICE, upstream attribution and corresponding reviewed source"
+    "licence": "AGPL-3.0-only; retain LICENSE, NOTICE, upstream attribution and corresponding reviewed source",
+    "rollback_gate": "PASS: actual d91fcf6 image replacement retained data and German preference; separate-volume restoration recovered earlier data and English preference; local prior OCI artifact retained, daemon copy removed after rehearsal to free vfs storage",
+    "production_decision": "NO-GO",
+    "rollback_source_commit": "d91fcf6906342e7ee72b65782801e341fadb641f",
+    "rollback_oci_manifest_digest": "sha256:5193cece8be69a7dfcff84090e84741ccab60ab90062bf3429339c11988dda60",
+    "rollback_note": "This is a verified prior application image for the rehearsal, not a security-approved production image; pinned dependency/base vulnerabilities are not remediated by rollback."
+  },
+  "artifacts": {
+    "local_image_config_digest": "sha256:1bbceac989869cea0a8577dce7e1d79fbc51e171dc6d422bceaba5d92918326c",
+    "oci_manifest_digest": "sha256:1c91f9d517321bccf25a86fd2f8b0905aea12c21a425d7c512b43e2720e880ed",
+    "oci_archive_sha256": "e566cb0c1ecd5342889be715962d6b0b6ca107927491ee56a02919842d2db694",
+    "oci_archive": "candidate.oci.tar retained in the Cloud release-gate workspace",
+    "rootfs_diff_ids_verified": true,
+    "all_oci_blobs_verified": true,
+    "registry_digest": null,
+    "registry_note": "OCI manifest digest is an archive digest, not a published registry reference. Docker image config digest is recorded separately.",
+    "platform": "linux/amd64",
+    "sbom_cyclonedx": "evidence/2026-12-03/candidate.cdx.json",
+    "sbom_spdx": "evidence/2026-12-03/candidate.spdx.json",
+    "docker_save_archive": "candidate.docker.tar retained privately in the Cloud workspace; import with docker image load and verify config ID/source label",
+    "docker_save_archive_sha256": "52d255d6d4c6ee4a6fbd3e7fad40259e48a189d6e8ae854ffae79b4bfa236761"
+  },
+  "security": {
+    "scanner": "Trivy 0.77.0",
+    "database": {
+      "Version": 2,
+      "NextUpdate": "2026-12-04T07:07:50.68338213Z",
+      "UpdatedAt": "2026-12-03T07:07:50.6833825Z",
+      "DownloadedAt": "2026-12-03T09:03:57.272403073Z"
+    },
+    "image_findings": {
+      "HIGH": 36,
+      "MEDIUM": 29,
+      "LOW": 11,
+      "CRITICAL": 1
+    },
+    "exceptions": [],
+    "dependency_changes": false,
+    "reports": "evidence/2026-12-03/; serious findings require separate remediation/assessment; none suppressed"
   }
 }

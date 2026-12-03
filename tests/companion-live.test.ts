@@ -353,6 +353,9 @@ describe('Jarvis live in the app', () => {
     pinClock('2026-07-14T10:00:00Z'); // 12:00 in Berlin – outside the default quiet hours
     t = await startTestApp();
     await t.setup();
+    // Assert the new default, then explicitly select German for the existing German-copy fixtures.
+    expect((await t.api.get('/api/me')).data.user.lang).toBe('en');
+    expect((await t.api.put('/api/me/language', { lang: 'de' })).status).toBe(200);
     A = t.api.location;
     me = t.app.db.get<{ id: string }>("SELECT id FROM users WHERE email = 'chef@example.com'")!.id;
     t.app.services.pushNotify = async (p: any) => {
@@ -373,6 +376,7 @@ describe('Jarvis live in the app', () => {
     ottoId = t.app.db.get<{ id: string }>("SELECT id FROM users WHERE email = 'otto@example.com'")!.id;
     otto = client(t.base, { 'x-pghl': '1' });
     await otto('POST', '/api/auth/login', { email: 'otto@example.com', password: 'passwort-12345' });
+    expect((await otto('PUT', '/api/me/language', { lang: 'de' })).status).toBe(200);
     // both use the companion (a prefs row)
     expect((await t.api.put('/api/companion/prefs', { initiative: 'balanced' })).status).toBe(200);
     expect((await otto('PUT', '/api/companion/prefs', { initiative: 'low' }, { 'x-location-id': A })).status).toBe(200);

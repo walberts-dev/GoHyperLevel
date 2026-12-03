@@ -1,9 +1,9 @@
-# Review-only staging candidate. Supply an image@sha256 digest, never a floating tag.
+# Isolated staging only. Supply a verified local sha256 image ID or registry image@sha256 digest.
 # See docs/english-localisation.md for the release gate and rollback procedure.
 name: neoworx-english-staging
 services:
   gohigh:
-    image: ${CANDIDATE_IMAGE:?set a reviewed registry image@sha256 digest}
+    image: ${CANDIDATE_IMAGE:?set a verified immutable image ID or registry digest}
     pull_policy: never
     restart: unless-stopped
     cap_drop: [ALL]
@@ -14,6 +14,7 @@ services:
       PGHL_DATA_DIR: /data
       PGHL_BASE_URL: http://localhost:4701
       PGHL_BEHIND_PROXY: "0"
+      PGHL_HOST: 0.0.0.0
       PGHL_SUBSCRIPTION_SIGNIN: "off"
       PGHL_HOSTED: "1"
       PORT: "4700"
