@@ -459,6 +459,19 @@ describe('Jarvis live in the app', () => {
     await t.api.put('/api/companion/prefs', { events: { triggers: { lead_new: { priority: 'interrupt' } } }, initiative: 'balanced' });
   });
 
+  it('renders queued digest titles in the requested language and preserves contact names', async () => {
+    await t.api.put('/api/companion/prefs', { events: { triggers: { lead_new: { priority: 'digest' } } }, initiative: 'low' });
+    const name = 'Neue Firma Müller';
+    await t.api.post('/api/contacts', { first_name: name, email: 'digest-language@example.com' });
+    await flush();
+    expect(eventsOf(me)[0].title).toBe(`Neuer Lead: ${name}`);
+    const r = await t.api.post('/api/companion/checkins/run', { lang: 'en' });
+    expect(r.status).toBe(200);
+    expect(r.data.digest[0].title).toBe(`New lead: ${name}`);
+    expect(r.data.offer).toContain(`Since the last check-in: New lead: ${name}.`);
+    await t.api.put('/api/companion/prefs', { events: { triggers: { lead_new: { priority: 'interrupt' } } }, initiative: 'balanced' });
+  });
+
   it('rights and assignment: an invoice trigger never reaches someone without the invoices area; an assigned record only its owner', async () => {
     const k = (await t.api.post('/api/contacts', { first_name: 'Ida', email: 'ida@example.com' })).data;
     await flush();

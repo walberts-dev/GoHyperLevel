@@ -78,6 +78,9 @@ export const agentAiModule: Module = {
       const tools = catalogOf(ctx);
       if (!tools.length) throw new HttpError(409, 'Der KI-Agent ist nicht verfügbar.');
       const system = [{ text: `${RULES}\n\nWERKZEUG-KATALOG (name · Titel (read = liest, write = ändert, sensitive = versendet/löscht/bezahlt))\n${catalogText(tools)}`, cache: true }];
+      if (ctx.req.headers['x-pghl-lang'] === 'en') {
+        system[0].text += '\n\nWrite the generated name, description, instructions, starter prompts, schedule prompt, summary and notes in British English. Preserve user-supplied names, quotations, identifiers and merge tags verbatim.';
+      }
       const est = estimate(app, ctx.locationId, PURPOSE, user.id, estimateTokens({ mode: 'write', systemChars: system[0].text.length, userChars: prompt.length }));
       if (tooMany(ctx.locationId)) throw new HttpError(429, 'Zu viele KI-Entwürfe in kurzer Zeit – bitte in einigen Minuten erneut versuchen.');
       const ready: string | null = app.services.aiReady?.(ctx.locationId) ?? (app.services.aiRun ? null : 'Der KI-Assistent ist nicht verfügbar.');

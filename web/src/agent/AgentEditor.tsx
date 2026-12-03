@@ -189,7 +189,7 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
               {groups.map(([g, list]) => (
                 <div key={g} className="agent-tool-group">
                   <div className="agent-tool-group-head">
-                    <span>{t(g)}</span>
+                    <span>{t(metadata(g))}</span>
                     <button className="btn small ghost" onClick={() => list.forEach((t) => toggleTool(t.name, !list.every((x) => has(x.name))))}>
                       {list.every((x) => has(x.name)) ? t('keine') : t('alle')}
                     </button>
@@ -200,8 +200,8 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
                       checked={has(tool.name)}
                       onChange={(v) => toggleTool(tool.name, v)}
                       label={
-                        <span title={t(metadata(tool.description))}>
-                          {t(metadata(tool.title))}
+                        <span title={tool.source === 'external' ? tool.description : t(metadata(tool.description))}>
+                          {tool.source === 'external' ? tool.title : t(metadata(tool.title))}
                           {tool.klass === 'write' && <span className="agent-klass k-write">{t('ändert')}</span>}
                           {tool.klass === 'sensitive' && <span className="agent-klass k-sensitive">{t('versendet')}</span>}
                         </span>

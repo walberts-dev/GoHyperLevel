@@ -140,7 +140,7 @@ export const NAMESPACES = {
   agentconfig: { complete: true, files: ['agent/AgentsPage.tsx', 'agent/AgentEditor.tsx'] },
   tourplayer: { complete: true, files: ['tour/engine.tsx#StepView', 'tour/help.tsx#HelpButton', 'tour/catalog.ts#composeSteps'] },
   agentmetadata: { complete: false, server: true, files: [] },
-  saasadmin: { complete: true, files: ['pages/Saas.tsx', 'pages/SaasBilling.tsx'] },
+  saasadmin: { complete: true, files: ['pages/Saas.tsx', 'pages/SaasBilling.tsx', 'pages/SubscriptionSettings.tsx'] },
   cloudconsole: { complete: true, files: ['pages/CloudConsole.tsx', 'pages/CloudSettings.tsx'] },
   mcpservers: { complete: true, files: ['pages/McpServers.tsx'] },
   loginsettings: { complete: true, files: ['pages/LoginSettings.tsx'] },

@@ -238,6 +238,12 @@ function Templates() {
 
 function Approvals() {
   const t = useT('agentconfig');
+  const metadata = useT('agentmetadata');
+  const summaryText = (summary: string, tool: string) => {
+    if (/^(ext_|nango_)/.test(tool)) return summary;
+    const title = summary.split(/ → | „/, 1)[0];
+    return metadata(title) + summary.slice(title.length);
+  };
   const list = useLoad(() => api.get<any[]>('/api/agent/approvals'), []);
   if (!list.data) return <Spinner />;
   return (
@@ -249,7 +255,7 @@ function Approvals() {
           <div className="agent-confirm-head">
             {p.agent} · {ago(p.created_at)}
           </div>
-          <div className="agent-confirm-title">{p.summary}</div>
+          <div className="agent-confirm-title">{summaryText(p.summary, p.tool)}</div>
           <dl className="agent-args">
             {Object.entries(p.args ?? {}).map(([k, v]) => (
               <div key={k}>
