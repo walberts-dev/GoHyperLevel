@@ -1,3 +1,4 @@
+import { makeTranslator, type Translator } from '../../../server/i18n/translate';
 import { use, useSyncExternalStore } from 'react';
 import { CATALOGS, DEFAULT_LOCALE, LOCALES, SOURCE_LOCALE, type Catalog, type Locale, type Namespace, type PluralForms } from './registry';
 
@@ -196,6 +197,22 @@ export function serverText(message: string): string {
     if (m) return translate(current, 'errors', key, { id: m[1] });
   }
   return message;
+}
+
+/** Runtime-composed built-in messages from a loaded namespace. useT/preloadLocale loads it first. */
+const composed = new WeakMap<Catalog, Translator>();
+export function composedText(ns: Namespace, message: string, locale: Locale = current): string {
+  if (locale === SOURCE_LOCALE || !message) return message;
+  const catalog = catalogs.get(slot(locale, ns));
+  if (!catalog) return message;
+  let translateMessage = composed.get(catalog);
+  if (!translateMessage) {
+    const strings: Record<string, string> = Object.create(null);
+    for (const [key, value] of Object.entries(catalog)) if (typeof value === 'string') strings[key] = value;
+    translateMessage = makeTranslator(strings);
+    composed.set(catalog, translateMessage);
+  }
+  return translateMessage(message);
 }
 
 // --- formatting ---------------------------------------------------------------------------------------------------

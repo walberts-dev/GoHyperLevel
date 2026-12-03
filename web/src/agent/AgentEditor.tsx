@@ -101,7 +101,7 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
     const body = { ...a, starters: (a.starters as string[]).filter((s) => s.trim()) };
     for (const k of ['id', 'owner', 'owner_id', 'location_id', 'can_edit', 'created_at', 'updated_at', 'template']) delete body[k];
     if (!admin) delete body.confirm_sensitive;
-    const r = await act(() => (agent?.id ? api.patch(`/api/agents/${agent.id}`, body) : api.post('/api/agents', body)), 'Gespeichert');
+    const r = await act(() => (agent?.id ? api.patch(`/api/agents/${agent.id}`, body) : api.post('/api/agents', body)), t('Gespeichert'));
     if (r) onSaved(r);
   };
 
@@ -188,9 +188,9 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
               {groups.map(([g, list]) => (
                 <div key={g} className="agent-tool-group">
                   <div className="agent-tool-group-head">
-                    <span>{g}</span>
+                    <span>{t(g)}</span>
                     <button className="btn small ghost" onClick={() => list.forEach((t) => toggleTool(t.name, !list.every((x) => has(x.name))))}>
-                      {list.every((x) => has(x.name)) ? 'keine' : 'alle'}
+                      {list.every((x) => has(x.name)) ? t('keine') : t('alle')}
                     </button>
                   </div>
                   {list.map((tool) => (
@@ -199,8 +199,8 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
                       checked={has(tool.name)}
                       onChange={(v) => toggleTool(tool.name, v)}
                       label={
-                        <span title={tool.description}>
-                          {tool.title}
+                        <span title={t(tool.description)}>
+                          {t(tool.title)}
                           {tool.klass === 'write' && <span className="agent-klass k-write">{t('ändert')}</span>}
                           {tool.klass === 'sensitive' && <span className="agent-klass k-sensitive">{t('versendet')}</span>}
                         </span>

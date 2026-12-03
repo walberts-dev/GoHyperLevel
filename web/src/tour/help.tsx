@@ -7,12 +7,12 @@ import { journeyStatus, toursForPath, tourById } from './catalog';
 import { accessOf, startTour } from './engine';
 import { FIRST_TOUR } from './learn';
 import { useAcademy } from './progress';
-import { tourText } from './handbook';
 import type { Tour } from './types';
 
 /** „?“ in the top bar: the tours for the page you are on, „Weitermachen“ and the way to the academy. */
 export function HelpButton() {
   const t = useT('tourplayer');
+  const tourText = useT('tourcopy');
   const session = useSession();
   const route = useRoute();
   const academy = useAcademy();
@@ -62,7 +62,7 @@ export function HelpButton() {
             <button className="help-row resume" onClick={() => begin(active, academy!.active!.step)}>
               <Icon name="play" size={15} />
               <span className="grow">
-                {t('Weitermachen:')} {tourText(active.title, t.locale)}
+                {t('Weitermachen:')} {tourText(active.title)}
                 <small>{t('Schritt')} {academy!.active!.step + 1}</small>
               </span>
             </button>
@@ -72,7 +72,7 @@ export function HelpButton() {
               <Icon name="academy" size={15} />
               <span className="grow">
                 {t('Lernen: In 10 Minuten startklar')}
-                <small>{t('Geführte Tour „')}{tourText(first.title, t.locale)}{t('“ · ca.')} {first.minutes} {t('Min.')}</small>
+                <small>{t('Geführte Tour „')}{tourText(first.title)}{t('“ · ca.')} {first.minutes} {t('Min.')}</small>
               </span>
               <Icon name="play" size={14} className="ico muted" />
             </button>
@@ -82,7 +82,7 @@ export function HelpButton() {
               <button key={tour.id} className="help-row" onClick={() => begin(tour, resumeStep(tour))}>
                 <Icon name={tour.icon} size={15} />
                 <span className="grow">
-                  {tourText(tour.title, t.locale)}
+                  {tourText(tour.title)}
                   <small>
                     {tour.steps.length} {t('Schritte · ca.')} {tour.minutes} {t('Min.')}{progress[tour.id]?.done ? t(' · ✓ erledigt') : resumeStep(tour) ? t(' · angefangen') : ''}
                   </small>
@@ -101,7 +101,7 @@ export function HelpButton() {
               <span className="grow">
                 {t('Gesamt-Guide „Firma übernehmen“')}
                 <small>
-                  {journey.done}/{journey.total} {t('Kapitel · weiter mit')} {tourText(journey.next.title, t.locale)}
+                  {journey.done}/{journey.total} {t('Kapitel · weiter mit')} {tourText(journey.next.title)}
                 </small>
               </span>
             </button>

@@ -1,4 +1,3 @@
-import { tourText } from './handbook';
 import { useT } from '../i18n';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
@@ -225,7 +224,8 @@ export function TourLayer() {
 
 function StepView({ tour, steps, index, step, session, sandbox, onNext, onBack, onClose }: { tour: Tour; steps: RunStep[]; index: number; step: RunStep; session: Session; sandbox: { id: string; name: string } | null; onNext: () => void; onBack: () => void; onClose: () => void }) {
   const t = useT('tourplayer');
-  const localiseStep = (text: string) => t(tourText(text, t.locale));
+  const tourText = useT('tourcopy');
+  const localiseStep = (text: string) => t(tourText(text));
   const title = step.special === 'outro' && tour.chapter
     ? t('Kapitel {chapter} geschafft!', { chapter: tour.chapter })
     : localiseStep(step.title);

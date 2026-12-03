@@ -1,3 +1,4 @@
+import { invoiceMessage } from '../i18n/invoice-message';
 import { useState } from 'react';
 import { Icon } from '../icons';
 import { api, currentLocation, d, money } from '../api';
@@ -517,6 +518,7 @@ export function LegalFields({ inv, set, frozen, settings }: { inv: any; set: (pa
 
 export function DocsBox({ inv }: { inv: any }) {
   const t = useT('invoices');
+  const diagnostic = useT('invoicediagnostics');
   const [check, setCheck] = useState<any>(null);
   const isQuote = inv.kind === 'estimate';
   const base = `/api/invoices/${inv.id}`;
@@ -579,7 +581,7 @@ export function DocsBox({ inv }: { inv: any }) {
               <strong>{t('Es fehlt:')}</strong>
               <ul>
                 {check.problems.map((p: string) => (
-                  <li key={p}>{t(p)}</li>
+                  <li key={p}>{invoiceMessage(diagnostic.locale, t(p))}</li>
                 ))}
               </ul>
             </>
@@ -590,7 +592,7 @@ export function DocsBox({ inv }: { inv: any }) {
               <ul>
                 {check.errors.map((e: any) => (
                   <li key={e.rule + e.message}>
-                    <code>{e.rule}</code> {t(e.message)}
+                    <code>{e.rule}</code> {invoiceMessage(diagnostic.locale, t(e.message))}
                   </li>
                 ))}
               </ul>

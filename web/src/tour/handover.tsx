@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useT, type TFn } from '../i18n';
+import { useEffect, useMemo, useState } from 'react';
 import { api, d } from '../api';
 import { Icon } from '../icons';
 import { useSession } from '../session';
@@ -27,7 +28,7 @@ const ok = (detail: string) => ({ state: 'ok' as const, detail });
 const missing = (detail: string) => ({ state: 'missing' as const, detail });
 const off = (detail: string) => ({ state: 'off' as const, detail });
 
-const CHECKS: Check[] = [
+const createChecks = (t: TFn): Check[] => [
   {
     key: 'email',
     label: 'E-Mail-Versand',
@@ -36,7 +37,7 @@ const CHECKS: Check[] = [
     load: async () => {
       const l = await api.get('/api/location');
       const e = l.settings?.email ?? {};
-      return e.provider && e.provider !== 'log' ? ok(`SMTP ${e.host ?? ''}`.trim()) : missing('Nur speichern – es geht keine E-Mail raus');
+      return e.provider && e.provider !== 'log' ? ok(`SMTP ${e.host ?? ''}`.trim()) : missing(t("Nur speichern – es geht keine E-Mail raus"));
     },
   },
   {
@@ -48,7 +49,7 @@ const CHECKS: Check[] = [
     load: async () => {
       const l = await api.get('/api/location');
       const p = l.settings?.sms?.provider;
-      return p && p !== 'log' ? ok(p === 'twilio' ? 'Twilio' : 'HTTP-Gateway') : off('Nur speichern');
+      return p && p !== 'log' ? ok(p === 'twilio' ? 'Twilio' : 'HTTP-Gateway') : off(t("Nur speichern"));
     },
   },
   {
@@ -59,7 +60,7 @@ const CHECKS: Check[] = [
     load: async () => {
       const l = await api.get('/api/location');
       const s = l.settings?.invoices ?? {};
-      return s.iban && (s.tax_id || s.small_business) ? ok('IBAN und Steuerangaben hinterlegt') : missing(!s.iban ? 'IBAN fehlt' : 'Steuernummer / USt-ID fehlt');
+      return s.iban && (s.tax_id || s.small_business) ? ok(t("IBAN und Steuerangaben hinterlegt")) : missing(!s.iban ? t('IBAN fehlt') : t('Steuernummer / USt-ID fehlt'));
     },
   },
   {
@@ -71,7 +72,7 @@ const CHECKS: Check[] = [
     load: async () => {
       const m = await api.get('/api/settings/meta');
       const on = [m.whatsapp?.configured && 'WhatsApp', m.messenger?.configured && 'Messenger', m.instagram?.configured && 'Instagram'].filter(Boolean);
-      return on.length ? ok(on.join(', ')) : off('Nicht verbunden');
+      return on.length ? ok(on.join(', ')) : off(t("Nicht verbunden"));
     },
   },
   {
@@ -82,7 +83,7 @@ const CHECKS: Check[] = [
     optional: true,
     load: async () => {
       const s = await api.get('/api/calls/status');
-      return s.ready ? ok((s.numbers ?? []).join(', ') || 'bereit') : off(s.missing?.length ? `Fehlt: ${s.missing.join(', ')}` : 'Nicht eingerichtet');
+      return s.ready ? ok((s.numbers ?? []).join(', ') || t('bereit')) : off(s.missing?.length ? t('Fehlt: {v0}', { v0: s.missing.map((item: string) => t(item)).join(', ') }) : t("Nicht eingerichtet"));
     },
   },
   {
@@ -93,7 +94,7 @@ const CHECKS: Check[] = [
     optional: true,
     load: async () => {
       const s = await api.get('/api/phone/status');
-      return s.enabled && s.ready ? ok('bereit') : off(s.enabled ? `Fehlt: ${(s.missing ?? []).join(', ')}` : 'Aus');
+      return s.enabled && s.ready ? ok(t('bereit')) : off(s.enabled ? t('Fehlt: {v0}', { v0: (s.missing ?? []).map((item: string) => t(item)).join(', ') }) : t("Aus"));
     },
   },
   {
@@ -104,7 +105,7 @@ const CHECKS: Check[] = [
     optional: true,
     load: async () => {
       const s = await api.get('/api/ai/status');
-      return s.enabled ? ok(s.assistant_name || 'an') : off('Aus oder kein Anthropic-Schlüssel');
+      return s.enabled ? ok(s.assistant_name || t('an')) : off(t("Aus oder kein Anthropic-Schlüssel"));
     },
   },
   {
@@ -116,7 +117,7 @@ const CHECKS: Check[] = [
     load: async () => {
       const s = await api.get('/api/voice-ai/settings');
       const mode = s.settings?.mode ?? 'off';
-      return mode !== 'off' ? (s.ai_ready && s.telephony_ready ? ok(`Modus: ${mode}`) : missing(s.ai_problem || 'Telefonie nicht bereit')) : off('Aus');
+      return mode !== 'off' ? (s.ai_ready && s.telephony_ready ? ok(t('Modus: {v0}', { v0: t(mode) })) : missing((s.ai_problem ? t(s.ai_problem) : '') || t("Telefonie nicht bereit"))) : off(t("Aus"));
     },
   },
   {
@@ -127,8 +128,8 @@ const CHECKS: Check[] = [
     optional: true,
     load: async () => {
       const s = await api.get('/api/stripe');
-      if (!s.connected) return off('Nicht verbunden');
-      return s.webhook_set ? ok(`${s.account?.name ?? 'verbunden'}${s.live ? ' · Live' : ' · Testmodus'}`) : missing('Webhook-Signing-Secret fehlt – Zahlungen werden nicht verbucht');
+      if (!s.connected) return off(t("Nicht verbunden"));
+      return s.webhook_set ? ok(`${s.account?.name ?? t('verbunden')}${s.live ? ' · Live' : t(' · Testmodus')}`) : missing(t("Webhook-Signing-Secret fehlt – Zahlungen werden nicht verbucht"));
     },
   },
   {
@@ -139,8 +140,8 @@ const CHECKS: Check[] = [
     optional: true,
     load: async () => {
       const [b, p] = await Promise.all([api.get('/api/google-reviews/business').catch(() => ({})), api.get('/api/google-reviews/settings').catch(() => ({}))]);
-      if (b.connected) return b.needs_reconnect ? missing('Unternehmensprofil neu verbinden') : ok(b.location_title || 'Unternehmensprofil verbunden');
-      return p.api_key_set && p.place_id ? ok(p.place_name || 'Places API') : off('Nicht verbunden');
+      if (b.connected) return b.needs_reconnect ? missing(t("Unternehmensprofil neu verbinden")) : ok(b.location_title || t('Unternehmensprofil verbunden'));
+      return p.api_key_set && p.place_id ? ok(p.place_name || 'Places API') : off(t("Nicht verbunden"));
     },
   },
   {
@@ -151,7 +152,7 @@ const CHECKS: Check[] = [
     optional: true,
     load: async () => {
       const s = await api.get('/api/livechat');
-      return s.enabled ? ok('an') : off('Aus');
+      return s.enabled ? ok(t('an')) : off(t("Aus"));
     },
   },
   {
@@ -162,7 +163,7 @@ const CHECKS: Check[] = [
     optional: true,
     load: async () => {
       const s = await api.get('/api/social');
-      return s.configured ? (s.channels?.length ? ok(`${s.channels.length} Kanäle`) : missing('Postiz verbunden, aber keine Kanäle')) : off('Postiz nicht verbunden');
+      return s.configured ? (s.channels?.length ? ok(t("{v0} Kanäle", { v0: s.channels.length })) : missing(t("Postiz verbunden, aber keine Kanäle"))) : off(t("Postiz nicht verbunden"));
     },
   },
   {
@@ -175,12 +176,12 @@ const CHECKS: Check[] = [
       const [h, open] = await Promise.all([api.get('/api/helpdesk/settings'), api.get('/api/tickets?state=open&owner=none&limit=1').catch(() => ({ total: 0 }))]);
       const s = h.settings ?? {};
       const on = [
-        s.assignment?.mode && s.assignment.mode !== 'manual' && 'automatische Zuweisung',
+        s.assignment?.mode && s.assignment.mode !== 'manual' && t('automatische Zuweisung'),
         s.email_to_ticket?.mode && s.email_to_ticket.mode !== 'off' && 'E-Mail → Ticket',
-        s.help_center?.enabled && 'Hilfe-Center öffentlich',
+        s.help_center?.enabled && t("Hilfe-Center öffentlich"),
       ].filter(Boolean);
-      if (open.total) return missing(`${open.total} offene Tickets ohne Zuständige`);
-      return on.length ? ok(on.join(', ')) : off('Nicht eingerichtet (Zuweisung manuell, kein Support-Postfach)');
+      if (open.total) return missing(t("{v0} offene Tickets ohne Zuständige", { v0: open.total }));
+      return on.length ? ok(on.join(', ')) : off(t("Nicht eingerichtet (Zuweisung manuell, kein Support-Postfach)"));
     },
   },
   {
@@ -192,10 +193,10 @@ const CHECKS: Check[] = [
     load: async () => {
       const s = await api.get('/api/import/hubspot');
       const job = s.job;
-      if (job?.status === 'running') return ok('Import läuft gerade');
-      if (job && job.status !== 'done') return missing('Import unterbrochen – unter Einstellungen → Import fortsetzen');
-      if (job) return ok(`Importiert am ${d(job.finished_at ?? job.updated_at)}${s.connection?.connected ? ' · Token noch verbunden (nach dem Umzug trennen)' : ''}`);
-      return s.connection?.connected ? missing('Verbunden, aber noch nicht importiert') : off('Kein Umzug aus HubSpot');
+      if (job?.status === 'running') return ok(t("Import läuft gerade"));
+      if (job && job.status !== 'done') return missing(t('Import unterbrochen – unter Einstellungen → Import fortsetzen'));
+      if (job) return ok(t('Importiert am {v0}{v1}', { v0: d(job.finished_at ?? job.updated_at), v1: s.connection?.connected ? t(' · Token noch verbunden (nach dem Umzug trennen)') : '' }));
+      return s.connection?.connected ? missing(t("Verbunden, aber noch nicht importiert")) : off(t("Kein Umzug aus HubSpot"));
     },
   },
   {
@@ -205,8 +206,8 @@ const CHECKS: Check[] = [
     to: 'agency/branding',
     load: async () => {
       const b = await api.get('/api/agency/branding');
-      const dom = b.app_domain ? `${b.app_domain}${b.app_domain_status?.status === 'active' ? '' : ' (noch nicht aktiv)'}` : 'keine eigene Domain';
-      return b.name && b.name !== 'HyperLevel' ? ok(`${b.name} · ${dom}`) : missing('Name und Logo der Agentur fehlen');
+      const dom = b.app_domain ? `${b.app_domain}${b.app_domain_status?.status === 'active' ? '' : t(" (noch nicht aktiv)")}` : t("keine eigene Domain");
+      return b.name && b.name !== 'HyperLevel' ? ok(`${b.name} · ${dom}`) : missing(t("Name und Logo der Agentur fehlen"));
     },
   },
   {
@@ -218,9 +219,9 @@ const CHECKS: Check[] = [
     load: async () => {
       const s = await api.get('/api/agency/domains');
       const list: any[] = s.domains ?? [];
-      if (!list.length) return off('Keine eingetragen');
+      if (!list.length) return off(t("Keine eingetragen"));
       const bad = list.filter((x) => x.status !== 'active');
-      return bad.length ? missing(`${bad.length} von ${list.length} nicht aktiv: ${bad.map((x) => x.domain).slice(0, 3).join(', ')}`) : ok(`${list.length} aktiv`);
+      return bad.length ? missing(t("{v0} von {v1} nicht aktiv: {v2}", { v0: bad.length, v1: list.length, v2: bad.map((x) => x.domain).slice(0, 3).join(', ') })) : ok(t('{v0} aktiv', { v0: list.length }));
     },
   },
   {
@@ -232,7 +233,7 @@ const CHECKS: Check[] = [
     load: async () => {
       const s = await api.get('/api/agency/oauth');
       const on = [s.google?.configured && 'Google', s.microsoft?.configured && 'Microsoft'].filter(Boolean);
-      return on.length ? ok(on.join(', ')) : off('Keine OAuth-App');
+      return on.length ? ok(on.join(', ')) : off(t("Keine OAuth-App"));
     },
   },
   {
@@ -244,7 +245,7 @@ const CHECKS: Check[] = [
     load: async () => {
       const list: any[] = await api.get('/api/agency/mail-accounts');
       const on = list.filter((m) => m.enabled);
-      return on.length ? ok(on.map((m) => m.own_address || m.username).join(', ')) : off('Kein Postfach');
+      return on.length ? ok(on.map((m) => m.own_address || m.username).join(', ')) : off(t("Kein Postfach"));
     },
   },
   {
@@ -255,7 +256,7 @@ const CHECKS: Check[] = [
     optional: true,
     load: async () => {
       const s = await api.get('/api/agency/supabase');
-      return s.enabled && s.key_set ? ok(s.url) : off('Aus');
+      return s.enabled && s.key_set ? ok(s.url) : off(t("Aus"));
     },
   },
   {
@@ -266,7 +267,7 @@ const CHECKS: Check[] = [
     optional: true,
     load: async () => {
       const s = await api.get('/api/agency/todoist');
-      return s.enabled && s.token_set ? ok(s.account?.name ?? 'an') : off('Aus');
+      return s.enabled && s.token_set ? ok(s.account?.name ?? t('an')) : off(t("Aus"));
     },
   },
   {
@@ -277,7 +278,7 @@ const CHECKS: Check[] = [
     optional: true,
     load: async () => {
       const s = await api.get('/api/saas/settings');
-      return s.connected ? (s.webhook_set ? ok(`${s.account?.name ?? 'verbunden'}${s.live ? ' · Live' : ' · Testmodus'}`) : missing('Webhook-Signing-Secret fehlt')) : off('Nicht genutzt');
+      return s.connected ? (s.webhook_set ? ok(`${s.account?.name ?? t('verbunden')}${s.live ? ' · Live' : t(' · Testmodus')}`) : missing(t('Webhook-Signing-Secret fehlt'))) : off(t("Nicht genutzt"));
     },
   },
   {
@@ -287,11 +288,11 @@ const CHECKS: Check[] = [
     to: 'settings/locations',
     load: async () => {
       const s = await api.get('/api/admin/backups');
-      if (!s.enabled) return missing('Automatische Backups sind aus (PGHL_BACKUPS=0)');
+      if (!s.enabled) return missing(t("Automatische Backups sind aus (PGHL_BACKUPS=0)"));
       const latest = (s.backups ?? [])[0];
-      if (!latest) return missing('Noch kein Backup vorhanden');
+      if (!latest) return missing(t("Noch kein Backup vorhanden"));
       const age = (Date.now() - new Date(latest.at).getTime()) / 864e5;
-      return age > 2 ? missing(`Letztes Backup vom ${d(latest.at)}`) : ok(`Letztes Backup ${d(latest.at)}`);
+      return age > 2 ? missing(t("Letztes Backup vom {v0}", { v0: d(latest.at) })) : ok(t('Letztes Backup {v0}', { v0: d(latest.at) }));
     },
   },
   {
@@ -302,7 +303,7 @@ const CHECKS: Check[] = [
     optional: true,
     load: async () => {
       const list: any[] = await api.get('/api/agency/api-keys');
-      return list.length ? ok(`${list.length} Schlüssel (${list.map((k) => k.name).slice(0, 3).join(', ')})`) : off('Keiner angelegt');
+      return list.length ? ok(t("{v0} Schlüssel ({v1})", { v0: list.length, v1: list.map((k) => k.name).slice(0, 3).join(', ') })) : off(t("Keiner angelegt"));
     },
   },
   {
@@ -313,10 +314,10 @@ const CHECKS: Check[] = [
     optional: true,
     load: async () => {
       const [release, devices] = await Promise.all([api.get('/api/mobile/app').catch(() => null), api.get('/api/mobile/devices').catch(() => [])]);
-      if (!release) return off('Die App ist noch nicht hochgeladen');
+      if (!release) return off(t("Die App ist noch nicht hochgeladen"));
       const list: any[] = Array.isArray(devices) ? devices : [];
       const version = release.version_name ? ` · App ${release.version_name}` : '';
-      return list.length ? ok(`${list.length} ${list.length === 1 ? 'Handy' : 'Handys'} gekoppelt${version}`) : off(`Noch kein Handy gekoppelt${version}`);
+      return list.length ? ok(t.plural(list.length, { one: '{n} Handy gekoppelt{version}', other: '{n} Handys gekoppelt{version}' }, { version })) : off(t("Noch kein Handy gekoppelt{v0}", { v0: version }));
     },
   },
 ];
@@ -325,20 +326,24 @@ type Result = { state: State; detail: string };
 const ICON: Record<State, string> = { ok: '✓', missing: '!', off: '–', unknown: '?' };
 
 export function Handover() {
+  const t = useT('handover');
+  const checks = useMemo(() => createChecks(t), [t]);
   const session = useSession();
   const sandbox = useAcademy()?.sandbox?.id;
   const [res, setRes] = useState<Record<string, Result>>({});
   const [users, setUsers] = useState<any[] | null>(null);
   const [projects, setProjects] = useState<any[] | null>(null);
   useEffect(() => {
+    let active = true;
     setRes({});
-    for (const c of CHECKS)
+    for (const c of checks)
       c.load()
-        .catch(() => ({ state: 'unknown' as const, detail: 'Konnte nicht geprüft werden' }))
-        .then((r) => setRes((cur) => ({ ...cur, [c.key]: r })));
-    api.get<any[]>('/api/users').then(setUsers).catch(() => setUsers([]));
-    api.get<any[]>('/api/agency/projects').then(setProjects).catch(() => setProjects([]));
-  }, [session.locationId]);
+        .catch(() => ({ state: 'unknown' as const, detail: t('Konnte nicht geprüft werden') }))
+        .then((r) => active && setRes((cur) => ({ ...cur, [c.key]: r })));
+    api.get<any[]>('/api/users').then((data) => active && setUsers(data)).catch(() => active && setUsers([]));
+    api.get<any[]>('/api/agency/projects').then((data) => active && setProjects(data)).catch(() => active && setProjects([]));
+    return () => { active = false; };
+  }, [session.locationId, checks]);
   // The practice company's made-up tasks and messages are not real open items.
   const real = (projects ?? []).filter((p) => p.id !== sandbox);
 
@@ -347,17 +352,17 @@ export function Handover() {
   const down = real.filter((p) => p.profile?.website && p.profile?.uptime?.last && !p.profile.uptime.last.ok);
   const overdue = real.reduce((s, p) => s + (p.stats?.overdue_tasks ?? 0), 0);
   const unread = real.reduce((s, p) => s + (p.stats?.unread ?? 0), 0);
-  const required = CHECKS.filter((c) => !c.optional);
+  const required = checks.filter((c) => !c.optional);
   const crit: { text: string; to: string }[] = [
-    ...no2fa.map((u) => ({ text: `${u.name} (Admin) hat keinen Zwei-Faktor-Login`, to: 'settings/account' })),
-    ...required.filter((c) => res[c.key]?.state === 'missing').map((c) => ({ text: `${c.label}: ${res[c.key].detail}`, to: c.to })),
-    ...CHECKS.filter((c) => c.optional && res[c.key]?.state === 'missing').map((c) => ({ text: `${c.label}: ${res[c.key].detail}`, to: c.to })),
-    ...down.map((p) => ({ text: `Website von „${p.name}“ ist nicht erreichbar`, to: 'agency/projects' })),
-    ...(overdue ? [{ text: `${overdue} überfällige Aufgabe${overdue === 1 ? '' : 'n'} in allen Projekten`, to: 'agency/tasks' }] : []),
-    ...(unread > 20 ? [{ text: `${unread} ungelesene Nachrichten in allen Projekten`, to: 'agency/projects' }] : []),
+    ...no2fa.map((u) => ({ text: t('{v0} (Admin) hat keinen Zwei-Faktor-Login', { v0: u.name }), to: 'settings/account' })),
+    ...required.filter((c) => res[c.key]?.state === 'missing').map((c) => ({ text: `${t(c.label)}: ${res[c.key].detail}`, to: c.to })),
+    ...checks.filter((c) => c.optional && res[c.key]?.state === 'missing').map((c) => ({ text: `${t(c.label)}: ${res[c.key].detail}`, to: c.to })),
+    ...down.map((p) => ({ text: t('Website von „{v0}“ ist nicht erreichbar', { v0: p.name }), to: 'agency/projects' })),
+    ...(overdue ? [{ text: t.plural(overdue, { one: '{n} überfällige Aufgabe in allen Projekten', other: '{n} überfällige Aufgaben in allen Projekten' }), to: 'agency/tasks' }] : []),
+    ...(unread > 20 ? [{ text: t('{count} ungelesene Nachrichten in allen Projekten', { count: unread }), to: 'agency/projects' }] : []),
   ];
   const loc = session.locations.find((l) => l.id === session.locationId)?.name ?? '';
-  const done = CHECKS.filter((c) => res[c.key]?.state === 'ok').length;
+  const done = checks.filter((c) => res[c.key]?.state === 'ok').length;
 
   const Row = ({ c }: { c: Check }) => {
     const r = res[c.key];
@@ -367,11 +372,11 @@ export function Handover() {
       <li className={`ho-row ${tone}`}>
         <span className="ho-ico" aria-label={st}>{r ? ICON[st] : '…'}</span>
         <span className="grow">
-          {c.label}
-          <small>{r ? r.detail : 'wird geprüft …'}</small>
+          {t(c.label)}
+          <small>{r ? r.detail : t('wird geprüft …')}</small>
         </span>
         <Link to={c.to} className="small">
-          {st === 'ok' ? 'Ansehen' : 'Einrichten'}
+          {st === 'ok' ? t('Ansehen') : t('Einrichten')}
         </Link>
       </li>
     );
@@ -381,15 +386,15 @@ export function Handover() {
     <div className="card handover" data-tour="academy-handover">
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
         <h2>
-          <Icon name="shield" size={18} /> Übergabe-Status
+          <Icon name="shield" size={18} /> {t('Übergabe-Status')}
         </h2>
         <span className="muted small">
-          {done} von {CHECKS.length} Punkten eingerichtet · Geheimnisse werden nie angezeigt
+          {t('{done} von {total}', { done, total: checks.length })} {t('Punkten eingerichtet · Geheimnisse werden nie angezeigt')}
         </span>
       </div>
       <div className="ho-grid">
         <div>
-          <h3>Offene Punkte</h3>
+          <h3>{t('Offene Punkte')}</h3>
           {users === null || projects === null ? (
             <Spinner />
           ) : crit.length ? (
@@ -399,17 +404,17 @@ export function Handover() {
                   <span className="ho-ico">!</span>
                   <span className="grow">{c.text}</span>
                   <Link to={c.to} className="small">
-                    Öffnen
+                    {t("Öffnen")}
                   </Link>
                 </li>
               ))}
             </ul>
           ) : (
             <p className="tour-ok">
-              <Icon name="ok" size={15} /> Nichts Dringendes offen.
+              <Icon name="ok" size={15} /> {t('Nichts Dringendes offen.')}
             </p>
           )}
-          <h3 style={{ marginTop: 14 }}>Wer hat Zugang?</h3>
+          <h3 style={{ marginTop: 14 }}>{t('Wer hat Zugang?')}</h3>
           {users === null ? (
             <Spinner />
           ) : (
@@ -420,30 +425,30 @@ export function Handover() {
                   <span className="grow">
                     {u.name} <span className="muted small">{u.email}</span>
                     <small>
-                      {u.role === 'admin' ? 'Agentur-Admin – sieht alles' : `Mitglied · ${u.locations?.length ?? 0} Sub-Account(s) · ${u.permissions ? `${u.permissions.length} Bereiche` : 'alle Bereiche'}`}
+                      {u.role === 'admin' ? t('Agentur-Admin – sieht alles') : t('Mitglied · {v0} Sub-Account(s) · {v1}', { v0: u.locations?.length ?? 0, v1: u.permissions ? t('{count} Bereiche', { count: u.permissions.length }) : t('alle Bereiche') })}
                     </small>
                   </span>
-                  {u.totp_enabled ? <Badge tone="green">2FA</Badge> : <Badge tone={u.role === 'admin' ? 'red' : 'gray'}>ohne 2FA</Badge>}
+                  {u.totp_enabled ? <Badge tone="green">2FA</Badge> : <Badge tone={u.role === 'admin' ? 'red' : 'gray'}>{t('ohne 2FA')}</Badge>}
                 </li>
               ))}
             </ul>
           )}
           <p className="muted small">
-            Zugänge verwaltest du unter <Link to="settings/team">Einstellungen → Team</Link>, Kunden-Logins unter <Link to="agency/clients">Agentur → Kunden</Link>.
+            {t('Zugänge verwaltest du unter')} <Link to="settings/team">{t('Einstellungen → Team')}</Link>{t(', Kunden-Logins unter')} <Link to="agency/clients">{t('Agentur → Kunden')}</Link>.
           </p>
         </div>
         <div>
-          <h3>Dieser Sub-Account{loc ? `: ${loc}` : ''}</h3>
+          <h3>{t('Dieser Sub-Account')}{loc ? `: ${loc}` : ''}</h3>
           <ul className="ho-list">
-            {CHECKS.filter((c) => c.scope === 'location').map((c) => (
+            {checks.filter((c) => c.scope === 'location').map((c) => (
               <Row key={c.key} c={c} />
             ))}
           </ul>
         </div>
         <div>
-          <h3>Agentur & Server</h3>
+          <h3>{t('Agentur & Server')}</h3>
           <ul className="ho-list">
-            {CHECKS.filter((c) => c.scope === 'agency').map((c) => (
+            {checks.filter((c) => c.scope === 'agency').map((c) => (
               <Row key={c.key} c={c} />
             ))}
           </ul>

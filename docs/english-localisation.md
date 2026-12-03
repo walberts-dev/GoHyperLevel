@@ -6,7 +6,7 @@ Scope is British English UI copy for South Africa, the UK and the US. The native
 
 ## Coverage audit and progress
 
-The native registry contains 62 English catalogues, with 61 namespaces marked complete across 244 file and component entries. A complete namespace covers the entries registered for it. The audit also considers unregistered screens and server-rendered copy.
+The registry figures and latest results are recorded in the candidate register below. This initial audit is retained as the starting inventory. A complete namespace covers the entries registered for it. The audit also considers unregistered screens and server-rendered copy.
 
 | Priority | Area | Baseline and current milestone | Open work |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ For future work, start with built-in public UI copy and resolve its locale from 
 
 The upstream validation recorded 6,000 passed, 11 failed and 8 skipped across completed files. The run also had a privacy teardown timeout and incomplete MCP sweep. Baseline failures involve presence, demo counts, clock-sensitive races, workflow CRM, spatial styles, Docker Compose parsing, custom roles and isolation tests. The MCP worker exited with an IPC error. Use those results as a comparison point, and investigate differences if the same file fails on the localisation branch. The draft remains open for review while coverage gaps remain.
 
-### Targeted results
+### Initial milestone targeted results
 
 | Check | Result |
 | --- | --- |
@@ -66,12 +66,11 @@ The captures use fictional demo data and the same 1440 × 1000 Chromium viewport
 
 ## Docker staging and rollback
 
-Use an isolated staging project with its own Compose project name, fresh volume, neutral host and fictional data. Pin the reviewed Git commit, build with the repository Dockerfile, and tag and record both candidate and known-good images. If images are published, retain immutable digests and AGPL source/notice information. Use approved deployment configuration. The baseline Ubuntu Compose validation reports a stray uncommented `).` in `.env.example`, so validate the actual environment file with `docker compose config --quiet`.
+The current candidate uses the [immutable image specification](releases/neoworx-english-candidate.json), [staging verification and rollback checklist](releases/neoworx-english-staging.md) and [isolated Compose example](../deploy/examples/neoworx-staging/compose.yaml). These replace the earlier tag-based staging instructions for this candidate. Required source and image digest fields must be resolved in the release record before execution. No image has been built or published under this specification, and no deployment was performed.
 
-1. Set `GOHIGH_IMAGE` to the candidate image reference and build it with `docker compose build gohigh`. Start the staging service with `docker compose up -d --no-build --pull never gohigh`.
-2. Check container health, `/healthz` and `/api/version`. Verify a new profile opens in English, a saved German profile still opens in German, and both render the app and the reviewed pages. Review logs and keep the image references with the release record.
-3. Before an authorised rollout, record the exact running image and settings and verify a recoverable backup as described in [Backups](backups.md), including the database, uploads and data key. Release through the normal deployment process after review.
-4. For an application rollback, set `GOHIGH_IMAGE` to the known-good image, then run `docker compose up -d --no-build --pull never gohigh` with the same project and volume. This milestone uses the existing schema, so an image rollback keeps current data and saved language choices. Verify health and both languages again. If data recovery is needed independently, validate a restore in a separate directory before any authorised cutover.
+The example uses a separate staging volume, localhost binding, no production credentials, `PGHL_SUBSCRIPTION_SIGNIN=off` and `PGHL_HOSTED=1`. The persisted agency setting `bridge_enabled` must be verified false before verification or rollout. There is no environment lock for the local bridge in this version. Keep both disabled pending the separate compatibility, approval and credential-security review below.
+
+Rollback requires the retained known-good image digest, the same staging project and volume, and a separately verified recoverable backup of the database, uploads and data key. Never use `down -v` for rollback or run two versions against the same writable volume. This localisation batch introduces no schema change. Follow [Backups](backups.md) for backup and restore validation.
 
 ## Priority 1 continuation
 
@@ -103,3 +102,74 @@ The first targeted run completed 15 suites with 224 passing tests and one failur
 English and German Chromium checks passed for the Agency project overview, branding, domains, snapshots, integration catalogue, Assistant setup, client permission picker, Agent editor, invoice legal fields and finalisation preview, ChatGPT sign-in introduction, help menu and live tour. These checks use a copied fictional demo database. The sign-in introduction was opened without starting OAuth or connecting a provider account.
 
 Review found two new localisation regressions before completion. Payment methods had been translated as submitted values, and a tool-row variable could shadow the translator in the custom GPT picker. Payment options now retain their original German values with translated display labels, and the tool-row variable has a distinct name. The final browser run passed both languages, including the custom GPT tool picker and all six original payment method values with translated labels. An initial browser assertion used an unsuitable label locator and passed after it was scoped to the payment dialog. The final four-suite regression run passed 64 tests. No new unresolved automated-test regression is currently identified. Remaining Priority 1 coverage gaps are listed in the table above, so this draft continues to require localisation work before full English coverage.
+
+## English candidate continuation from ae2b6a5
+
+This batch retains German message IDs and source definitions, saved language preferences, stored option values and the existing request/response contracts. It adds no dependency, financial calculation, statutory document wording, authentication protocol or schema change. The branch remains a draft review candidate. Production readiness is gated by the unresolved items below.
+
+| Area | Implemented in this continuation | Remaining work |
+| --- | --- | --- |
+| Appearance | Agency and client defaults, inherited values, per-group locks, presets, starter-profile cards/picker/preview/first-run prompt, navigation visibility, hints and save feedback | Broader visual coverage for every theme/profile combination and client-role save/lock behaviour in staging |
+| Agency | API/MCP key panel, access labels, audit filters and channel badges, all-project tasks, mail accounts and routing rules | Legacy generated audit summaries and extension-provided copy; further Agency panels outside the registered scopes still need a route audit |
+| Integration setup | Google/Microsoft OAuth apps, mailbox push settings, Supabase, Todoist, OpenShorts, Composio, Nango and Cognee; credential placeholders and permission IDs retained | Third-party diagnostics and sub-account operational screens outside these setup components |
+| Assistant and Agent | Missing usage tab/purpose labels and save messages; built-in template names, descriptions and suggestions, default Agent description, tool groups and eight native tool titles/descriptions | Inherited MCP tool descriptions/titles beyond the native Agent tools and generated approval summaries. New template instances still persist the original German names, instructions and starters under the existing API behaviour; gallery metadata is localised. Existing saved/user-authored Agent content stays unchanged |
+| Tours and handover | Lazy live-copy catalogue, handover checks and plural/composed statuses, and additional sign-in administration, Todoist, Supabase, operations and partner-link steps | Other operational module tours and dynamically supplied extension/help content |
+| Invoice diagnostics | Browser-only translation of nested line, party, totals, VAT-category and rule diagnostics, preserving rule IDs, identifiers and numeric strings | Unknown/provider diagnostics keep their source text. Jurisdiction-specific document wording requires separate legal review |
+
+The native scanner now recognises the numbered source frames of template literals when checking whether runtime-composed catalogue messages are in use. A regression test exercises this behaviour. Composed invoice messages reuse the existing pure server message translator with the loaded native catalogue. English diagnostic copy is loaded through `useT()` before display; German keeps the source text. Dynamic tour copy and invoice diagnostics retain incomplete namespace metadata; their focused tests check placeholder parity, native loading, English/German behaviour and live/printable copy consistency. A passing native check establishes coverage only for registered complete scopes. Screenshot review found additional dynamic appearance headings and handover labels that escaped the static audit. These were translated, and a focused test now checks their dictionary coverage and placeholder parity.
+
+### Candidate validation and regression record
+
+Results are recorded with the original assertions and timeouts. No tests were weakened. The full upstream suite was not rerun. The broad isolation sweep and historical baseline failures remain release gates, even where the localisation changed no server implementation.
+
+The registry now contains **72 English catalogues**, **69 complete namespaces** and **266 registered file/component scopes**. Complete flags describe only those scopes.
+
+| Check | Latest completed result |
+| --- | --- |
+| Native i18n validation | Passed, no findings |
+| TypeScript | All three TypeScript projects passed; the web project passed again after the final label review |
+| Production build | Passed on Node.js 22.23.5. Guided-tour player 424.10 kB / 136.25 kB gzip, down from about 549 kB / 182 kB. No chunk-size warning remains |
+| Targeted automated checks | Latest completed outcomes cover 321 passing tests across 24 suites. Cloud and tenant suites contribute six selected tests each; three cloud and five tenant tests were excluded by explicit focus filters |
+| Authentication | 27 integration tests and 19 unit tests passed, including password/2FA, passkeys, OIDC/JIT/SSO, linking, identity validation and client-domain ownership |
+| Agency permissions and customer portal | 48 tests passed in Agency, security wave 10b, courses, portal files and booking/portal suites |
+| Focused isolation | Six cloud tests and six tenant tests passed for list/ownership boundaries, location/admin route denials, API keys, operator consent and agency-key restrictions |
+| Bilingual Chromium | English and German checks passed for the existing Priority 1 flows, appearance defaults, integration setup, handover, Agent templates, Assistant usage, help/live tour and public portal sign-in. No browser page errors in the final added checks. Starter-profile selection/preview and closing without applying are included in the final repeat. Subscription features reported `off_env`; persisted `bridge_enabled` was false |
+| Docker configuration | Isolated candidate Compose configuration passed using a synthetic digest reference. No container was started under the specification |
+
+**New failures observed and disposition.** The first targeted run reported one i18n assertion timeout at its original 20-second limit during concurrent build/security work. A second run under load also timed out the provider catalogue's original 10-second setup hook. After removing the heavy background jobs, i18n, provider catalogue and the new candidate suite passed all 38 tests with the original limits; the i18n audit took about 8.1 seconds. No newly failing assertion remains in the completed targeted checks. The subscription sealed-token test passed in this batch.
+
+**Incomplete verification and baseline distinction.** The broad candidate tenant-isolation run ended with `ERR_IPC_CHANNEL_CLOSED` during the Cloud command-service interruption. It produced no complete suite result. A detached `ae2b6a5` baseline sweep was started, then stopped while incomplete after recovery. Neither run establishes a pass or resolves the historical isolation failures. Focused subsets passed after recovery, but their eight excluded tests include the broad data read/mutation sweeps and cloud deletion test. The initial auth and auth-unit results completed before interruption and remain separately recorded above. Server authentication, permission and portal implementations are unchanged in this batch. This source comparison supports attribution, but cannot prove those implementations safe.
+
+The final four-suite repeat passed 47 tests. The 31 existing appearance/look tests also passed, covering preference validation, inherited agency/client locks, admin overrides and rendering contrast.
+
+The original upstream failures remain open, including presence/demo counts, races, workflow CRM, spatial styles, Docker environment parsing, custom roles, isolation, privacy teardown and the incomplete MCP sweep. They were not reclassified as harmless or silently cleared by focused passing results. No production-readiness conclusion is drawn from the incomplete full-suite evidence.
+
+### Candidate screenshots
+
+These captures use fictional demo data. The additional 1440 × 1000 checks scroll to the reviewed controls and capture the current built UI.
+
+| Screen | English | German |
+| --- | --- | --- |
+| Appearance defaults and locks | [English](assets/english-localisation/candidate-en-appearance.png) | [German](assets/english-localisation/candidate-de-appearance.png) |
+| Integration setup | [English](assets/english-localisation/candidate-en-integrations.png) | [German](assets/english-localisation/candidate-de-integrations.png) |
+| Handover status | [English](assets/english-localisation/candidate-en-handover.png) | [German](assets/english-localisation/candidate-de-handover.png) |
+
+### Release blockers and next gates
+
+1. Complete the broad tenant/cloud isolation assertions and investigate the previously recorded isolation and custom-role failures. Passing focused 403 and ownership tests cannot establish the safety of the unfinished data-mutation/read sweep. Historical failure origin does not make a security finding safe.
+2. Keep ChatGPT subscription sign-in and the local subscription bridge disabled. Compatibility, hosted/paid approval, credential persistence ordering and refresh serialisation require a separate authentication/security review. The localisation does not resolve those findings.
+3. Finish the residual built-in/extension display metadata and generated summaries listed above before claiming comprehensive Priority 1 English coverage. Customer-authored records and existing saved Agent instructions are distinct from built-in chrome.
+4. Build, scan and verify an actual immutable candidate image under the prepared specification, resolve the release-record fields and rehearse staging rollback. Complete the outstanding full-suite, privacy teardown and MCP gates before a production decision. No staging or production deployment is authorised by this register.
+
+### Repeating the candidate checks
+
+Use Node.js 22.23.5 and the unchanged lockfile. Run native checks with `npm run i18n:check`, `npm run typecheck` and `npm run build`. For tests, use `npm test -- --maxWorkers=1 --no-file-parallelism` followed by the suites listed in this register. Avoid overlapping the audit test with large builds or isolation sweeps because its original 20-second limit remains in force.
+
+The exact focused filters were:
+
+```sh
+npm test -- --maxWorkers=1 --no-file-parallelism tests/cloud-isolation.test.ts --testNamePattern 'lists only|returns 403|API key stays|tenant-scoped|operator out'
+npm test -- --maxWorkers=1 --no-file-parallelism tests/tenant-isolation.test.ts --testNamePattern 'lists every route|a member of A gets 403|agency keys manage|a location key cannot|a device token only'
+```
+
+These filters are for the focused regression report. They do not replace the complete isolation release gate. Run that gate without a name filter in a stable, dedicated test session and retain its complete output.

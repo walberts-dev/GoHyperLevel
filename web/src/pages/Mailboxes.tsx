@@ -1,3 +1,4 @@
+import { useT } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { api, dt } from '../api';
 import { Icon } from '../icons';
@@ -375,6 +376,7 @@ export function MailboxTransportPanel({ value, onChange }: { value: string; onCh
 // --- Agentur → Integrationen ---------------------------------------------------------------------------------------------
 
 export function MailboxAgencyCard() {
+  const t = useT('integrations');
   const s = useLoad(() => api.get<any>('/api/agency/mailbox-push'), []);
   const [f, setF] = useState({ gmail_topic: '', service_account: '', audience: '' });
   useEffect(() => {
@@ -383,47 +385,47 @@ export function MailboxAgencyCard() {
   if (!s.data) return s.error ? <p style={{ color: 'var(--red)' }}>{s.error}</p> : <Spinner />;
   const d = s.data;
   const save = async (extra: any = {}) => {
-    const r = await act(() => api.put('/api/agency/mailbox-push', { ...f, ...extra }), 'Gespeichert');
+    const r = await act(() => api.put('/api/agency/mailbox-push', { ...f, ...extra }), t('Gespeichert'));
     if (r) s.setData(r);
   };
   return (
     <div className="card" data-tour="mailbox-agency">
       <h2>
-        <Icon name="email" size={18} /> Postfach-Sync: Push (Gmail & Outlook)
+        <Icon name="email" size={18} /> {t('Postfach-Sync: Push (Gmail & Outlook)')}
       </h2>
       <p className="muted small">
-        Ohne diese Einstellungen funktioniert der Postfach-Sync trotzdem: HyperLevel fragt dann alle 3 Minuten nach neuen Mails. Mit Push erscheinen sie in Sekunden. Postfächer verbindet jedes Team unter <em>Einstellungen → E-Mail & SMS</em> mit der Google-/Microsoft-App von oben (zusätzliche Berechtigungen: Gmail <code>gmail.modify</code>, <code>gmail.send</code> bzw. Graph <code>Mail.ReadWrite</code>, <code>Mail.Send</code>; dieselben Weiterleitungs-URIs). Anleitung: <code>docs/mailbox-sync.md</code>.
+        {t('Ohne diese Einstellungen funktioniert der Postfach-Sync trotzdem: HyperLevel fragt dann alle 3 Minuten nach neuen Mails. Mit Push erscheinen sie in Sekunden. Postfächer verbindet jedes Team unter')} <em>{t('Einstellungen → E-Mail & SMS')}</em> {t('mit der Google-/Microsoft-App von oben (zusätzliche Berechtigungen: Gmail')} <code>gmail.modify</code>, <code>gmail.send</code> {t('bzw. Graph')} <code>{t('Mail.ReadWrite')}</code>, <code>{t('Mail.Send')}</code>{t('; dieselben Weiterleitungs-URIs). Anleitung:')} <code>docs/mailbox-sync.md</code>.
       </p>
       <div className="grid2">
         <div>
           <h3>
-            Gmail → Pub/Sub {d.gmail.ready ? <Badge tone="green">Thema eingetragen</Badge> : <Badge>aus</Badge>} {d.active.gmail ? <Badge tone="blue">{d.active.gmail} aktiv</Badge> : null}
+            {t('Gmail → Pub/Sub')} {d.gmail.ready ? <Badge tone="green">{t('Thema eingetragen')}</Badge> : <Badge>{t("aus")}</Badge>} {d.active.gmail ? <Badge tone="blue">{d.active.gmail} {t("aktiv")}</Badge> : null}
           </h3>
-          <Field label="Pub/Sub-Thema" hint="projects/<projekt>/topics/<name> – Google-Konto gmail-api-push@system.gserviceaccount.com braucht dort die Rolle „Pub/Sub-Publisher“.">
+          <Field label={t('Pub/Sub-Thema')} hint={t('projects/<projekt>/topics/<name> – Google-Konto gmail-api-push@system.gserviceaccount.com braucht dort die Rolle „Pub/Sub-Publisher“.')}>
             <Input value={f.gmail_topic} onChange={(v) => setF({ ...f, gmail_topic: v })} placeholder="projects/mein-projekt/topics/gmail-push" />
           </Field>
-          <Field label="Dienstkonto der Push-Subscription" hint="Pub/Sub signiert jeden Aufruf mit einem OpenID-Token dieses Dienstkontos; nur dann wird er per Token akzeptiert.">
+          <Field label={t('Dienstkonto der Push-Subscription')} hint={t('Pub/Sub signiert jeden Aufruf mit einem OpenID-Token dieses Dienstkontos; nur dann wird er per Token akzeptiert.')}>
             <Input value={f.service_account} onChange={(v) => setF({ ...f, service_account: v })} placeholder="push@mein-projekt.iam.gserviceaccount.com" />
           </Field>
-          <Field label="Zielgruppe (audience), optional" hint={`Leer = ${d.gmail.endpoint_url}`}>
+          <Field label={t('Zielgruppe (audience), optional')} hint={t('Leer = {v0}', { v0: d.gmail.endpoint_url })}>
             <Input value={f.audience} onChange={(v) => setF({ ...f, audience: v })} />
           </Field>
-          <Field label="Push-Endpunkt der Subscription (mit geheimem Schlüssel)">
+          <Field label={t('Push-Endpunkt der Subscription (mit geheimem Schlüssel)')}>
             <CodeBox text={d.gmail.push_url} />
           </Field>
-          <p className="muted small">{d.gmail.jwt_ready ? 'Token-Prüfung aktiv (Zielgruppe + Dienstkonto).' : 'Ohne Dienstkonto gilt nur der geheime Schlüssel in der Adresse.'}</p>
+          <p className="muted small">{d.gmail.jwt_ready ? t('Token-Prüfung aktiv (Zielgruppe + Dienstkonto).') : t('Ohne Dienstkonto gilt nur der geheime Schlüssel in der Adresse.')}</p>
         </div>
         <div>
           <h3>
-            Microsoft Graph {d.graph.ready ? <Badge tone="green">bereit</Badge> : <Badge>nicht möglich</Badge>} {d.active.graph ? <Badge tone="blue">{d.active.graph} aktiv</Badge> : null}
+            {t('Microsoft Graph')} {d.graph.ready ? <Badge tone="green">{t('bereit')}</Badge> : <Badge>{t('nicht möglich')}</Badge>} {d.active.graph ? <Badge tone="blue">{d.active.graph} {t("aktiv")}</Badge> : null}
           </h3>
           {d.graph.ready ? (
             <>
-              <p className="muted small">Wird je Postfach automatisch eingerichtet (Abo mit geheimem clientState, wird vor Ablauf erneuert). Nichts einzutragen.</p>
-              <Field label="Benachrichtigungs-URL">
+              <p className="muted small">{t('Wird je Postfach automatisch eingerichtet (Abo mit geheimem clientState, wird vor Ablauf erneuert). Nichts einzutragen.')}</p>
+              <Field label={t('Benachrichtigungs-URL')}>
                 <CodeBox text={d.graph.notification_url} />
               </Field>
-              <Field label="Lifecycle-URL">
+              <Field label={t('Lifecycle-URL')}>
                 <CodeBox text={d.graph.lifecycle_url} />
               </Field>
             </>
@@ -434,10 +436,10 @@ export function MailboxAgencyCard() {
       </div>
       <div className="actions">
         <button className="btn" onClick={() => save()}>
-          Speichern
+          {t("Speichern")}
         </button>
-        <button className="btn secondary" onClick={() => confirmAsk('Neuen geheimen Schlüssel erzeugen? Die Push-Adresse der Subscription muss dann neu eingetragen werden.') && save({ rotate_secret: true })}>
-          Schlüssel erneuern
+        <button className="btn secondary" onClick={() => confirmAsk(t('Neuen geheimen Schlüssel erzeugen? Die Push-Adresse der Subscription muss dann neu eingetragen werden.')) && save({ rotate_secret: true })}>
+          {t('Schlüssel erneuern')}
         </button>
       </div>
     </div>

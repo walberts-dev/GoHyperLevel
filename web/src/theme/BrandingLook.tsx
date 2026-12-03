@@ -150,6 +150,10 @@ interface Draft {
 }
 
 export function BrandingLook({ locationId }: { locationId?: string }) {
+  const t = useT('appearance');
+  const lookT = useT('look');
+  const shellT = useT('shell');
+  const labelText = (text: string) => t(lookT(shellT(text)));
   const url = locationId ? `/api/agency/locations/${locationId}/branding/look` : '/api/agency/branding/look';
   const look = useLoad<{ defaults: Defaults; locks: Locks; agency?: Draft }>(() => api.get(url), [url]);
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -160,21 +164,21 @@ export function BrandingLook({ locationId }: { locationId?: string }) {
   const client = !!locationId;
   const inherited = look.data.agency?.defaults ?? {};
   const setD = <K extends keyof Prefs>(k: K, v: Prefs[K] | undefined) => setDraft((d) => (d ? { ...d, defaults: { ...d.defaults, [k]: v } } : d));
-  const unset = client ? 'wie Agentur' : 'nicht vorgegeben';
+  const unset = client ? t('wie Agentur') : t('nicht vorgegeben');
   const sel = <K extends 'theme' | 'mode' | 'dept' | 'dept_palette' | 'sidebar' | 'icons' | 'density' | 'font' | (typeof STYLE_KEYS)[number]>(k: K, options: [string, string][]) => (
-    <Select value={(draft.defaults[k] as string) ?? ''} onChange={(x) => setD(k, (x || undefined) as Prefs[K] | undefined)} options={[['', `– ${unset}${client && inherited[k] ? `: ${options.find((o) => o[0] === inherited[k])?.[1] ?? ''}` : ''} –`], ...options]} />
+    <Select value={(draft.defaults[k] as string) ?? ''} onChange={(x) => setD(k, (x || undefined) as Prefs[K] | undefined)} options={[['', `– ${unset}${client && inherited[k] ? `: ${labelText(options.find((o) => o[0] === inherited[k])?.[1] ?? '')}` : ''} –`], ...options.map(([id, text]): [string, string] => [id, labelText(text)])]} />
   );
   const lockState = (k: LockKey): string => (draft.locks[k] === undefined ? '' : draft.locks[k] ? 'lock' : 'free');
   const lockControl = (k: LockKey) =>
     client ? (
-      <Select value={lockState(k)} onChange={(x) => setDraft((d) => d && { ...d, locks: { ...d.locks, [k]: x === '' ? undefined : x === 'lock' } })} options={[['', 'Wie Agentur'], ['free', 'Nutzer dürfen ändern'], ['lock', 'Festgelegt']]} />
+      <Select value={lockState(k)} onChange={(x) => setDraft((d) => d && { ...d, locks: { ...d.locks, [k]: x === '' ? undefined : x === 'lock' } })} options={[['', t('Wie Agentur')], ['free', t('Nutzer dürfen ändern')], ['lock', t('Festgelegt')]]} />
     ) : (
-      <Check checked={!draft.locks[k]} onChange={(v) => setDraft((d) => d && { ...d, locks: { ...d.locks, [k]: !v } })} label={`Nutzer dürfen ${LOCK_LABELS[k].replace('Sichtbare Bereiche', 'die sichtbaren Bereiche')} ändern`} />
+      <Check checked={!draft.locks[k]} onChange={(v) => setDraft((d) => d && { ...d, locks: { ...d.locks, [k]: !v } })} label={t('Nutzer dürfen {v0} ändern', { v0: labelText(LOCK_LABELS[k]) })} />
     );
   const row = (k: LockKey, content: ReactNode) => (
     <div className="card" style={{ marginBottom: 10 }} key={k} data-tour={`look-${k}`}>
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-        <h3>{LOCK_LABELS[k]}</h3>
+        <h3>{labelText(LOCK_LABELS[k])}</h3>
         <div style={{ minWidth: 220 }}>{lockControl(k)}</div>
       </div>
       {content}
@@ -185,30 +189,30 @@ export function BrandingLook({ locationId }: { locationId?: string }) {
   const save = async () => {
     const defaults = Object.fromEntries(PREF_KEYS.filter((k) => k !== 'asked').map((k) => [k, draft.defaults[k] === undefined ? null : draft.defaults[k]]));
     const locks = Object.fromEntries(LOCK_KEYS.map((k) => [k, draft.locks[k] === undefined ? (client ? null : false) : draft.locks[k]]));
-    const r = await act(() => api.patch(url, { defaults, locks }), 'Darstellung gespeichert');
+    const r = await act(() => api.patch(url, { defaults, locks }), t('Darstellung gespeichert'));
     if (r) look.setData(r);
   };
   return (
     <div className="card" data-tour="branding-look" style={{ marginTop: 14 }}>
-      <h2>{client ? 'Darstellung für diesen Kunden' : 'Standard-Darstellung der Logins'}</h2>
+      <h2>{client ? t('Darstellung für diesen Kunden') : t('Standard-Darstellung der Logins')}</h2>
       <p className="muted small">
-        Was neue Nutzer sehen, bis sie selbst etwas wählen. Mit „festgelegt“ können Kunden-Logins diese Gruppe nicht ändern; Agentur-Admins sind nie gesperrt. {client ? 'Leere Felder gelten wie bei der Agentur.' : ''}
+        {t('Was neue Nutzer sehen, bis sie selbst etwas wählen. Mit „festgelegt“ können Kunden-Logins diese Gruppe nicht ändern; Agentur-Admins sind nie gesperrt.')} {client ? t('Leere Felder gelten wie bei der Agentur.') : ''}
       </p>
       {row(
         'theme',
         <div className="grid2">
-          <Field label="Theme">{sel('theme', THEME_LIST.map((t) => [t.id, t.name]))}</Field>
-          <Field label="Hell / Dunkel">{sel('mode', MODES.map((m) => [m, m === 'light' ? 'Hell' : m === 'dark' ? 'Dunkel' : 'Wie das System']))}</Field>
+          <Field label={t('Theme')}>{sel('theme', THEME_LIST.map((t) => [t.id, t.name]))}</Field>
+          <Field label={t('Hell / Dunkel')}>{sel('mode', MODES.map((m) => [m, m === 'light' ? t('Hell') : m === 'dark' ? t('Dunkel') : t('Wie das System')]))}</Field>
         </div>,
       )}
       {row(
         'accent',
-        <Field label="Akzentfarbe" hint={accent ? undefined : `Ohne Vorgabe gilt ${client ? 'die Farbe der Agentur' : 'die Markenfarbe oben (Standard-Theme) bzw. die des gewählten Themes'}.`}>
+        <Field label={t('Akzentfarbe')} hint={accent ? undefined : t('Ohne Vorgabe gilt {v0}.', { v0: client ? t('die Farbe der Agentur') : t('die Markenfarbe oben (Standard-Theme) bzw. die des gewählten Themes') })}>
           <div className="actions">
-            <input type="color" value={isHex(accent) ? accent : themeById(draft.defaults.theme ?? inherited.theme ?? 'gohigh').light.accent} onChange={(e) => setD('accent', e.target.value)} aria-label="Standard-Akzentfarbe" style={{ width: 54 }} />
+            <input type="color" value={isHex(accent) ? accent : themeById(draft.defaults.theme ?? inherited.theme ?? 'gohigh').light.accent} onChange={(e) => setD('accent', e.target.value)} aria-label={t('Standard-Akzentfarbe')} style={{ width: 54 }} />
             {accent && (
               <button className="btn small secondary" onClick={() => setD('accent', undefined)}>
-                Keine Vorgabe
+                {t('Keine Vorgabe')}
               </button>
             )}
           </div>
@@ -217,52 +221,52 @@ export function BrandingLook({ locationId }: { locationId?: string }) {
       {row(
         'dept',
         <div className="grid3">
-          <Field label="Intensität">{sel('dept', DEPT_LEVELS.map((l) => [l, { off: 'Aus', subtle: 'Dezent', clear: 'Klar', vibrant: 'Vibrant' }[l]!]))}</Field>
-          <Field label="Palette">{sel('dept_palette', DEPT_PALETTES.map((p) => [p, { harmonic: 'Harmonisch', rainbow: 'Regenbogen', muted: 'Gedeckt' }[p]!]))}</Field>
-          <Field label="In Bereichsfarbe tönen">
-            <Select value={draft.defaults.dept_tint === undefined ? '' : draft.defaults.dept_tint ? '1' : '0'} onChange={(x) => setD('dept_tint', x === '' ? undefined : x === '1')} options={[['', `– ${unset} –`], ['1', 'Ja'], ['0', 'Nein']]} />
+          <Field label={t('Intensität')}>{sel('dept', DEPT_LEVELS.map((l) => [l, { off: t('Aus'), subtle: t('Dezent'), clear: t('Klar'), vibrant: t('Vibrant') }[l]!]))}</Field>
+          <Field label={t('Palette')}>{sel('dept_palette', DEPT_PALETTES.map((p) => [p, { harmonic: t('Harmonisch'), rainbow: t('Regenbogen'), muted: t('Gedeckt') }[p]!]))}</Field>
+          <Field label={t('In Bereichsfarbe tönen')}>
+            <Select value={draft.defaults.dept_tint === undefined ? '' : draft.defaults.dept_tint ? '1' : '0'} onChange={(x) => setD('dept_tint', x === '' ? undefined : x === '1')} options={[['', `– ${unset} –`], ['1', t('Ja')], ['0', t('Nein')]]} />
           </Field>
         </div>,
       )}
-      {row('sidebar', <Field label="Seitenleiste">{sel('sidebar', SIDEBAR_MODES.map((m) => [m, m === 'full' ? 'Voll' : 'Nur Symbole']))}</Field>)}
-      {row('icons', <Field label="Icon-Pack">{sel('icons', ICON_PACKS.map((p) => [p, { line: 'Linien', fine: 'Fein', bold: 'Kräftig', square: 'Eckig', duotone: 'Duotone', solid: 'Gefüllt' }[p]!]))}</Field>)}
+      {row('sidebar', <Field label={t('Seitenleiste')}>{sel('sidebar', SIDEBAR_MODES.map((m) => [m, m === 'full' ? t('Voll') : t('Nur Symbole')]))}</Field>)}
+      {row('icons', <Field label={t('Icon-Pack')}>{sel('icons', ICON_PACKS.map((p) => [p, { line: t('Linien'), fine: t('Fein'), bold: t('Kräftig'), square: t('Eckig'), duotone: t('Duotone'), solid: t('Gefüllt') }[p]!]))}</Field>)}
       {row(
         'density',
         <div className="grid2">
-          <Field label="Dichte">{sel('density', DENSITIES.map((d) => [d, { compact: 'Kompakt', normal: 'Normal', comfortable: 'Komfortabel' }[d]!]))}</Field>
-          <Field label="Schriftgröße">{sel('font', FONT_SIZES.map((f) => [f, { small: 'Klein', normal: 'Normal', large: 'Groß', xlarge: 'Sehr groß' }[f]!]))}</Field>
+          <Field label={t('Dichte')}>{sel('density', DENSITIES.map((d) => [d, { compact: t('Kompakt'), normal: t('Normal'), comfortable: t('Komfortabel') }[d]!]))}</Field>
+          <Field label={t('Schriftgröße')}>{sel('font', FONT_SIZES.map((f) => [f, { small: t('Klein'), normal: t('Normal'), large: t('Groß'), xlarge: t('Sehr groß') }[f]!]))}</Field>
         </div>,
       )}
       {row(
         'style',
         <>
-          <Field label="Voreinstellung" hint="Füllt alle Felder darunter; danach einzeln anpassen.">
+          <Field label={t('Voreinstellung')} hint={t('Füllt alle Felder darunter; danach einzeln anpassen.')}>
             <Select
               value={LOOK_PRESETS.find((pr) => STYLE_KEYS.every((k) => draft.defaults[k] === pr.style[k]))?.id ?? ''}
               onChange={(x) => {
                 const pr = LOOK_PRESETS.find((y) => y.id === x);
                 setDraft((d) => d && { ...d, defaults: { ...d.defaults, ...Object.fromEntries(STYLE_KEYS.map((k) => [k, pr ? pr.style[k] : undefined])) } });
               }}
-              options={[['', `– ${unset} / eigene Mischung –`], ...LOOK_PRESETS.map((pr) => [pr.id, pr.name] as [string, string])]}
+              options={[['', t('– {v0} / eigene Mischung –', { v0: unset })], ...LOOK_PRESETS.map((pr) => [pr.id, labelText(pr.name)] as [string, string])]}
             />
           </Field>
           <div className="grid3">
-            <Field label="Fensterstil">{sel('surface', SURFACES.map((v) => [v, SURFACE_LABEL[v][0]]))}</Field>
-            <Field label="Ecken">{sel('radius', RADII.map((v) => [v, RADIUS_LABEL[v]]))}</Field>
-            <Field label="Schatten">{sel('shadow', SHADOWS.map((v) => [v, SHADOW_LABEL[v]]))}</Field>
-            <Field label="Rahmen">{sel('border', BORDERS.map((v) => [v, BORDER_LABEL[v]]))}</Field>
-            <Field label="Schriftart">{sel('typeface', TYPEFACES.map((v) => [v, TYPEFACE_LABEL[v]]))}</Field>
-            <Field label="Seitenleiste">{sel('side_style', SIDE_STYLES.map((v) => [v, SIDE_STYLE_LABEL[v][0]]))}</Field>
-            <Field label="Kopfzeile">{sel('header', HEADER_STYLES.map((v) => [v, HEADER_LABEL[v][0]]))}</Field>
-            <Field label="Hintergrund">{sel('backdrop', BACKDROPS.map((v) => [v, BACKDROP_LABEL[v]]))}</Field>
+            <Field label={t('Fensterstil')}>{sel('surface', SURFACES.map((v) => [v, SURFACE_LABEL[v][0]]))}</Field>
+            <Field label={t('Ecken')}>{sel('radius', RADII.map((v) => [v, RADIUS_LABEL[v]]))}</Field>
+            <Field label={t('Schatten')}>{sel('shadow', SHADOWS.map((v) => [v, SHADOW_LABEL[v]]))}</Field>
+            <Field label={t('Rahmen')}>{sel('border', BORDERS.map((v) => [v, BORDER_LABEL[v]]))}</Field>
+            <Field label={t('Schriftart')}>{sel('typeface', TYPEFACES.map((v) => [v, TYPEFACE_LABEL[v]]))}</Field>
+            <Field label={t('Seitenleiste')}>{sel('side_style', SIDE_STYLES.map((v) => [v, SIDE_STYLE_LABEL[v][0]]))}</Field>
+            <Field label={t('Kopfzeile')}>{sel('header', HEADER_STYLES.map((v) => [v, HEADER_LABEL[v][0]]))}</Field>
+            <Field label={t('Hintergrund')}>{sel('backdrop', BACKDROPS.map((v) => [v, BACKDROP_LABEL[v]]))}</Field>
           </div>
-          <Field label="Eigenes Hintergrundbild" hint="Gilt, wenn als Hintergrund „Eigenes Bild“ gewählt ist. Es wird so abgeschwächt, dass Schrift lesbar bleibt.">
+          <Field label={t('Eigenes Hintergrundbild')} hint={t('Gilt, wenn als Hintergrund „Eigenes Bild“ gewählt ist. Es wird so abgeschwächt, dass Schrift lesbar bleibt.')}>
             <div className="actions">
               {draft.defaults.backdrop_image && <span className="lk-thumb" style={{ backgroundImage: `url("${draft.defaults.backdrop_image}")` }} aria-hidden="true" />}
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
-                aria-label="Hintergrundbild hochladen"
+                aria-label={t('Hintergrundbild hochladen')}
                 style={{ width: 'auto' }}
                 onChange={async (e) => {
                   const f = e.target.files?.[0];
@@ -273,7 +277,7 @@ export function BrandingLook({ locationId }: { locationId?: string }) {
               />
               {draft.defaults.backdrop_image && (
                 <button className="btn small secondary" onClick={() => setD('backdrop_image', undefined)}>
-                  Bild entfernen
+                  {t('Bild entfernen')}
                 </button>
               )}
             </div>
@@ -283,19 +287,19 @@ export function BrandingLook({ locationId }: { locationId?: string }) {
       {row(
         'modules',
         <>
-          <p className="muted small">Ausgeblendete Bereiche verschwinden aus Menü, Suche, Strg K und Dashboard der Logins. Das ist nur eine Ansicht – die Berechtigungen (Einstellungen → Team) bleiben unverändert.</p>
-          <Field label="Starter-Profil">
+          <p className="muted small">{t('Ausgeblendete Bereiche verschwinden aus Menü, Suche, Strg K und Dashboard der Logins. Das ist nur eine Ansicht – die Berechtigungen (Einstellungen → Team) bleiben unverändert.')}</p>
+          <Field label={t('Starter-Profil')}>
             <Select
               value={draft.defaults.profile ?? ''}
               onChange={(x) => setDraft((d) => d && { ...d, defaults: { ...d.defaults, profile: x || undefined, hidden: x ? hiddenForProfile(x) : undefined } })}
-              options={[['', `– ${unset} –`], ...PROFILES.map((p) => [p.id, p.label] as [string, string])]}
+              options={[['', `– ${unset} –`], ...PROFILES.map((p) => [p.id, labelText(p.label)] as [string, string])]}
             />
           </Field>
           <details>
-            <summary>Einzeln wählen ({hidden.size} ausgeblendet)</summary>
+            <summary>{t('Einzeln wählen (')}{hidden.size} {t('ausgeblendet)')}</summary>
             {MODULE_SECTIONS.map((s) => (
               <div key={s.id} className="ap-mod-sec">
-                <h3>{s.label}</h3>
+                <h3>{labelText(s.label)}</h3>
                 <div className="ap-mods">
                   {s.modules.map(([id, label]) => (
                     <Check
@@ -307,7 +311,7 @@ export function BrandingLook({ locationId }: { locationId?: string }) {
                         else next.add(id);
                         setDraft((d) => d && { ...d, defaults: { ...d.defaults, hidden: [...next], profile: undefined } });
                       }}
-                      label={label}
+                      label={labelText(label)}
                     />
                   ))}
                 </div>
@@ -318,7 +322,7 @@ export function BrandingLook({ locationId }: { locationId?: string }) {
       )}
       <p>
         <button className="btn" onClick={save} data-tour="branding-look-save">
-          Darstellung speichern
+          {t('Darstellung speichern')}
         </button>
       </p>
     </div>

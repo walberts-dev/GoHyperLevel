@@ -71,11 +71,11 @@ function AgentList() {
             <div className="agent-card-head">
               <span className="agent-card-avatar">{d.emoji}</span>
               <div>
-                <h3>{d.name}</h3>
+                <h3>{t(d.name)}</h3>
                 <span className="muted small">{t('Eingebaut ·')} {t(MODE_LABEL[d.mode])}</span>
               </div>
             </div>
-            <div className="agent-card-desc">{d.description}</div>
+            <div className="agent-card-desc">{t(d.description)}</div>
             <div className="agent-card-actions">
               <button className="btn small" onClick={() => openAgent(null)}>
                 <MessageSquare size={13} /> {t('Chat')}
@@ -128,7 +128,7 @@ function AgentList() {
                 <button
                   className="btn small ghost"
                   onClick={async () => {
-                    if (confirmAsk(t('„{v0}“ löschen?', { v0: a.name })) && (await act(() => api.del(`/api/agents/${a.id}`), 'Gelöscht'))) void list.reload();
+                    if (confirmAsk(t('„{v0}“ löschen?', { v0: a.name })) && (await act(() => api.del(`/api/agents/${a.id}`), t('Gelöscht')))) void list.reload();
                   }}
                 >
                   {t("Löschen")}
@@ -210,18 +210,18 @@ function Templates() {
             <div className="agent-card-head">
               <span className="agent-card-avatar">{template.emoji}</span>
               <div>
-                <h3>{template.name}</h3>
+                <h3>{t(template.name)}</h3>
                 <span className="muted small">{t(MODE_LABEL[template.mode])}</span>
               </div>
             </div>
-            <div className="agent-card-desc">{template.description}</div>
-            {template.suggestion && <div className="small muted">{t('Idee:')} {template.suggestion}</div>}
+            <div className="agent-card-desc">{t(template.description)}</div>
+            {template.suggestion && <div className="small muted">{t('Idee:')} {t(template.suggestion)}</div>}
             <div className="agent-card-actions">
               <button
                 className="btn small"
                 data-tour="template-use"
                 onClick={async () => {
-                  const a = await act(() => api.post('/api/agents', { template: template.key }), t('„{v0}“ angelegt', { v0: template.name }));
+                  const a = await act(() => api.post('/api/agents', { template: template.key }), t('„{v0}“ angelegt', { v0: t(template.name) }));
                   if (a) setEdit(a);
                 }}
               >
@@ -390,9 +390,9 @@ function ConnectInfo() {
                 (tools.data ?? []).reduce((m: Record<string, any[]>, t) => ((m[t.group] ??= []).push(t), m), {}),
               ).map(([g, list]) => (
                 <div key={g} className="agent-tool-group">
-                  <div className="agent-tool-group-head">{g}</div>
+                  <div className="agent-tool-group-head">{t(g)}</div>
                   {(list as any[]).map((tool) => (
-                    <Check key={tool.name} checked={chosen.includes(tool.name)} onChange={(v) => setSel(v ? [...chosen, tool.name].slice(0, i.gpt_actions.max_operations) : chosen.filter((x) => x !== tool.name))} label={<span>{tool.title}{tool.klass !== 'read' && <span className={`agent-klass k-${tool.klass}`}>{tool.klass === 'sensitive' ? t('versendet') : t('ändert')}</span>}</span>} />
+                    <Check key={tool.name} checked={chosen.includes(tool.name)} onChange={(v) => setSel(v ? [...chosen, tool.name].slice(0, i.gpt_actions.max_operations) : chosen.filter((x) => x !== tool.name))} label={<span>{t(tool.title)}{tool.klass !== 'read' && <span className={`agent-klass k-${tool.klass}`}>{tool.klass === 'sensitive' ? t('versendet') : t('ändert')}</span>}</span>} />
                   ))}
                 </div>
               ))}
@@ -417,7 +417,7 @@ function AgencySwitches() {
   const s = useLoad(() => api.get('/api/agent/agency-settings'), []);
   if (!s.data) return null;
   const save = async (patch: any) => {
-    const r = await act(() => api.put('/api/agent/agency-settings', patch), 'Gespeichert');
+    const r = await act(() => api.put('/api/agent/agency-settings', patch), t('Gespeichert'));
     if (r) s.setData(r);
   };
   return (
@@ -486,8 +486,8 @@ function Bridge() {
             {!st.data.devices.length && <p className="muted small">{t('Noch kein Gerät gekoppelt.')}</p>}
             {st.data.devices.map((d: any) => (
               <div key={d.id} className="row" style={{ alignItems: 'center', marginBottom: 6 }}>
-                <Badge tone={d.online ? 'green' : 'gray'}>{d.online ? 'verbunden' : 'offline'}</Badge>
-                <strong>{d.name}</strong>
+                <Badge tone={d.online ? 'green' : 'gray'}>{d.online ? t('verbunden') : 'offline'}</Badge>
+                <strong>{t(d.name)}</strong>
                 <span className="muted small">{t('zuletzt')} {d.last_seen_at ? ago(d.last_seen_at) : '–'}</span>
                 <Select value={d.cli} onChange={async (v) => (await act(() => api.patch(`/api/agent/bridge/devices/${d.id}`, { cli: v }))) && st.reload()} options={[['claude', t('Claude Code')], ['codex', t('Codex CLI')]]} />
                 <button className="btn small ghost" onClick={async () => confirmAsk(t('Gerät entfernen?')) && (await act(() => api.del(`/api/agent/bridge/devices/${d.id}`))) && st.reload()}>
@@ -512,7 +512,7 @@ function Usage() {
   const d = u.data;
   const usd = (v: number) => `${(v ?? 0).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 4 })} $`;
   const saveSettings = async (patch: any) => {
-    const r = await act(() => api.put('/api/agent/settings', patch), 'Gespeichert');
+    const r = await act(() => api.put('/api/agent/settings', patch), t('Gespeichert'));
     if (r) s.setData({ ...s.data, ...r });
   };
   return (

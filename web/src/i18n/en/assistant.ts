@@ -142,4 +142,12 @@ export default {
   "bis": "to",
   "pausiert": "Paused",
   "Feld: {label}": "Field: {label}",
+  'Nutzung & Limit': 'Usage & limit',
+  'KI-Workflow-Builder': 'AI Workflow Builder',
+  'Verbindungstest': 'Connection test',
+  'KI-Telefonagent': 'AI Phone Agent',
+  'Video-Recycling': 'Video recycling',
+  'App-Diktat': 'App dictation',
+  'Bewertungsantwort': 'Review reply',
+  'Snapshot-Übersetzung': 'Snapshot translation',
 } satisfies Catalog;

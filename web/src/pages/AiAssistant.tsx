@@ -71,7 +71,7 @@ export function AiSettings() {
       providerDraft.current = null;
       setProviderVersion((v) => v + 1);
     }
-    const r = await act(() => api.put('/api/ai/settings', { ...s, ...(key.trim() ? { api_key: key.trim() } : {}), ...extra }), 'Gespeichert');
+    const r = await act(() => api.put('/api/ai/settings', { ...s, ...(key.trim() ? { api_key: key.trim() } : {}), ...extra }), t('Gespeichert'));
     if (r) {
       info.setData(r);
       setKey('');
@@ -119,7 +119,7 @@ export function AiSettings() {
           ['setup', t('Einrichtung')],
           ['knowledge', t('Wissen')],
           ['bot', t('Live-Chat-Bot')],
-          ['usage', 'Nutzung & Limit'],
+          ['usage', t('Nutzung & Limit')],
         ]}
         value={tab}
         onChange={setTab}
@@ -305,7 +305,7 @@ function Usage({ s, set, saveBtn }: { s: any; set: (p: any) => void; saveBtn: Re
   return (
     <>
       <SortableGrid id="ai-assistant.stats" className="stats">
-        <Stat label={t('Kosten diesen Monat')} value={usd(m.cost_usd)} sub={<>von {usd(m.limit_usd)} {t('Limit')}</>} />
+        <Stat label={t('Kosten diesen Monat')} value={usd(m.cost_usd)} sub={<>{t('von')} {usd(m.limit_usd)} {t('Limit')}</>} />
         <Stat label={t('Tokens')} value={n(m.tokens)} sub={m.token_limit ? t('von {v0}', { v0: n(m.token_limit) }) : t('kein Token-Limit')} />
         <Stat label={t('KI-Aufrufe')} value={n(m.calls)} sub={t('seit {v0}', { v0: new Date(m.since).toLocaleDateString('de-DE') })} />
       </SortableGrid>
