@@ -1,5 +1,7 @@
 # NeoWorx English candidate staging gate
 
+Latest image identity and verified remediated rehearsal are recorded in the [remediated manifest](neoworx-english-remediated-candidate.json) and the [security review](2026-12-03-security-remediation.md). Historical measurements below refer to the original candidate.
+
 Production remains **NO-GO**. The application candidate is `fef7348ab829cfa9f54bb24c28ad9cc3cda2a17f`, replacing `d91fcf6`. It was built and scanned locally on 3 December 2026. No registry publication, production deployment, production account connection or RackZar access occurred. See the [immutable manifest](neoworx-english-candidate.json), [verification report](2026-12-03-staging-verification.md) and [progress register](../english-localisation.md).
 
 ## Immutable build and promotion
@@ -42,3 +44,13 @@ Use an isolated Docker host with adequate disk capacity. The managed 7.9 GB `vfs
 2. Start the candidate again and add a fictional post-backup marker. Stop it. Set `CANDIDATE_IMAGE` to the retained earlier image digest and start the **same staging service and data volume** with `up -d --no-build --pull never`. Never run two app versions against one writable volume. Verify health, sign-in, languages, permissions, portal routes, original/marker data and disabled sign-in/bridge settings. Record recovery time and image identity.
 3. For backup restoration, keep the original volume untouched. Copy the stopped full-volume backup into another empty staging volume; run SQLite `integrity_check` before starting an app. Verify original rows/uploads/keys and the absence of the post-backup marker, then repeat the health/authentication/language/portal checks. Do not point the restore at production or run `down -v` as a rollback.
 4. Preserve failed attempts and verification logs. A passing restart or backup restore is not an image rollback. The current rehearsal completed both distinct operations and preserved their image identities and data checks. Serious security findings and test failures still prevent production approval.
+
+## Remediation rehearsal
+
+The remediated Linux/amd64 OCI archive corresponds to application source `e6a7bca`. Use the manifest's resolved Dockerfile and source archive rather than a working-tree build. Extract with `tar --same-permissions -xzf source.tar.gz` so the application assets retain their recorded Git modes. An early archive build inherited a restrictive umask and failed to start as UID 1000. The corrected runtime ran as UID 1000 and its artifact digests differ from the rejected build.
+
+Use the exact local Docker config ID from the manifest. On the 7.9 GB Cloud host, preserving both immutable Docker-save archives allowed unloading one image before loading the other. One application container at a time used the fixture volume. The prior image is the tested `fef7348` artifact with its config and OCI digests listed in the current manifest. Use the archive checksums and verify the image's config identity after `docker image load`.
+
+Take the native database snapshot, stop the staging service before the volume copy and run SQLite `integrity_check` on the saved database. The actual rollback retained fictional records and the saved German preference. The separate restored volume recovered the earlier English preference and excluded the later record. Verify private file modes and ownership when copying the backup, especially under rootless Docker. Keep both subscription toggles off and verify both start/pairing routes return 403 after each image change.
+
+The exact image passed strict health after restoration. The staging containers are stopped and removed. The [staging evidence](evidence/2026-12-03-remediation/staging-results.json) records results, and the [image scan](evidence/2026-12-03-remediation/candidate-trivy.json) retains the seven high Alpine findings that block production.

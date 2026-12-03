@@ -1,6 +1,6 @@
 # NeoWorx English localisation progress
 
-Current release decision (3 December 2026): **production NO-GO**. Complete unfiltered gates, the actual image, security findings and verified staging/rollback results are in the [latest release report](releases/2026-12-03-staging-verification.md). Earlier sections retain their milestone history.
+Current release decision after security remediation (3 December 2026). **Production NO-GO.** The current candidate, security findings, and completed staging and test evidence are indexed in the [security review](releases/2026-12-03-security-remediation.md). Earlier sections retain their milestone history.
 
 The work starts from GoHyperLevel v1.0.77 (`09ea313`) on `neoworx/english-localisation`.
 
@@ -240,3 +240,40 @@ Latest completed outcomes across the seven repaired files cover **127 passing te
 These focused outcomes verify repairs to **14 of the 15 newly failing assertions** from the complete run. They do not replace its 6,017 passed / 21 failed / 8 skipped result. The new bundle-budget assertion and six reproduced baseline assertions remain unresolved. Application/runtime source has not changed since the verified image; only test harness, documentation and staging configuration follow-up changes are added here.
 
 The write-tracker regression also covers writes that leave contents unchanged: native SQLite change-counter accounting supplements the virtual/shadow digests while accounting for ordinary trigger-ledger writes. Both instrumentation regressions pass, and the separate **complete MCP sweep passes 13/13 again** with this stronger instrumentation. [Repeat evidence](releases/evidence/2026-12-03/mcp-strengthened.json) retains the exact command and result. The application source in the image is unchanged.
+
+## Security and release remediation — 3 December 2026
+
+**Production NO-GO.** The remediated application source is `e6a7bcadc6b2b33958400e712ddcd041246b02d1`. It replaces the local application artifact from `fef7348`. The earlier run, image and findings remain in the historical release record. The [security review](releases/2026-12-03-security-remediation.md) classifies all 37 original critical or high package occurrences. The [remediated image manifest](releases/neoworx-english-remediated-candidate.json) records the exact source tree, lockfile, resolved recipe, local OCI manifest and Docker config digest.
+
+The final image delivers Node and the application without the global package managers used for builds. The retained stable base still carries **seven high package occurrences across three advisories**. The BusyBox httpd issue is CVE-2026-140044. The two OpenSSL QUIC issues are CVE-2026-107494 and CVE-2026-124709. The final scan uses the same official Trivy database as the prior scan for a like-for-like comparison. Each of those advisories has a fixed Alpine package version, but the available official Node/Alpine indexes still select the affected versions. The Cloud proxy denied the signed Alpine repository and the narrowly scoped egress confirmation did not complete. Resolving that gate requires accessible patched, pinned stable inputs and another scan. No risk exception was applied. The full and runtime npm audits report zero findings after the focused package updates.
+
+The initial JavaScript is **163,147 bytes gzip**, 693 bytes below the original 163,840-byte ceiling. The subscription settings view now loads with its Settings route rather than through the startup graph. The banner and access checks still use the existing shell. Payment and accounting rules are outside this change.
+
+The presence mapping now uses the tasks permission for Tasks, Project Planning and Time Tracking. Spatial mode makes the favourite controls visible without hover. The appointment and two date-workflow tests pin their fixture clocks so their timestamps stay in the tested window. The exact-role assertion includes the documented legacy contacts-to-tasks grant and retains the full permissions comparison. The original denial assertions remain in force.
+
+High-visibility generated English copy covers internal Agent tools and their approval labels, English Agent Builder output instructions, and queued Companion digest titles. The digest keeps language variants of generated titles in the existing event payload and uses the current check-in language. Stored legacy digests fall back to their original title. Names, arguments, merge tags, existing customer copy and extension-provided descriptions remain intact. Remaining long-form extension metadata and raw MCP protocol copy are outside this presentation pass.
+
+[Evidence files](releases/evidence/2026-12-03-remediation/) contain the current SBOMs, image and npm audits, build provenance, native test summary, and staging evidence. The raw failure, Chromium, test and build logs are retained in the task workspace and indexed by checksum. Earlier staging procedures and recovery evidence remain available.
+
+The first complete remediation run exposed stale third-party version entries in `NOTICE`. The repository licence tool regenerated the attribution. The focused OSS suite passed all 11 assertions with the refreshed file. The new image was rebuilt from the attribution-corrected commit and scanned and staged again. The earlier test result remains in [pre-attribution evidence](releases/evidence/2026-12-03-remediation/pre-notice-test-summary.json).
+
+The full unfiltered Vitest 4.1.12 run on Node 22.23.5 completed **430 files and 6,040 passed, 0 failed, 8 skipped** in 45.5 minutes. It used the worker count and memory controls recorded in the evidence. Startup and ending cgroup event counters are in the [native test summary](releases/evidence/2026-12-03-remediation/test-summary.json). The eight native skips were seven opt-in form browser cases and one opt-in Docker smoke test. The [form suite passed 7/7](releases/evidence/2026-12-03-remediation/form-browser-opt-in.json) separately on the identical application code. The actual-image staging rehearsal covers the Docker startup and recovery checks.
+
+| Included in the full run | Result |
+| --- | --- |
+| Tenant isolation | 11 passed, 0 failed, 0 skipped |
+| Cloud isolation | 9 passed, 0 failed, 0 skipped |
+| Privacy coverage and teardown | 11 passed, 0 failed, 0 skipped |
+| MCP sweep | 13 passed, 0 failed, 0 skipped |
+| First download budget | 9 passed, 0 failed, 0 skipped |
+| Presence | 30 passed, 0 failed, 0 skipped |
+| Date and birthday workflows | 13 passed, 0 failed, 0 skipped |
+| Appointment workflow | 14 passed, 0 failed, 0 skipped |
+| Spatial controls | 58 passed, 0 failed, 0 skipped |
+| Custom role | 9 passed, 0 failed, 0 skipped |
+
+The complete run had no assertion failures. The six earlier baseline assertions and the bundle-budget check pass in this run.
+
+The first container was rejected because extracting its source archive with the session's restrictive umask removed read permissions needed by UID 1000. The corrected build preserves the recorded Git archive modes. The rejected OCI identifier and startup failure remain in the private logs. The **corrected** image passed local member access and foreign-account denials, 12 bilingual Chromium checks, restart preference persistence, Node version and non-root startup. ChatGPT sign-in and bridge pairing were refused. Rollback to `fef7348` retained original and later data and a saved German preference. Separate-volume restore recovered the earlier English preference and excluded the later marker. Strict health passed and the staged containers were removed.
+
+The Alpine gate is the basis for the NO-GO decision independently of the test and staging outcomes. Production, registry publication and main remain outside this release.

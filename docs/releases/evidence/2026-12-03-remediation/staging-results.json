@@ -1,0 +1,49 @@
+{
+  "started_utc": "2026-12-03T15:22:19.055016+00:00",
+  "production_accessed": false,
+  "checks": [
+    {
+      "check": "candidate health",
+      "result": "ok"
+    },
+    {
+      "check": "new profile defaults to English",
+      "result": true
+    },
+    {
+      "check": "ChatGPT start and bridge pairing refused; off_env and bridge false",
+      "result": true
+    },
+    {
+      "check": "restricted member read/write, admin and foreign-account denials",
+      "result": true
+    },
+    {
+      "check": "English and German saved choices survive restarts",
+      "result": true
+    },
+    {
+      "check": "Node 22.23.5, UID 1000, no delivered npm/npx/Corepack/Yarn",
+      "result": true
+    },
+    {
+      "check": "bilingual Chromium verified",
+      "result": true
+    },
+    {
+      "check": "native database snapshot and consistent stopped-volume backup with SQLite integrity check",
+      "result": true
+    },
+    {
+      "check": "prior application rollback retained data, language and disabled integrations",
+      "result": 7.04
+    },
+    {
+      "check": "separate volume restoration retained earlier data and preference, excluded later marker and passed strict health",
+      "result": 9.36
+    }
+  ],
+  "candidate_image_id": "sha256:d7a268b3f679dfd7d07b92a12b4f564b8fac599dd2bb5ac837c25d0a4b404402",
+  "rollback_image_id": "sha256:1bbceac989869cea0a8577dce7e1d79fbc51e171dc6d422bceaba5d92918326c",
+  "status": "passed"
+}

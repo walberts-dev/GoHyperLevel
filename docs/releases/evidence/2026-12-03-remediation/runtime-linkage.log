@@ -1,0 +1,5 @@
+	/lib/ld-musl-x86_64.so.1 (0x7f13ba903000)
+	libstdc++.so.6 => /usr/lib/libstdc++.so.6 (0x7f13b3983000)
+	libgcc_s.so.1 => /usr/lib/libgcc_s.so.1 (0x7f13b3957000)
+	libc.musl-x86_64.so.1 => /lib/ld-musl-x86_64.so.1 (0x7f13ba903000)
+3.5.9

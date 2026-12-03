@@ -1,0 +1,65 @@
+{
+  "application": {
+    "source_archive_sha256": "e3de8abdd917b89824fe042c39933e73caddfc99a869a10e8d11e4917b47050a",
+    "recipe_sha256": "3132a5eb1e7f392e5f013aef05c7d6adff05d2e99f534961e653fde2b49dabca",
+    "lockfile_sha256": "b91f54a2490582f934cde1dbd7acd50b09917311bc6cb9a69d1bebdf1558816f",
+    "source_commit": "e6a7bcadc6b2b33958400e712ddcd041246b02d1",
+    "source_tree": "8888e3307d4884188dbcddf452c3cd8b093fbd72"
+  },
+  "platform": "linux/amd64",
+  "status": "Local immutable candidate. NO-GO for production.",
+  "artifact": {
+    "manifest_digest": "sha256:76f432b48cb1795fe624913b736337df3f79dac41e43780073466ff1cdcafdf2",
+    "image_config_digest": "sha256:d7a268b3f679dfd7d07b92a12b4f564b8fac599dd2bb5ac837c25d0a4b404402",
+    "archive_sha256": "82591b5010b8dcee4f05c4625f7eed41547a7f69f86b1bb8b1660c7b1216572f",
+    "all_blob_digests_verified": true,
+    "rootfs_diff_ids_verified": true,
+    "source_archive": "candidate.docker.tar",
+    "oci_archive": "candidate.oci.tar",
+    "source_revision": "e6a7bcadc6b2b33958400e712ddcd041246b02d1",
+    "docker_archive_sha256": "ea3be3141fef52532201a442544ac42eee5c1afba240833615eb341072ce0815",
+    "registry_manifest_digest": null
+  },
+  "recipe": "evidence/2026-12-03-remediation/resolved.Dockerfile",
+  "builder": "node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+  "runtime_input": "node:22.23.5-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+  "dockerfile_frontend": "docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e",
+  "build_context": "Clean git archive extracted with recorded modes (tar --same-permissions). BuildKit mounts the Cloud TLS CA during npm steps. Final runtime assembles the slimmed filesystem as a separate stage.",
+  "rollback": {
+    "application_commit": "fef7348ab829cfa9f54bb24c28ad9cc3cda2a17f",
+    "oci_manifest_digest": "sha256:1c91f9d517321bccf25a86fd2f8b0905aea12c21a425d7c512b43e2720e880ed",
+    "config_digest": "sha256:1bbceac989869cea0a8577dce7e1d79fbc51e171dc6d422bceaba5d92918326c"
+  },
+  "security": {
+    "trivy_version": "0.77.0",
+    "db": {
+      "Version": 2,
+      "NextUpdate": "2026-12-04T07:07:50.68338213Z",
+      "UpdatedAt": "2026-12-03T07:07:50.6833825Z",
+      "DownloadedAt": "2026-12-03T09:03:57.272403073Z"
+    },
+    "critical": 0,
+    "high": 7,
+    "moderate": 11,
+    "low": 10,
+    "npm_audit_all": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "npm_audit_runtime": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "exceptions": []
+  },
+  "evidence": "evidence/2026-12-03-remediation/",
+  "staging": "passed"
+}

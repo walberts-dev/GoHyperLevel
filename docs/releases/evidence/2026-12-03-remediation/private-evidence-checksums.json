@@ -1,0 +1,315 @@
+{
+  "note": "Raw command/fixture logs remain in the Cloud workspace. The index identifies the retained files without exposing their contents.",
+  "files": [
+    {
+      "file": "alternative-22-trixie-slim-pull.log",
+      "bytes": 813,
+      "sha256": "d43d4c4425e70cbd5ca6b7f6600f65acd017131fc2e3f7ca881e4bc6d8f6daa1"
+    },
+    {
+      "file": "alternative-22-trixie-slim-remote-denied.log",
+      "bytes": 417,
+      "sha256": "a3d7726d4893e828096d4053b729f1546341b378eb1882629c4835e0b78bc8c4"
+    },
+    {
+      "file": "alternative-22-trixie-slim.log",
+      "bytes": 571,
+      "sha256": "8ccaf3eb5d774d833360e1d70e811521cf9af94d982d6946e497ac06e7e77062"
+    },
+    {
+      "file": "alternative-22.23.5-bookworm-slim-pull.log",
+      "bytes": 1062,
+      "sha256": "435729c61d0b0441b42e28241fdd3f05f99cf3739086e92e22f3c235b5ce71a8"
+    },
+    {
+      "file": "alternative-22.23.5-bookworm-slim-remote-denied.log",
+      "bytes": 496,
+      "sha256": "888b6c95f029bb9f460fed95c14cd2663b68b31c8bb68332099c7d0cce53cb9a"
+    },
+    {
+      "file": "alternative-22.23.5-bookworm-slim.log",
+      "bytes": 572,
+      "sha256": "379ef1b36929693b6808e71c3123fde96fe251fd8000e2732749bcffcb53a5d5"
+    },
+    {
+      "file": "base-compare-docker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "base-compare.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "before-notice/build.log",
+      "bytes": 72764,
+      "sha256": "e4a60558672a882f491b4d6de4f5b0b8b1b5f8f5caeb73dc8778eacb31b3b617"
+    },
+    {
+      "file": "before-notice/build.status",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "before-notice/stage.log",
+      "bytes": 864,
+      "sha256": "c03440c9dd14c8fd517db23f0ca280878318a65a14a87e6c221b216213026f1b"
+    },
+    {
+      "file": "before-notice/staging-docker.log",
+      "bytes": 8153,
+      "sha256": "b7f42ed0bb31cf8ded6e96d5b75029f258ba71e624b660e8d1975f69bcf92007"
+    },
+    {
+      "file": "before-notice/trivy.log",
+      "bytes": 593,
+      "sha256": "14f86a112639bda546b9d5c25c9f00c7d5061ba00521d05906c50e40c4c0bf5f"
+    },
+    {
+      "file": "before-notice/trivy.status",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "file": "build-cache-cleanup.log",
+      "bytes": 1800,
+      "sha256": "e0a87cb2684c891f0b883a8f19fc5f42e903c0131ca56f89858376da5998b247"
+    },
+    {
+      "file": "build.log",
+      "bytes": 72545,
+      "sha256": "211c8c1696a3ac4d34e53c2bdd74cd2707d26cffbabf45778513b14ec6cd5d37"
+    },
+    {
+      "file": "build.status",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "bundle-final.log",
+      "bytes": 328,
+      "sha256": "bf8af7b21728ff40eb5cc987d84ab32370171481781566f54abad591a7951fe1"
+    },
+    {
+      "file": "docs-check-source.log",
+      "bytes": 154,
+      "sha256": "74aff344723a8cbaac80a0c161f2824f18958fc902b893390bb64e101cc92d93"
+    },
+    {
+      "file": "docs-evidence-preflight.log",
+      "bytes": 154,
+      "sha256": "74aff344723a8cbaac80a0c161f2824f18958fc902b893390bb64e101cc92d93"
+    },
+    {
+      "file": "first-image/build.log",
+      "bytes": 74663,
+      "sha256": "e3a50cdd95d52969798b4033eeb410b9eb46b0bd8036b4dd6f415838adb08926"
+    },
+    {
+      "file": "first-image/build.status",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "first-image/nonroot-startup.log",
+      "bytes": 716,
+      "sha256": "edfbcf3a1c4d83cb89de4ed97f6372be87c8250755bdc08657dcb982aab3fac5"
+    },
+    {
+      "file": "first-image/stage.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "first-image/staging-docker.log",
+      "bytes": 1244,
+      "sha256": "68f379ffc135d1ab133c37fc54e13001ff61b92111dffd6a6c229348bbef19d2"
+    },
+    {
+      "file": "first-image/trivy.log",
+      "bytes": 593,
+      "sha256": "2baf288a8c0edbf69f9b3b58632f223c163a65b834970a170d80989a31c8d5fa"
+    },
+    {
+      "file": "first-image/trivy.status",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "file": "form-browser.log",
+      "bytes": 1720,
+      "sha256": "e609e5a21f46ff241e0be7a35ea7d851d6e0a8dd20cb8b251bc0a741a3e52648"
+    },
+    {
+      "file": "full-notice-bounded.log",
+      "bytes": 956807,
+      "sha256": "93ac92a5381bedf7c0b882e98c4719d537af0273b779d112a9319caa93e9db79"
+    },
+    {
+      "file": "full-notice-bounded.resources.jsonl",
+      "bytes": 433498,
+      "sha256": "04e1f8f2845c9bb92e2ab2fdccc09a4ae30a674ac7c5df55a1256ea220a43dfd"
+    },
+    {
+      "file": "full-notice.vitest.json",
+      "bytes": 2041985,
+      "sha256": "9aa8f10a51b0c0aa454d01daea13223930fc489b496347f2e172cd8c84f151b6"
+    },
+    {
+      "file": "full-remediation-bounded.log",
+      "bytes": 966249,
+      "sha256": "49cee29b63478c7d86bae01d5b88dcb558a2f1c0e6c96c3c46638147525ae976"
+    },
+    {
+      "file": "full-remediation-bounded.resources.jsonl",
+      "bytes": 726940,
+      "sha256": "2b486f1071108bd983a0389a008f1094ae2214629d84ccd8f7bce23c1e55c932"
+    },
+    {
+      "file": "full-remediation.vitest.json",
+      "bytes": 2043002,
+      "sha256": "6d565938afc8e9a1dd76990133377c372bd9c1c76be702281e77c6ad97c19059"
+    },
+    {
+      "file": "i18n.log",
+      "bytes": 135,
+      "sha256": "5603dad798bd91b17c40a9dff05d412d3a95104c7e05b4bf8185436136d96437"
+    },
+    {
+      "file": "initial-targets.log",
+      "bytes": 6368,
+      "sha256": "bc166b612058c99cfc32d5f205f0ce39fec72e2d01d781fbd0fb6ba7014cbc0c"
+    },
+    {
+      "file": "licenses.log",
+      "bytes": 433,
+      "sha256": "4d86b1235c64a8c913782a73e8114f353c07ec25d7586161f279d5706ea5ee3f"
+    },
+    {
+      "file": "notice-orchestration.log",
+      "bytes": 547,
+      "sha256": "47fb2b62b57bd5e0eb37dbad0f20bfa7a750e9ab366e0975f75a584657f9b22c"
+    },
+    {
+      "file": "notice-target.log",
+      "bytes": 1698,
+      "sha256": "b4330fd4b57f52b597f278fc5a12097669669ecc888e6174b24c20e5b0bc211b"
+    },
+    {
+      "file": "npm-ci.log",
+      "bytes": 327,
+      "sha256": "90469d6774243756cb82e93e6b2c7d816775866de2b621c92b25f78a69463164"
+    },
+    {
+      "file": "oss-check-source.log",
+      "bytes": 154,
+      "sha256": "97f64badb2383035d929623ade38af23348df64d113d199118118835a46565ad"
+    },
+    {
+      "file": "oss-evidence-preflight.log",
+      "bytes": 165,
+      "sha256": "0711aac068445681bd39c580012c65d31f6a2e924f0614546edc487554334723"
+    },
+    {
+      "file": "pre-notice-summary.log",
+      "bytes": 1495,
+      "sha256": "d3ef65afb4cd7eb66666d1ae359460a61ffa97bdced482947be38da2b891d1b8"
+    },
+    {
+      "file": "prior-staging-container.log",
+      "bytes": 130,
+      "sha256": "1a16a03536e0ada3025ad76451ac2c2d4fbe9ca430bce40af7a4283fc91be51a"
+    },
+    {
+      "file": "rebuild-orchestration.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "run-orchestration.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "runtime-feature-inventory.log",
+      "bytes": 107,
+      "sha256": "7a4fa524f074cb9e3ff8857ecfefabd9bee29e7e236bab98fdd7d89f3acbebe3"
+    },
+    {
+      "file": "runtime-linkage.log",
+      "bytes": 235,
+      "sha256": "52e9d3f5d98f18cef167ff194dcb78754fdf012741ddb8c7bc922e2a9d1d7538"
+    },
+    {
+      "file": "scan-retry.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "scanstage-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "scanstage.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "stage.log",
+      "bytes": 864,
+      "sha256": "59e75b7fdd6f43af01db328ed97c0e223f5f02be6327b233f154d717fab1cdd6"
+    },
+    {
+      "file": "staging-docker.log",
+      "bytes": 8024,
+      "sha256": "ed914a3a758553976a192ef91bc827a641d3581edd2303e3fadaa2ff897949ef"
+    },
+    {
+      "file": "syft.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "targets.log",
+      "bytes": 1784,
+      "sha256": "753be9ac2d421073e77543df6c2bfe0a176a9c403b2ca82efe97d79b0ffe8a05"
+    },
+    {
+      "file": "trivy-oci-format-failure.log",
+      "bytes": 561,
+      "sha256": "e09bde8dc481dd79c2473dfaac80a1f43054e95298df08dbcde1bbd083610dde"
+    },
+    {
+      "file": "trivy-oci-format-failure.status",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "file": "trivy.log",
+      "bytes": 593,
+      "sha256": "53abed30a59dd757cd78e694487fba7e91f2888630760d84e7359c38b00bda9d"
+    },
+    {
+      "file": "trivy.status",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "file": "typecheck.log",
+      "bytes": 145,
+      "sha256": "0b88a4b155df9b225ac80c250c6c5b4dea728fcc304f15548f2e02cb3833dbbb"
+    },
+    {
+      "file": "types-first.log",
+      "bytes": 213,
+      "sha256": "073d125e3810def9806f1325a6511f267886542e2958c0e40500bd90863faf16"
+    },
+    {
+      "file": "verified-summary.log",
+      "bytes": 1197,
+      "sha256": "911e0de90377e91b480424718ed0ee6590e071e49cd8e7af65f941ae68d25383"
+    }
+  ]
+}

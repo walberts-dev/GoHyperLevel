@@ -1,0 +1,47 @@
+{
+  "run": {
+    "name": "full-remediation-bounded",
+    "cwd": "/workspace/GoHyperLevel",
+    "command": [
+      "npm",
+      "test",
+      "--",
+      "--maxWorkers=1",
+      "--no-file-parallelism",
+      "--reporter=verbose",
+      "--reporter=json",
+      "--outputFile=/workspace/work/remediation/full-remediation.vitest.json"
+    ],
+    "source_commit": "1db8a4ecae3d8944aece2ad109baaf53ca7f3a24",
+    "started_utc": "2026-12-03T14:02:31.617156+00:00",
+    "memory_events_before": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0",
+    "exit_code": 1,
+    "node_options": "--max-old-space-size=2048",
+    "malloc_arena_max": "2",
+    "pid": 88770,
+    "finished_utc": "2026-12-03T15:18:53.005122+00:00",
+    "memory_events_after": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0"
+  },
+  "files": {
+    "passed": 429,
+    "failed": 1
+  },
+  "tests": {
+    "numTotalTests": 6048,
+    "numPassedTests": 6039,
+    "numFailedTests": 1,
+    "numPendingTests": 8,
+    "numTodoTests": 0
+  },
+  "failures": [
+    {
+      "file": "oss.test.ts",
+      "name": "license check no distributed npm package has an incompatible or unknown license, and NOTICE lists them",
+      "details": [
+        "AssertionError: @zone-eu/mailsplit: expected 'HyperLevel \u2013 the open-source, self-ho\u2026' to contain '- @zone-eu/mailsplit 5.4.27 \u2014 (MIT OR\u2026'"
+      ]
+    }
+  ],
+  "raw_log_sha256": "49cee29b63478c7d86bae01d5b88dcb558a2f1c0e6c96c3c46638147525ae976",
+  "native_json_sha256": "6d565938afc8e9a1dd76990133377c372bd9c1c76be702281e77c6ad97c19059"
+}

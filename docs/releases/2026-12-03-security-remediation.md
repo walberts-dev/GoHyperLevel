@@ -44,10 +44,27 @@ The starting application image is the local OCI candidate built from `fef7348`. 
 
 ## Scoped remediation
 
-- Preserve the Node 22.23.5 build environment and use the signed official image indexes by digest. Alpine 3.24.4 remains the available pinned base. The current Node 22 Alpine tag resolves to that same index. Registry probes for newer 3.24 patch tags returned not found, and the Cloud proxy denied the signed Alpine package repository. The scoped Cloud egress confirmation timed out with no grant applied. Do not upgrade from a floating APK repository or substitute edge for a supported stable release. Reassess these seven findings against a verified stable base or signed exact-package replacement when available.
+- Preserve the Node 22.23.5 build environment and use the official image indexes by digest. Alpine 3.24.4 remains the available pinned base. The current Node 22 Alpine tag resolves to that same index. Registry probes for newer 3.24 patch tags returned not found, and the Cloud proxy denied the signed Alpine package repository. The scoped Cloud egress confirmation timed out with no grant applied. Do not upgrade from a floating APK repository or substitute edge for a supported stable release. Reassess these seven findings against a verified stable base or signed exact-package replacement when available.
 - Remove global npm, npx, Corepack and Yarn from the delivered runtime through a clean final stage. Their packages remain available in the build stage, where npm installs the exact lockfile. The entrypoint, Node operational CLIs, existing OS utilities, non-root startup and volume layout remain. Scan final files and inspect the saved image to confirm the package manager files are absent.
 - Update Nodemailer to 10.1.7 and MailParser to 3.10.0, which uses the same patched Nodemailer. Refresh the locked transitive ip-address release. Update Vite to 7.3.8 and Concurrently to 9.2.5. Vitest 4.1.12 supplies the patched mocker and removes the vulnerable Tinypool dependency. Check Node 22 engine requirements, licence inventory and the complete native suite for compatibility.
 - Keep the initial download budget unchanged. Keep the SaaS shell components eager and move the full subscription settings component behind its existing Settings route load. This changes module loading only.
 - Run the complete native suite, then rebuild and scan the exact commit, record remaining findings and rehearse rollback from the candidate to the prior verified image on fictional volumes. Keep subscription sign-in and the bridge disabled during every run.
 
 No exceptions were recorded. The scan of the rebuilt artifact is the basis for the remaining finding counts.
+
+
+## Rebuilt image and remaining findings
+
+The [remediated candidate manifest](neoworx-english-remediated-candidate.json) ties the verified OCI manifest to the Docker image config, application source and pinned recipes. The [new Trivy report](evidence/2026-12-03-remediation/candidate-trivy.json) records **0 critical, 7 high, 11 medium and 10 low**. All 30 critical/high findings from the original global npm layer are absent from the new scan. The CycloneDX and SPDX SBOMs and both clean npm audits accompany the scan.
+
+| Remaining high advisory | Affected package occurrences | Patched Alpine revision |
+| --- | --- | --- |
+| CVE-2026-140044, BusyBox HTTP daemon | `busybox`, `busybox-binsh`, `ssl_client` | `1.37.0-r32` |
+| CVE-2026-107494, OpenSSL QUIC | `libcrypto3`, `libssl3` | `3.5.10-r0` |
+| CVE-2026-124709, OpenSSL QUIC | `libcrypto3`, `libssl3` | `3.5.9-r2` |
+
+The Alpine APK database identifies BusyBox at `1.37.0-r31` and the shared OpenSSL libraries at `3.5.9-r0`. In the delivered image the BusyBox `httpd` applet and command are absent. The runtime linkage check shows Node uses bundled OpenSSL 3.5.9 and does not link to the APK OpenSSL libraries. The staged service had no configured QUIC endpoint. These are deployment reachability observations. They do not grant an exception or establish the safety of other native consumers or the embedded OpenSSL build.
+
+Official Node 22 Bookworm and Trixie alternatives were evaluated with the same database. Bookworm contained one critical and 30 high OS findings. Trixie contained 51 high OS findings. These are OS-only comparison counts, before the application or global npm is considered. Both alternatives would leave additional OS gates. [Comparison results](evidence/2026-12-03-remediation/alternative-bases.json) include the resolved image digests.
+
+Production remains **NO-GO** until patched stable inputs are available, the final image scan resolves the remaining serious findings, and the resulting artifact is verified. The [release register](../english-localisation.md) records unfiltered testing and recovery results.
