@@ -123,3 +123,30 @@ container=$(GOHIGH_IMAGE="$ROLLBACK_IMAGE_TAG" compose_release ps -q gohigh)
 test -n "$container"
 test "$(docker inspect --format '{{.Image}}' "$container")" = "$rollback_local_id"
 ```
+
+## 6. Host-side acceptance record
+
+Do not mark the release GO until an authorised VPS operator records the following against the exact candidate digest. These are host-side attestations, not implied by the Windows rehearsal:
+
+| Gate | Required record | Status for this review |
+| --- | --- | --- |
+| Host and change control | VPS identity, Linux/amd64 architecture, Docker/Compose project, private environment file, owner, change window and rollback authority | **OPEN — VPS access required** |
+| Ingress and transport | DNS/certificate, TLS termination, private upstream, exposed ports, forwarding-header overwrite, Host/protocol behavior and sidecars | **OPEN — VPS access required** |
+| Effective runtime | Resolved Compose configuration, exact image/config IDs, `PGHL_*` values, Node/OpenSSL flags, trust/CRL/client-certificate settings and native add-ons | **OPEN — VPS access required** |
+| Data and dependencies | Data mount, migration decision, n8n/PostgreSQL dependency map and preservation confirmation | **OPEN — VPS access required; do not mutate resources** |
+| Backup and recovery | Encrypted full backup, protected key custody, SHA-256, SQLite integrity on a new volume, restore point, elapsed recovery and prior-image rollback | **OPEN for production; local rehearsal PASS** |
+| Onboarding and access | First-admin flow, login/logout, expiry, password reset, secure cookies, provider scope and disabled subscription/bridge controls | **OPEN for production; local covered subset PASS** |
+| Monitoring and incident response | Strict health, 5xx, restart, login-error, disk and backup-age alerts, delivery test, named owner and rollback instructions | **OPEN — VPS access required** |
+
+Keep private credentials, environment values, backup keys and customer data out of the shared release evidence. Do not inspect or change n8n or PostgreSQL merely to close this checklist; record only the approved dependency and preservation state.
+
+## 7. Node 22 HIGH release procedure
+
+This procedure is prepared for the official release window and performs no action now. Preserve the current candidate, archives and local evidence while the advisory remains unpublished.
+
+1. **Capture the authoritative release.** Open the official Node.js security notice and the Node 22 release page/index. Record publication time, CVE (or an explicit statement that no CVE is published), issue title, affected 22.x versions, prerequisites, affected component, fixed Node 22 version, release archive URLs and official SHA-256/PGP verification details. If any field remains unpublished, record `unpublished` and keep the security gate open.
+2. **Assess applicability before changing anything.** Compare the disclosed affected range and prerequisites with the preserved runtime `v22.23.5`, embedded libraries, build flags, application call sites, native add-ons, proxy and integration sidecars. Use only the official Node advisory/release material or an authoritative Node.js clarification; do not infer safety from zero Trivy findings or from the OpenSSL/QUIC review.
+3. **If the candidate is outside scope.** Record the exact authoritative rationale, the release URL and the evaluated runtime/configuration boundary in the advisory record. Keep the preserved candidate unchanged and continue the host-side preflight.
+4. **If the candidate is affected or scope is uncertain.** Obtain the supported fixed Node 22 release, verify its official archive signature and checksum, and open a separately approved candidate change. Do not patch the existing archive in place. A future candidate must record its source revision, manifest/config digests, archive hash, package inputs and registry-digest state.
+5. **Re-establish evidence for a changed candidate.** Run a current Trivy scan and both SBOM formats with no unaccepted critical/high findings; verify OCI blobs, layers, config and source labels; rerun the Node runtime/linkage/feature probe; run the necessary application, browser, isolation, privacy and MCP checks; and repeat staged health, backup/SQLite integrity, rollback and separate-volume restore on the new digest. Record all results and hashes before approval.
+6. **Re-run approval.** Update the candidate index, applicability review, release register and PR description with the advisory decision. Only after the Node gate is closed and the VPS acceptance record is complete may an approver set `RECORDED_RELEASE_DECISION=GO`. No production command is authorised by this procedure itself.

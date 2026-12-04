@@ -40,15 +40,31 @@ For CRL verification, assess enabled CRL checking and message provenance. For DA
 
 ## Customer onboarding approval checklist
 
-- [x] Read the Windows takeover, manifest, runtime inventory and complete scan. Verify OCI blobs, config digest, application source, package versions, source licences, scanner/database identity and absence of ignored findings. The 23 recorded SHA-256 values match the preserved local artefacts; record the exact customer candidate during approval.
-- [ ] Resolve each runtime advisory above against build flags, native dependencies and deployed configuration. If a runtime change is needed, create a focused candidate, scan it and repeat its required regression gates.
-- [ ] Resolve the official Node 22 HIGH announcement once its CVE or authoritative details are published. Record the CVE or explicitly record that none is published, exact affected versions, prerequisites, fixed Node 22 version and applicability to `v22.23.5`; until then this gate remains open.
-- [ ] Verify an encrypted full-data backup with protected keys, SQLite integrity and restoration onto a separate volume. Record recovery time and responsible operator.
-- [ ] Test initial administrator setup, login/logout, session expiry, password reset, secure cookie/proxy configuration and disabled ChatGPT sign-in and bridge endpoints on the exact candidate.
-- [ ] Run tenant and cloud isolation, custom-role and agency permission checks. Cover cross-account read, write, delete and unauthenticated portal denials. Retain complete results.
-- [ ] Verify English default, saved English/German preferences, Agency screens, MCP and Agent configuration, contact creation/editing, pipeline movement, fictional form capture, workflow triggers and booking. Use fictional provider fixtures.
-- [ ] Rehearse the retained image rollback against staging data and separate-volume backup restoration. Confirm application/schema compatibility and subscription locks after both operations.
-- [ ] Configure and test health, availability, disk/backup-age and error monitoring. Confirm alert delivery, operator ownership and recovery instructions without recording credentials in evidence.
-- [ ] Review TLS/domain configuration, customer-data handling, provider credentials and the final release approval. Keep the approval tied to the verified digest and dated evidence. Stage verification alone does not authorise deployment.
+The following local gates are closed from the preserved evidence; no test suite was rerun for this reconciliation:
 
-The shortest approval path is to close the unpublished Node 22 HIGH advisory gate when official details arrive, confirm production host/proxy/runtime/recovery configuration, and complete the remaining candidate-specific checks above. The previously preserved full-suite and staging evidence applies to the recorded application revision and digest. Repeat the full suite if application code, dependencies or the image changes. No production access or approval is established by this local review.
+- [x] Candidate provenance, 23 recorded SHA-256 values, OCI/config/source identity, package inventory, SBOMs, scanner/database identity and zero ignored findings verified against `hyperlevel-local-release`.
+- [x] Published OpenSSL 3.5.10 runtime paths reviewed for the preserved profile. Thirteen CVEs were assessed and none has an identified reachable path; this does not decide the separate unpublished Node issue or production overrides.
+- [x] Candidate strict health, UID 1000 startup, authentication, role/tenant/portal denials, disabled ChatGPT sign-in and bridge pairing verified in fictional-data staging.
+- [x] The retained focused source evidence records 44 passed tenant, cloud, privacy and MCP checks, including cross-account denials and the documented timeout retries.
+- [x] English default, saved English/German preference persistence and the recorded Agency, MCP, Agent and portal Chromium checks passed on the preserved candidate.
+- [x] Staged native backup/SQLite integrity, rollback and separate-volume restore passed; rollback and restore times are recorded in the candidate index.
+
+These local or candidate-specific gates remain open because the retained evidence does not cover them completely:
+
+- [ ] Initial-admin session expiry, password reset, contact/pipeline/workflow/booking journeys and any provider-fixture onboarding path not listed in the staging evidence must be run in a dedicated approved test window; do not infer completion from the browser smoke checks.
+- [ ] The official Node 22 HIGH announcement must be resolved as described below. Until then, the candidate remains potentially affected.
+- [ ] The production instance must be attested through the host-side checklist in the runbook. Local rehearsal evidence does not attest production TLS, proxy, credentials, data, monitoring or recovery.
+
+### Exact authorised-VPS gates
+
+These checks require authorised access to the target VPS or its private operator records; they were not performed here:
+
+1. Host identity, architecture, Docker/Compose project, private environment file, approved change window and exact candidate/rollback image and config IDs.
+2. Public DNS/certificate/TLS termination, private app upstream, forwarding-header overwrite, Host/protocol preservation, exposed ports and any proxy or integration sidecars.
+3. Effective production Node/OpenSSL flags, trust/CRL/client-certificate settings, native add-ons, environment overrides, `PGHL_*` values and persisted subscription/bridge controls.
+4. Existing production data mount, n8n/PostgreSQL dependency/resource mapping and the operator-approved migration or no-migration decision. Do not mutate those resources during verification.
+5. Encrypted full backup, protected key custody, archive hash, SQLite integrity on a new volume, restore point, recovery time and rollback authority.
+6. Least privilege, admin/operator access, secure cookies, session/password-reset behavior and the approved provider-credential scope.
+7. Health, 5xx, restart, login-error, disk and backup-age monitoring, alert delivery, named operator ownership and incident/rollback instructions.
+
+No production access or approval is established by this local review. The exact procedure for the Node decision and any required fixed-runtime candidate is in the production runbook.
