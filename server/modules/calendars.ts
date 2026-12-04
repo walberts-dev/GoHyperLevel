@@ -1,10 +1,11 @@
 import type { App, Module } from '../core/app.js';
 import { parseJson, parseRows } from '../core/db.js';
-import { HttpError, bad, html, notFound, num, str, text } from '../core/http.js';
-import { jsonForScript, messagePage, noscriptNotice, publicPage } from '../core/page.js';
+import { HttpError, bad, html, notFound, num, str, text, type Ctx } from '../core/http.js';
+import { jsonForScript, messagePage, publicPage } from '../core/page.js';
 import { escapeHtml, render } from '../core/template.js';
 import { addDaysYmd, formatInTz, isValidTz, ymdInTz, zonedToUtc } from '../core/time.js';
 import { id, now, slugify, token } from '../core/util.js';
+import { pickLocale, type UiLocale } from './language.js';
 import { addTags, contactVars, getContact, logActivity, upsertContact } from '../services/contacts.js';
 import { notifyTeam, sendToContact } from '../services/messaging.js';
 import { createOpportunity } from '../services/opportunities.js';
@@ -243,31 +244,162 @@ function icsFor(appt: any, cal: CalendarRow, locName: string) {
     .join('\r\n');
 }
 
-function bookingPage(app: App, cal: CalendarRow, embed: boolean) {
+function bookingLocale(ctx: Pick<Ctx, 'query' | 'req'>): UiLocale {
+  const requested = String(ctx.query.get('lang') ?? '').toLowerCase().split(/[-_]/)[0];
+  if (requested === 'de' || requested === 'en') return requested;
+  return pickLocale(ctx.req.headers['accept-language'], 'en');
+}
+
+type BookingCopy = {
+  minutes: string;
+  noscriptBook: string;
+  loading: string;
+  earlier: string;
+  later: string;
+  timezone: string;
+  change: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  notes: string;
+  consent: string;
+  book: string;
+  noSlots: string;
+  noFreeTimes: string;
+  booked: string;
+  confirmation: string;
+  addToCalendar: string;
+  hour: string;
+  genericError: string;
+  notFoundTitle: string;
+  calendarGone: string;
+  appointmentGone: string;
+  manageTitle: string;
+  status: string;
+  cancelled: string;
+  confirmed: string;
+  bookNew: string;
+  noscriptCancel: string;
+  cancel: string;
+  cancelConfirm: string;
+  cancelError: string;
+  emailRequired: string;
+};
+
+const bookingCopy = (locale: UiLocale): BookingCopy =>
+  locale === 'de'
+    ? {
+        minutes: 'Minuten',
+        noscriptBook: 'Bitte JavaScript einschalten, um einen Termin zu buchen.',
+        loading: 'Lade freie Termine…',
+        earlier: '← Früher',
+        later: 'Später →',
+        timezone: 'Zeiten in deiner Zeitzone:',
+        change: 'ändern',
+        firstName: 'Vorname',
+        lastName: 'Nachname',
+        email: 'E-Mail',
+        phone: 'Telefon',
+        notes: 'Worum geht es?',
+        consent: 'Ich bin einverstanden, dass meine Angaben zur Terminvereinbarung gespeichert werden.',
+        book: 'Termin buchen',
+        noSlots: 'Keine freien Zeiten an diesem Tag.',
+        noFreeTimes: ' – keine freien Zeiten',
+        booked: 'Termin gebucht! ✅',
+        confirmation: 'Eine Bestätigung kommt per E-Mail.',
+        addToCalendar: 'In Kalender eintragen',
+        hour: ' Uhr',
+        genericError: 'Fehler',
+        notFoundTitle: 'Nicht gefunden',
+        calendarGone: 'Diesen Kalender gibt es nicht (mehr).',
+        appointmentGone: 'Diesen Termin gibt es nicht.',
+        manageTitle: 'Termin verwalten',
+        status: 'Status:',
+        cancelled: 'abgesagt',
+        confirmed: 'bestätigt',
+        bookNew: 'Neuen Termin buchen',
+        noscriptCancel: 'Bitte JavaScript einschalten, um den Termin abzusagen.',
+        cancel: 'Termin absagen',
+        cancelConfirm: 'Termin wirklich absagen?',
+        cancelError: 'Absagen ging nicht.',
+        emailRequired: 'E-Mail fehlt',
+      }
+    : {
+        minutes: 'minutes',
+        noscriptBook: 'Please enable JavaScript to book an appointment.',
+        loading: 'Loading available times…',
+        earlier: '← Earlier',
+        later: 'Later →',
+        timezone: 'Times in your time zone:',
+        change: 'change',
+        firstName: 'First name',
+        lastName: 'Last name',
+        email: 'Email',
+        phone: 'Phone',
+        notes: 'What is this about?',
+        consent: 'I agree that my information may be stored to arrange this appointment.',
+        book: 'Book appointment',
+        noSlots: 'No available times on this day.',
+        noFreeTimes: ' – no available times',
+        booked: 'Appointment booked! ✅',
+        confirmation: 'A confirmation will be sent by email.',
+        addToCalendar: 'Add to calendar',
+        hour: '',
+        genericError: 'Something went wrong.',
+        notFoundTitle: 'Not found',
+        calendarGone: 'This calendar is no longer available.',
+        appointmentGone: 'This appointment does not exist.',
+        manageTitle: 'Manage appointment',
+        status: 'Status:',
+        cancelled: 'cancelled',
+        confirmed: 'confirmed',
+        bookNew: 'Book a new appointment',
+        noscriptCancel: 'Please enable JavaScript to cancel this appointment.',
+        cancel: 'Cancel appointment',
+        cancelConfirm: 'Cancel this appointment?',
+        cancelError: 'Cancellation failed.',
+        emailRequired: 'Email is required',
+      };
+
+function bookingError(locale: UiLocale, message: string): string {
+  if (locale === 'de') return message;
+  const exact: Record<string, string> = {
+    'E-Mail fehlt': 'Email is required',
+    'Ungültige Startzeit': 'Invalid start time',
+    'Dieser Termin ist leider nicht mehr frei': 'This time is no longer available',
+    'Kontakt fehlt': 'Contact details are required',
+    'Notizen ist zu lang': 'Notes are too long',
+  };
+  return exact[message] ?? message;
+}
+
+function bookingPage(app: App, cal: CalendarRow, embed: boolean, locale: UiLocale) {
   const loc = app.location(cal.location_id)!;
   const s = cal.settings;
+  const copy = bookingCopy(locale);
   const body = `
 <div class="wrap">
   <div class="card">
     <p class="muted" style="margin:0 0 4px">${escapeHtml(loc.name)}</p>
     <h1>${escapeHtml(cal.name)}</h1>
-    <p class="muted">⏱ ${cal.duration} Minuten${s.meeting_location ? ` · 📍 ${escapeHtml(s.meeting_location)}` : ''}</p>
+    <p class="muted">⏱ ${cal.duration} ${copy.minutes}${s.meeting_location ? ` · 📍 ${escapeHtml(s.meeting_location)}` : ''}</p>
     ${cal.description ? `<p>${escapeHtml(cal.description).replace(/\n/g, '<br>')}</p>` : ''}
-    ${noscriptNotice('einen Termin zu buchen')}
+    <noscript><p class="error">${copy.noscriptBook}</p></noscript>
     <div id="step1">
       <div class="days" id="days"></div>
-      <div class="slots" id="slots" aria-live="polite"><p class="muted">Lade freie Termine…</p></div>
-      <div class="row" style="margin-top:12px"><button class="btn secondary" id="prev" type="button">← Früher</button><button class="btn secondary" id="next" type="button">Später →</button></div>
-      <p class="muted" style="font-size:13px">Zeiten in deiner Zeitzone: <span id="tz"></span></p>
+      <div class="slots" id="slots" aria-live="polite"><p class="muted">${copy.loading}</p></div>
+      <div class="row" style="margin-top:12px"><button class="btn secondary" id="prev" type="button">${copy.earlier}</button><button class="btn secondary" id="next" type="button">${copy.later}</button></div>
+      <p class="muted" style="font-size:13px">${copy.timezone} <span id="tz"></span></p>
     </div>
     <form id="step2" hidden>
-      <p><strong id="chosen"></strong> <a href="#" id="back">ändern</a></p>
-      <div class="row"><div><label for="bk-first">Vorname *</label><input id="bk-first" name="first_name" required autocomplete="given-name"></div><div><label for="bk-last">Nachname</label><input id="bk-last" name="last_name" autocomplete="family-name"></div></div>
-      <label for="bk-email">E-Mail *</label><input id="bk-email" name="email" type="email" required autocomplete="email">
-      ${s.ask_phone ? '<label for="bk-phone">Telefon</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel">' : ''}
-      ${s.ask_notes ? '<label for="bk-notes">Worum geht es?</label><textarea id="bk-notes" name="notes"></textarea>' : ''}
-      <label class="check"><input type="checkbox" required> Ich bin einverstanden, dass meine Angaben zur Terminvereinbarung gespeichert werden.</label>
-      <div style="margin-top:16px"><button type="submit">Termin buchen</button></div>
+      <p><strong id="chosen"></strong> <a href="#" id="back">${copy.change}</a></p>
+      <div class="row"><div><label for="bk-first">${copy.firstName} *</label><input id="bk-first" name="first_name" required autocomplete="given-name"></div><div><label for="bk-last">${copy.lastName}</label><input id="bk-last" name="last_name" autocomplete="family-name"></div></div>
+      <label for="bk-email">${copy.email} *</label><input id="bk-email" name="email" type="email" required autocomplete="email">
+      ${s.ask_phone ? `<label for="bk-phone">${copy.phone}</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel">` : ''}
+      ${s.ask_notes ? `<label for="bk-notes">${copy.notes}</label><textarea id="bk-notes" name="notes"></textarea>` : ''}
+      <label class="check"><input type="checkbox" required> ${copy.consent}</label>
+      <div style="margin-top:16px"><button type="submit">${copy.book}</button></div>
       <div class="error" id="err" role="alert"></div>
     </form>
     <div id="done" hidden class="ok" role="status"></div>
@@ -282,7 +414,7 @@ function bookingPage(app: App, cal: CalendarRow, embed: boolean) {
 .slot:hover { background:var(--brand); color:#fff; }
 </style>
 <script>
-const CFG = ${jsonForScript({ slug: cal.slug, redirect: s.redirect_url || '' })};
+const CFG = ${jsonForScript({ slug: cal.slug, redirect: s.redirect_url || '', locale })};
 const tz = Intl.DateTimeFormat().resolvedOptions().timeZone; document.getElementById('tz').textContent = tz;
 // Days are YYYY-MM-DD and moved in UTC: local setDate() on a UTC midnight lands on the day before across a DST change in Europe.
 const shiftDay = (ymd, n) => { const d = new Date(ymd + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
@@ -290,8 +422,8 @@ const localToday = () => { const n = new Date(); return new Date(n.getTime() - n
 let from = localToday(), days = [], sel = null, chosen = null;
 const $ = (id) => document.getElementById(id);
 async function load() {
-  $('slots').innerHTML = '<p class="muted">Lade freie Termine…</p>';
-  const r = await fetch('/api/public/calendars/' + CFG.slug + '/slots?from=' + from + '&days=7');
+  $('slots').innerHTML = '<p class="muted">${copy.loading}</p>';
+  const r = await fetch('/api/public/calendars/' + CFG.slug + '/slots?from=' + from + '&days=7&lang=' + encodeURIComponent(CFG.locale));
   const j = await r.json(); days = j.days || [];
   sel = days.find(d => d.slots.length) || days[0]; draw();
 }
@@ -301,16 +433,16 @@ function draw() {
     const b = document.createElement('button'); b.type = 'button';
     b.className = 'day' + (d === sel ? ' on' : '') + (d.slots.length ? '' : ' none');
     const dt = new Date(d.date + 'T12:00:00');
-    b.innerHTML = dt.toLocaleDateString('de-DE', { weekday: 'short' }) + '<br>' + dt.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+    b.innerHTML = dt.toLocaleDateString(CFG.locale, { weekday: 'short' }) + '<br>' + dt.toLocaleDateString(CFG.locale, { day: '2-digit', month: '2-digit' });
     b.setAttribute('aria-pressed', String(d === sel));
-    b.setAttribute('aria-label', dt.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + (d.slots.length ? '' : ' – keine freien Zeiten'));
+    b.setAttribute('aria-label', dt.toLocaleDateString(CFG.locale, { weekday: 'long', day: 'numeric', month: 'long' }) + (d.slots.length ? '' : ${JSON.stringify(copy.noFreeTimes)}));
     b.onclick = () => { sel = d; draw(); }; $('days').appendChild(b);
   }
-  $('slots').innerHTML = sel && sel.slots.length ? '' : '<p class="muted">Keine freien Zeiten an diesem Tag.</p>';
+  $('slots').innerHTML = sel && sel.slots.length ? '' : '<p class="muted">${copy.noSlots}</p>';
   for (const s of (sel ? sel.slots : [])) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'slot';
-    b.textContent = new Date(s).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-    b.onclick = () => { chosen = s; $('chosen').textContent = new Date(s).toLocaleString('de-DE', { weekday:'long', day:'2-digit', month:'long', hour:'2-digit', minute:'2-digit' }) + ' Uhr'; $('step1').hidden = true; $('step2').hidden = false; };
+    b.textContent = new Date(s).toLocaleTimeString(CFG.locale, { hour: '2-digit', minute: '2-digit' });
+    b.onclick = () => { chosen = s; $('chosen').textContent = new Date(s).toLocaleString(CFG.locale, { weekday:'long', day:'2-digit', month:'long', hour:'2-digit', minute:'2-digit' }) + ${JSON.stringify(copy.hour)}; $('step1').hidden = true; $('step2').hidden = false; };
     $('slots').appendChild(b);
   }
 }
@@ -323,16 +455,16 @@ $('step2').onsubmit = async (e) => {
   const ab = new URLSearchParams(location.search).get('ab'); if (ab) data._ab = ab;
   const q = new URLSearchParams(location.search); q.forEach((v, k) => { if (/^(utm_[a-z]+|gclid|fbclid|ref)$/.test(k)) data['_' + k] = v; }); if (q.get('_a')) data._attr = q.get('_a');
   data._page = (window.top === window ? location.href : document.referrer) || '';
-  const r = await fetch('/api/public/calendars/' + CFG.slug + '/book', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+  const r = await fetch('/api/public/calendars/' + CFG.slug + '/book?lang=' + encodeURIComponent(CFG.locale), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
   const j = await r.json(); btn.disabled = false;
-  if (!r.ok) { $('err').textContent = j.error || 'Fehler'; if (r.status === 409) { $('step2').hidden = true; $('step1').hidden = false; load(); } return; }
+  if (!r.ok) { $('err').textContent = j.error || ${JSON.stringify(copy.genericError)}; if (r.status === 409) { $('step2').hidden = true; $('step1').hidden = false; load(); } return; }
   if (CFG.redirect) { location.href = CFG.redirect; return; }
   $('step2').hidden = true; $('done').hidden = false;
-  $('done').innerHTML = '<strong>Termin gebucht! ✅</strong><br>' + $('chosen').textContent + '<br>Eine Bestätigung kommt per E-Mail. <a href="' + j.icsUrl + '">In Kalender eintragen</a>';
+  $('done').innerHTML = '<strong>${copy.booked}</strong><br>' + $('chosen').textContent + '<br>${copy.confirmation} <a href="' + j.icsUrl + '">${copy.addToCalendar}</a>';
 };
 load();
 </script>`;
-  return publicPage({ title: `${cal.name} – ${loc.name}`, body, color: cal.color, embed });
+  return publicPage({ title: `${cal.name} – ${loc.name}`, body, color: cal.color, embed, locale });
 }
 
 export const calendarsModule: Module = {
@@ -522,11 +654,13 @@ export const calendarsModule: Module = {
 
     // --- public booking -----------------------------------------------------
     router.get('/book/:slug', 'public', (ctx) => {
+      const locale = bookingLocale(ctx);
+      const copy = bookingCopy(locale);
       const cal = getCalendarBySlug(app, ctx.params.slug);
-      if (!cal) return html(messagePage('Nicht gefunden', 'Diesen Kalender gibt es nicht (mehr).'), 404);
+      if (!cal) return html(messagePage(copy.notFoundTitle, copy.calendarGone, locale), 404);
       // Team calendars (questions, payment, several hosts …) render their own server-side page.
       const team = app.services.teamcalPage?.(cal, ctx.query.get('embed') === '1', ctx) as string | undefined;
-      return html(team ?? bookingPage(app, cal, ctx.query.get('embed') === '1'));
+      return html(team ?? bookingPage(app, cal, ctx.query.get('embed') === '1', locale));
     });
     router.get('/api/public/calendars/:slug/slots', 'public', (ctx) => {
       const cal = getCalendarBySlug(app, ctx.params.slug);
@@ -544,20 +678,27 @@ export const calendarsModule: Module = {
       return { timezone: cal.timezone, duration: cal.duration, days: out };
     });
     router.post('/api/public/calendars/:slug/book', 'public', (ctx) => {
+      const locale = bookingLocale(ctx);
+      const copy = bookingCopy(locale);
       const cal = getCalendarBySlug(app, ctx.params.slug);
       if (!cal) throw notFound();
       const b = ctx.body;
-      if (!b.email) throw bad('E-Mail fehlt');
-      const appt = bookAppointment(app, cal, {
-        start: b.start,
-        // `name` (one field, as the OpenAPI description offers it) is split like on every contact create.
-        contact: { first_name: b.first_name, last_name: b.last_name, name: b.name, email: b.email, phone: b.phone },
-        publicInput: true,
-        notes: b.notes,
-        meta: typeof b._ab === 'string' && /^[A-Za-z0-9]{8,40}$/.test(b._ab) ? { ab: b._ab } : undefined,
-      });
-      app.services.attribution?.capture(ctx, cal.location_id, appt.contact_id, 'booking', { attr: b._attr, page: b._page, params: b });
-      return { id: appt.id, start_at: appt.start_at, manageUrl: `${app.baseUrl()}/book/manage/${appt.manage_token}`, icsUrl: `/book/ics/${appt.manage_token}` };
+      if (!b.email) throw new HttpError(400, copy.emailRequired);
+      try {
+        const appt = bookAppointment(app, cal, {
+          start: b.start,
+          // `name` (one field, as the OpenAPI description offers it) is split like on every contact create.
+          contact: { first_name: b.first_name, last_name: b.last_name, name: b.name, email: b.email, phone: b.phone },
+          publicInput: true,
+          notes: b.notes,
+          meta: typeof b._ab === 'string' && /^[A-Za-z0-9]{8,40}$/.test(b._ab) ? { ab: b._ab } : undefined,
+        });
+        app.services.attribution?.capture(ctx, cal.location_id, appt.contact_id, 'booking', { attr: b._attr, page: b._page, params: b });
+        return { id: appt.id, start_at: appt.start_at, manageUrl: `${app.baseUrl()}/book/manage/${appt.manage_token}`, icsUrl: `/book/ics/${appt.manage_token}` };
+      } catch (e) {
+        if (e instanceof HttpError) throw new HttpError(e.status, bookingError(locale, e.message), e.data);
+        throw e;
+      }
     });
     router.get('/book/ics/:token', 'public', (ctx) => {
       const a = db.get('SELECT * FROM appointments WHERE manage_token = ?', ctx.params.token);
@@ -568,8 +709,10 @@ export const calendarsModule: Module = {
       return r;
     });
     router.get('/book/manage/:token', 'public', (ctx) => {
+      const locale = bookingLocale(ctx);
+      const copy = bookingCopy(locale);
       const a = db.get('SELECT * FROM appointments WHERE manage_token = ?', ctx.params.token);
-      if (!a) return html(messagePage('Nicht gefunden', 'Diesen Termin gibt es nicht.'), 404);
+      if (!a) return html(messagePage(copy.notFoundTitle, copy.appointmentGone, locale), 404);
       const cal = parseJson(db.get<CalendarRow>('SELECT * FROM calendars WHERE id = ?', a.calendar_id)!, ['availability', 'settings']);
       // Cancel and reschedule with the calendar's rules (modules/teamcal-public.ts).
       const manage = app.services.teamcalManagePage?.(a, cal, ctx) as string | undefined;
@@ -578,11 +721,11 @@ export const calendarsModule: Module = {
       const body = `<div class="wrap"><div class="card">
         <h1>${escapeHtml(cal.name)}</h1>
         <p>${escapeHtml(formatInTz(a.start_at, cal.timezone))} (${escapeHtml(cal.timezone)})</p>
-        <p>Status: <strong>${cancelled ? 'abgesagt' : 'bestätigt'}</strong></p>
-        ${cancelled ? `<a class="btn" href="/book/${escapeHtml(cal.slug)}">Neuen Termin buchen</a>` : `${noscriptNotice('den Termin abzusagen')}<div class="row"><a class="btn secondary" href="/book/ics/${escapeHtml(a.manage_token)}">In Kalender eintragen</a><button id="cancel" class="btn">Termin absagen</button></div>`}
+        <p>${copy.status} <strong>${cancelled ? copy.cancelled : copy.confirmed}</strong></p>
+        ${cancelled ? `<a class="btn" href="/book/${escapeHtml(cal.slug)}?lang=${locale}">${copy.bookNew}</a>` : `<noscript><p class="error">${copy.noscriptCancel}</p></noscript><div class="row"><a class="btn secondary" href="/book/ics/${escapeHtml(a.manage_token)}">${copy.addToCalendar}</a><button id="cancel" class="btn">${copy.cancel}</button></div>`}
         <p id="msg" class="muted"></p></div></div>
-        <script>const b=document.getElementById('cancel'); if (b) b.onclick=async()=>{ if(!confirm('Termin wirklich absagen?'))return; const r=await fetch('/api/public/appointments/${escapeHtml(a.manage_token)}/cancel',{method:'POST'}); if(r.ok) location.reload(); else document.getElementById('msg').textContent='Absagen ging nicht.'; };</script>`;
-      return html(publicPage({ title: 'Termin verwalten', body, color: cal.color }));
+        <script>const b=document.getElementById('cancel'); if (b) b.onclick=async()=>{ if(!confirm(${JSON.stringify(copy.cancelConfirm)}))return; const r=await fetch('/api/public/appointments/${escapeHtml(a.manage_token)}/cancel?lang=${locale}',{method:'POST'}); if(r.ok) location.reload(); else document.getElementById('msg').textContent=${JSON.stringify(copy.cancelError)}; };</script>`;
+      return html(publicPage({ title: copy.manageTitle, body, color: cal.color, locale }));
     });
     router.post('/api/public/appointments/:token/cancel', 'public', (ctx) => {
       const a = db.get('SELECT * FROM appointments WHERE manage_token = ?', ctx.params.token);
