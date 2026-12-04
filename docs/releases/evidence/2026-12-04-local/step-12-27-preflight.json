@@ -42,8 +42,19 @@
   },
   "vps_preflight": {
     "target": "vps01.neoworx.ai",
-    "ssh_config": "Alias resolved; local OpenSSH has no usable authorized identity for the target session.",
+    "ssh_config": "OpenSSH effective configuration selects user walberts by default; no local host-specific config or usable agent identity was available.",
     "ssh_result": "BLOCKED before remote command execution: publickey authentication rejected for the configured identities.",
+    "ssh_diagnostics": {
+      "local_private_key_files": ["id_ed25519"],
+      "offered_public_key_fingerprint": "SHA256:V4kgJdrBCDO6oXTXmLR9b0TAvX1E206prs2f9G8ImdM",
+      "ssh_agent": "unavailable; SSH_AUTH_SOCK is unset and Windows ssh-agent is stopped/disabled",
+      "attempts": [
+        "walberts@vps01.neoworx.ai: key offered and rejected before signature exchange",
+        "codexsandboxoffline@vps01.neoworx.ai: key offered and rejected before signature exchange"
+      ],
+      "diagnosis": "The existing local key is readable and offered, but is not authorised for either tested account on the server. No passphrase prompt was reached and no remote command executed.",
+      "next_action": "An authorised RackZar console or account administrator must verify the intended read-only account and install/restore the matching public key, or provide the already-authorised existing identity through the approved channel. Do not regenerate keys or weaken host verification."
+    },
     "dns": {
       "status": "PASS",
       "a_records": ["102.201.50.122"]
