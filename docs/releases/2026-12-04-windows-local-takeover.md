@@ -52,9 +52,17 @@ The preserved candidate was exercised once in a new loopback-only disposable con
 | Appointment scheduling and booking API | **PASS** | Fictional public booking returned a confirmed appointment. |
 | Provider fixture paths | **PASS** | Local mail/SMS log delivery and fictional inbound email returned the expected results; no external credentials were used. |
 | Authenticated English UI | **PASS** | Contacts, opportunities, workflows, calendars, conversations and agency integrations passed browser-language/marker checks. |
-| Public booking English UI | **FAIL** | `/book/fictional-consultation-2` returned `lang="de"` with German server-rendered labels in the preserved candidate. This requires a future candidate localization fix; no rebuild was performed. |
+| Public booking English UI | **FAIL — historical** | The retained `e6a7bca` candidate returned `lang="de"` with German server-rendered labels. The separately versioned booking-localisation candidate below fixes this defect; the retained candidate is unchanged. |
 
-The functional evidence is local acceptance only. Production remains NO-GO pending the Node advisory decision, the public-booking localization fix in a future candidate, and the authorised VPS gates below.
+The functional evidence is local acceptance only. Production remains NO-GO pending the Node advisory decision and the authorised VPS gates below.
+
+## Booking-localisation candidate r34
+
+The public booking defect was fixed in source revision `be7c868520ebc34ed0b74901c91745088d869ad3` and built as the separately versioned `neoworx-hyperlevel:english-be7c868-booking-r34` candidate. The prior verified candidate, Docker archives, n8n and PostgreSQL resources remain preserved. The OCI manifest is `sha256:6b0f980271e4257e69a7974527bdf53158d4dd707eae667db04cb07737af40cf`; the Docker-save and OCI archive hashes are recorded in the [candidate manifest](neoworx-english-windows-booking-candidate.json).
+
+The r34 isolated fictional-data journey passed for default English, explicit German, English and German booking validation, fictional appointment preservation, German and English manage pages, and English cancellation. The targeted regression is [recorded here](evidence/2026-12-04-local/public-booking-localisation.json). Trivy `0.77.0` scanned the extracted OCI layout with the preserved database and reported **0 critical, 0 high, 0 medium, 0 low and 0 unknown** findings. The preserved Docker-save export was retained, but its scanner transport was rejected with invalid tar/index errors; this does not replace the passing OCI scan and remains recorded as a transport limitation.
+
+The r33 generic-base intermediate was not approved: its scan exposed three HIGH and eleven MEDIUM findings. It is retained only as failed intermediate evidence. The approved local candidate is r34, built from the retained patched r32/zlib candidate rather than from r33.
 
 ## Node's embedded OpenSSL
 
@@ -62,7 +70,7 @@ The patched image reports Node `v22.23.5` with embedded OpenSSL `3.5.9`. The run
 
 The official Node.js notice for the security release expected on or shortly after 9 December 2026 identifies an unnamed HIGH issue in the 22.x, 24.x and 26.x release lines. As of this review it publishes no CVE, title, affected 22.x minor-version range, prerequisites or fixed Node 22 version. The candidate's `v22.23.5` is therefore potentially affected and cannot be cleared by the embedded OpenSSL review alone. [Official Node.js announcement](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases) · [Current Node 22.23.5 release](https://nodejs.org/en/blog/release/v22.23.5/)
 
-The preserved `hyperlevel-local-release` directory was located beside this checkout. All 23 SHA-256 records in the candidate evidence index matched the corresponding local files, including the candidate and rollback archives, patched candidate archive, SBOMs, OCI scan evidence, runtime probe, npm audits and focused security logs. The directory and archives remain outside version control.
+The preserved `hyperlevel-local-release` directory was located beside this checkout. All 23 SHA-256 records in the original candidate evidence index matched the corresponding local files, including the candidate and rollback archives, patched candidate archive, SBOMs, OCI scan evidence, runtime probe, npm audits and focused security logs. The new r34 Docker and OCI export hashes and scan report are recorded separately in the booking candidate manifest. The directory and archives remain outside version control.
 
 OpenSSL describes CVE-2026-107494 and CVE-2026-124709 as QUIC-only. The verified Node build has QUIC disabled, so its exposed runtime has no QUIC path to those two defects. The other security fixes in OpenSSL 3.5.10 require separate assessment for Node. [OpenSSL 3.5 release notes](https://openssl-library.org/news/openssl-3.5-notes/)
 

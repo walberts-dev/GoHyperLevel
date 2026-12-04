@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-04",
+  "candidate": "neoworx-hyperlevel:english-be7c868-booking-r34",
+  "source_commit": "be7c868520ebc34ed0b74901c91745088d869ad3",
+  "scope": "isolated local fictional-data acceptance for the plain public booking routes served by server/modules/calendars.ts",
+  "result": "PASS",
+  "environment": {
+    "container": "hyperlevel-booking-be7c868-r34",
+    "network": "hyperlevel-booking-be7c868-r34-net",
+    "network_mode": "internal",
+    "security_opt": "no-new-privileges:true",
+    "health": "healthy",
+    "host_ports": "none",
+    "customer_data": "fictional only"
+  },
+  "checks": [
+    {
+      "name": "Default public booking page",
+      "status": "PASS",
+      "evidence": "No lang query or browser language selected English; response contained html lang=\"en\", Book appointment and Loading available times; German booking labels were absent."
+    },
+    {
+      "name": "Explicit German public booking page",
+      "status": "PASS",
+      "evidence": "lang=de response contained html lang=\"de\", Termin buchen, Lade freie Termine and German localized date/time formatting."
+    },
+    {
+      "name": "Booking validation messages",
+      "status": "PASS",
+      "evidence": "Missing-email API validation returned Email is required for English and E-Mail fehlt for German."
+    },
+    {
+      "name": "Fictional booking and customer preservation",
+      "status": "PASS",
+      "evidence": "Fictional appointment returned confirmed with manage URL and calendar URL; no existing customer or booking resources were changed."
+    },
+    {
+      "name": "German manage page",
+      "status": "PASS",
+      "evidence": "lang=de manage page rendered Termin verwalten, confirmed status and German cancellation action."
+    },
+    {
+      "name": "English manage page",
+      "status": "PASS",
+      "evidence": "lang=en manage page rendered Manage appointment, Confirmed and Cancel appointment without the German cancellation label."
+    },
+    {
+      "name": "English cancellation state",
+      "status": "PASS",
+      "evidence": "Cancellation returned success and the English manage page rendered Cancelled plus Book a new appointment."
+    }
+  ],
+  "route_audit": {
+    "covered_routes": [
+      "GET /book/:slug",
+      "GET /api/public/calendars/:slug/slots",
+      "POST /api/public/calendars/:slug/book",
+      "GET /book/manage/:token",
+      "POST /api/public/appointments/:token/cancel"
+    ],
+    "default_language": "English for /book/:slug, /book/manage/:token and public booking API validation errors unless lang=de is explicit or Accept-Language begins with de.",
+    "german_preserved": "German copy remains available through lang=de and German Accept-Language selection.",
+    "hardcoded_german_disposition": "Plain public booking page labels, date formatting, confirmation, manage and cancellation labels are locale-selected. Internal calendar email templates, activity logs, source labels and API documentation remain German business data and were not changed. Team-calendar payment/routing pages use a separate renderer and are outside this targeted defect candidate."
+  },
+  "test_file": "tests/public-booking-localisation.test.ts",
+  "host_test_runner": "PASS: the targeted test file ran in an ephemeral Node 22.23.5 container with the repository mounted read-only; 2 tests passed.",
+  "production": "not accessed"
+}

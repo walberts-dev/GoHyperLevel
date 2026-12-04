@@ -1,8 +1,8 @@
 # Step 12.24 runtime review
 
-Production decision remains **NO-GO pending Node 22 advisory applicability and production preflight**. The Windows takeover register, candidate index, final runtime probe and scan evidence are now available in the checkout. The sibling `hyperlevel-local-release` directory was located and all 23 SHA-256 records in the candidate index matched the local archives and evidence files. The raw candidate, rollback and patched archives remain outside version control and were not rebuilt or republished.
+Production decision remains **NO-GO pending Node 22 advisory applicability and production preflight**. The Windows takeover register, original candidate index, booking-localisation candidate manifest, runtime probe and scan evidence are available in the checkout. The sibling `hyperlevel-local-release` directory was located and all 23 SHA-256 records in the original candidate index matched the local archives and evidence files. The raw candidate, rollback and patched archives remain outside version control; r34 was built once as a separately versioned local candidate and was not published.
 
-The prior [manifest](neoworx-english-remediated-candidate.json) identifies the Cloud candidate and its historical results. The current candidate index identifies the patched Windows image as manifest `sha256:cd210195c5bc8c8bd4f71b83f20d4e96ef8fd78ecb9160929fba0ef8cf192613`, config `sha256:428fa8fc3346f5134b6363ee4f5232e9060e6880ea4e7f8815adafe937532628`, source `e6a7bcadc6b2b33958400e712ddcd041246b02d1` and Node `v22.23.5`. No build, transfer or image publication was repeated during this review.
+The prior [manifest](neoworx-english-remediated-candidate.json) identifies the Cloud candidate and its historical results. The retained verified candidate remains manifest `sha256:cd210195c5bc8c8bd4f71b83f20d4e96ef8fd78ecb9160929fba0ef8cf192613`. The new booking-localisation candidate is recorded in [its manifest](neoworx-english-windows-booking-candidate.json) with source `be7c868520ebc34ed0b74901c91745088d869ad3`, OCI manifest `sha256:6b0f980271e4257e69a7974527bdf53158d4dd707eae667db04cb07737af40cf` and Node `v22.23.5`.
 
 ## Embedded runtime
 
@@ -52,7 +52,7 @@ The following local gates are closed from the preserved evidence; no test suite 
 
 These local or candidate-specific gates remain open because the retained evidence does not cover them completely:
 
-- [ ] Public booking English UI is a candidate defect: `/book/fictional-consultation-2` returned `lang="de"` and German server-rendered labels. A future candidate must localize `server/modules/calendars.ts:246-293`; do not patch or rebuild the preserved candidate in place.
+- [x] Public booking English UI is fixed in the separately versioned r34 candidate. Default `/book/:slug`, validation, confirmation, manage and cancellation output now use English unless German is explicitly selected or requested through German `Accept-Language`; `lang=de` remains supported. [Booking evidence](evidence/2026-12-04-local/public-booking-localisation.json)
 - [ ] The official Node 22 HIGH announcement must be resolved as described below. Until then, the candidate remains potentially affected.
 - [ ] The production instance must be attested through the host-side checklist in the runbook. Local rehearsal evidence does not attest production TLS, proxy, credentials, data, monitoring or recovery.
 
