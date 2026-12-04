@@ -1,0 +1,35 @@
+{
+  "reviewed_on": "2026-12-04",
+  "image_manifest": "sha256:cd210195c5bc8c8bd4f71b83f20d4e96ef8fd78ecb9160929fba0ef8cf192613",
+  "image_configuration": "sha256:428fa8fc3346f5134b6363ee4f5232e9060e6880ea4e7f8815adafe937532628",
+  "source_commit": "e6a7bcadc6b2b33958400e712ddcd041246b02d1",
+  "network": "none",
+  "mounts": "read-only root with disposable container data volume",
+  "observations": {
+    "node": "v22.23.5",
+    "platform": "linux/x64",
+    "node_binary_sha256": "2c1b08c4132e2bbba6ea77b14eb8c6c0298f64cf7e78b6fddd1b84fc5dc8f270",
+    "openssl": "3.5.9",
+    "openssl_shared": false,
+    "openssl_quic": false,
+    "node_quic": false,
+    "experimental_quic_flag": false,
+    "siv_ciphers": [],
+    "standard_aes_gcm_available": true,
+    "native_addon_count": 0,
+    "runtime_override_names_present": [],
+    "system_openssl_config_present": true,
+    "system_openssl_active_suiteb_dane_or_crl_directive": false
+  },
+  "linked_library_names": [
+    "ld-musl-x86_64.so.1",
+    "libstdc++.so.6",
+    "libgcc_s.so.1",
+    "libc.musl-x86_64.so.1"
+  ],
+  "alpine_shared_openssl_packages": [
+    "libcrypto3=3.5.10-r0",
+    "libssl3=3.5.10-r0"
+  ],
+  "standalone_openssl_cli_present": false
+}

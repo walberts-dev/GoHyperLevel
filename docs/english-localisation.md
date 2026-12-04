@@ -1,6 +1,8 @@
 # NeoWorx English localisation progress
 
-Current release decision after security remediation (3 December 2026). **Production NO-GO.** The current candidate, security findings, and completed staging and test evidence are indexed in the [security review](releases/2026-12-03-security-remediation.md). Earlier sections retain their milestone history.
+Current release decision (4 December 2026). **Production NO-GO.** The [Windows release register](releases/2026-12-04-windows-local-takeover.md) records the verified image, scan and local rollback. The [embedded Node review](releases/2026-12-04-node-openssl-applicability.md) records the published OpenSSL dispositions and the remaining Node and production gates. The [production runbook](releases/neoworx-production-runbook.md) covers an approved deployment and rollback.
+
+The official Node.js announcement identifies only an unnamed HIGH issue for the 22.x, 24.x and 26.x release lines. As of this review it publishes no CVE, technical scope, affected 22.x minor range or fixed Node 22 version; the preserved candidate's `v22.23.5` remains potentially affected.
 
 The work starts from GoHyperLevel v1.0.77 (`09ea313`) on `neoworx/english-localisation`.
 
@@ -157,6 +159,15 @@ These captures use fictional demo data. The additional 1440 × 1000 checks scrol
 | Handover status | [English](assets/english-localisation/candidate-en-handover.png) | [German](assets/english-localisation/candidate-de-handover.png) |
 
 ### Release blockers and next gates
+
+### Final approval gates — 4 December 2026
+
+| Gate | Current state | Required before approval |
+| --- | --- | --- |
+| Node 22 HIGH advisory identity and applicability | **OPEN.** Node.js has announced a HIGH issue for the 22.x line but has not published its CVE, title, affected minor versions, prerequisites or technical path. The preserved candidate runs `v22.23.5`. | Wait for the official advisory/release or an authoritative Node.js applicability statement. Record the CVE or explicitly record that none is published, exact affected versions, prerequisites and fixed Node 22 version. Do not treat the OpenSSL/QUIC review as clearance for this unknown issue. |
+| Node fix and candidate evidence | **OPEN if affected; otherwise rationale required.** No fixed Node 22 version was available at review time. | If the released issue affects this profile, use the supported fixed Node 22 runtime and repeat package scan, SBOM, runtime scope checks, full application tests, staged browser/isolation checks, rollback and separate-volume restore on the new digest. If excluded, record the official rationale against the preserved candidate. |
+| Production configuration and recovery preflight | **OPEN.** The production host was not accessed or attested. | Confirm the approved host, proxy TLS termination and forwarding policy, effective Node/OpenSSL overrides and trust settings, exact image/config/recovery references, restore readiness, least privilege, access controls and monitoring through the production runbook. |
+| Preserved candidate evidence | **PASS locally.** All 23 recorded SHA-256 values match the sibling `hyperlevel-local-release` artefacts. | Keep the archives and evidence unchanged. No registry digest or production approval is implied; repeat checks after any image change. |
 
 1. Complete the broad tenant/cloud isolation assertions and investigate the previously recorded isolation and custom-role failures. Passing focused 403 and ownership tests cannot establish the safety of the unfinished data-mutation/read sweep. Historical failure origin does not make a security finding safe.
 2. Keep ChatGPT subscription sign-in and the local subscription bridge disabled. Compatibility, hosted/paid approval, credential persistence ordering and refresh serialisation require a separate authentication/security review. The localisation does not resolve those findings.

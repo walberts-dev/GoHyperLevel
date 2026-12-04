@@ -1,0 +1,54 @@
+# NeoWorx HyperLevel Windows release register
+
+**Production NO-GO · 4 December 2026.** This register continues the [Alpine remediation record](2026-12-03-alpine-remediation.md). It covers verification on Docker Desktop for Linux/amd64.
+
+The Windows host had 15.3 GiB RAM and approximately 209 GiB free on `C:` at intake. Docker Desktop ran Engine 29.9.3 with 16 logical CPUs, 7.4 GiB RAM and sufficient Linux storage. Git 2.55.0, Docker Buildx, Compose, Python 3.12 and Chrome 158 with matching-build ChromeDriver supported the local work.
+
+## Provenance
+
+| Role | Application revision | Original archive SHA-256 |
+| --- | --- | --- |
+| Candidate input | `e6a7bcadc6b2b33958400e712ddcd041246b02d1` | `ea3be3141fef52532201a442544ac42eee5c1afba240833615eb341072ce0815` |
+| Rollback input | `fef7348ab829cfa9f54bb24c28ad9cc3cda2a17f` | `52d255d6d4c6ee4a6fbd3e7fad40259e48a189d6e8ae854ffae79b4bfa236761` |
+| Corresponding candidate source | `e6a7bcadc6b2b33958400e712ddcd041246b02d1` | `e3de8abdd917b89824fe042c39933e73caddfc99a869a10e8d11e4917b47050a` |
+
+The Windows checkout follows `neoworx/english-localisation` at workflow revision `697b7b33d8a9f4f375610033e1104defc04771c7`. The private `ac7222c` handoff repository returned no draft release or workflow run. The original archives were recovered directly from the Cloud workspace through its authenticated SSH portal. The host key fingerprint and all three archive hashes matched the prior handoff and release records. The archive bytes are retained locally with the release evidence.
+
+Docker Desktop resolves the original candidate archive by manifest `sha256:a8c39c1c64e1e86cae7b5c03f4132d0d3faad0cf3b5359fc8c9a546fc73c40ac`. Its verified configuration digest is `sha256:d7a268b3f679dfd7d07b92a12b4f564b8fac599dd2bb5ac837c25d0a4b404402`. The prior register's `sha256:76f432b48cb1795fe624913b736337df3f79dac41e43780073466ff1cdcafdf2` refers to the separately exported Cloud OCI archive. [Original release manifest](neoworx-english-remediated-candidate.json)
+
+The separate fallback build used the exact application Git tree and lockfile, digest-pinned Linux builder and runtime images, and the normal local HTTPS trust path in place of the Cloud CA secret mount. Its pre-patch manifest is `sha256:eb3d9910ca0e63915eb813a22f698fcf5bfd5a2b33a1032f5292e5f14231c222`. Release verification uses the recovered Cloud candidate and rollback inputs.
+
+## Verification
+
+The original image's Alpine trust keys verified the five pinned HTTPS downloads from `v3.24/main/x86_64` before the build and again during the offline install. BusyBox, `busybox-binsh` and `ssl_client` moved to `1.37.0-r32`, and `libcrypto3` and `libssl3` moved to `3.5.10-r0`. This five-package image passed the high/critical gate and the isolated staging and recovery checks. Its manifest `sha256:ae97670268d63d3800908518381e2323a82cfbbe0a8d268ada9ac53c5166927e` returned one medium finding for Alpine `zlib` 1.3.2-r1 (CVE-2026-4738).
+
+The six-package candidate adds the signed `zlib` 1.4-r0 from the same stable branch. It installs all six updates in one offline layer on the recovered Cloud image. Its package inventory changed only at those six versions. The runtime configuration and the `/app`, entrypoint and Node binary fingerprint matched the original candidate. The build outputs and raw verification evidence are kept next to the checkout under `hyperlevel-local-release/`. [Upstream zlib 1.4 release](https://github.com/madler/zlib/releases/tag/v1.4)
+
+| Patched image identity | Value |
+| --- | --- |
+| OCI manifest and Docker Desktop image ID | `sha256:cd210195c5bc8c8bd4f71b83f20d4e96ef8fd78ecb9160929fba0ef8cf192613` |
+| Config digest | `sha256:428fa8fc3346f5134b6363ee4f5232e9060e6880ea4e7f8815adafe937532628` |
+| Docker archive SHA-256 | `01010fd8fec6eb9a475391306681ac0d3a58ef428834bc0e5ea1be2515e54c17` |
+| Application, Node binary and entrypoint fingerprint | `f813b9cebdcfffa0800ad6128c0db4abaed6e48aa31596beacd183109e4cd826` |
+
+Trivy `0.77.0` scanned the verified OCI manifest for Alpine 3.24.4 using the official database updated on 4 December 2026 at 07:08 UTC. It counted 19 Alpine and 93 Node.js packages and reported **0 critical, 0 high, 0 medium, 0 low and 0 unknown** findings. The report includes unfixed findings in its scope and uses an empty configuration and ignore list. Syft `1.57.2` generated CycloneDX and SPDX SBOMs and confirmed all six new APK versions. The build also verified every OCI blob and all uncompressed layer digests. [Local evidence index](neoworx-english-windows-candidate.json)
+
+The six-package image passed strict health, process UID 1000, authentication, access denials and ten English and German Chromium checks on a dedicated internal Docker network. The Windows browser reached it through a loopback relay with IP forwarding disabled. ChatGPT sign-in and bridge pairing were denied. The stopped archive retained Linux ownership and permissions, and SQLite `integrity_check` passed. Rollback to the original `fef7348` image preserved both fictional records and the German preference in **14.50 seconds**. Restoration onto a fresh volume recovered the earlier English preference and excluded the post-backup marker in **19.11 seconds**. [Staging outcome and artifact checksums](neoworx-english-windows-candidate.json)
+
+The preserved application run for `e6a7bca` recorded **6,040 passed, 0 failed and 8 skipped** in 430 test files. Fresh `npm audit` checks of the full lockfile and runtime packages both reported zero findings. [Original full-suite evidence](evidence/2026-12-03-remediation/test-summary.json)
+
+All **44 distinct focused source checks** passed across the local runs. Tenant isolation passed 10 cases on the first attempt and the one timed-out case on a targeted rerun with its original ten-minute limit. Cloud isolation passed 9 cases with Vitest's default per-test limit increased from 20 to 60 seconds for the local run. The access-denial case that hit the earlier 20-second limit completed in 22.39 seconds. Privacy coverage passed 11 and MCP passed 13. The final retries ran with private in-memory fixture storage and disabled external networking. The original timeouts and rerun logs are retained. [Focused results and log checksums](neoworx-english-windows-candidate.json)
+
+## Node's embedded OpenSSL
+
+The patched image reports Node `v22.23.5` with embedded OpenSSL `3.5.9`. The runtime build has `node_shared_openssl=false` and `openssl_quic=false`. Node exposes neither the `node:quic` built-in nor the `--experimental-quic` option. The runtime cipher list also has no AES-SIV entries. Dynamic linkage shows no `libssl` or `libcrypto` dependency for the Node executable.
+
+The official Node.js notice for the security release expected on or shortly after 9 December 2026 identifies an unnamed HIGH issue in the 22.x, 24.x and 26.x release lines. As of this review it publishes no CVE, title, affected 22.x minor-version range, prerequisites or fixed Node 22 version. The candidate's `v22.23.5` is therefore potentially affected and cannot be cleared by the embedded OpenSSL review alone. [Official Node.js announcement](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases) · [Current Node 22.23.5 release](https://nodejs.org/en/blog/release/v22.23.5/)
+
+The preserved `hyperlevel-local-release` directory was located beside this checkout. All 23 SHA-256 records in the candidate evidence index matched the corresponding local files, including the candidate and rollback archives, patched candidate archive, SBOMs, OCI scan evidence, runtime probe, npm audits and focused security logs. The directory and archives remain outside version control.
+
+OpenSSL describes CVE-2026-107494 and CVE-2026-124709 as QUIC-only. The verified Node build has QUIC disabled, so its exposed runtime has no QUIC path to those two defects. The other security fixes in OpenSSL 3.5.10 require separate assessment for Node. [OpenSSL 3.5 release notes](https://openssl-library.org/news/openssl-3.5-notes/)
+
+The same executable also embeds zlib `1.3.1-e00f703`. Its upstream build inputs omit the contributed `infback9` code named in CVE-2026-4738. The Alpine package upgrade covers the separately installed shared `zlib` 1.4-r0. [Node v22.23.5 zlib build inputs](https://github.com/nodejs/node/blob/v22.23.5/deps/zlib/zlib.gyp)
+
+Alpine remediation, image scanning and local runtime recovery passed. The completed review found no reachable path to the thirteen OpenSSL 3.5.10 fixes under the reviewed runtime profile. **Production remains NO-GO** pending applicability details for the separate announced HIGH Node 22.x issue and confirmation of the production configuration and recovery inputs. The expected Node release window is a review checkpoint. An authoritative earlier applicability decision can clear the same gate. [Applicability review](2026-12-04-node-openssl-applicability.md) · [Production deployment and rollback runbook](neoworx-production-runbook.md)

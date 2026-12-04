@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-04",
+  "status": "Verified locally. Production NO-GO pending Node 22 HIGH advisory applicability and production preflight.",
+  "artifact_root": "hyperlevel-local-release",
+  "source": "e6a7bcadc6b2b33958400e712ddcd041246b02d1",
+  "workflow": "697b7b33d8a9f4f375610033e1104defc04771c7",
+  "input_type": "sha256-verified original Cloud candidate, rollback and corresponding source",
+  "image": {
+    "platform": "linux/amd64",
+    "manifest_digest": "sha256:cd210195c5bc8c8bd4f71b83f20d4e96ef8fd78ecb9160929fba0ef8cf192613",
+    "config_digest": "sha256:428fa8fc3346f5134b6363ee4f5232e9060e6880ea4e7f8815adafe937532628",
+    "docker_archive_sha256": "01010fd8fec6eb9a475391306681ac0d3a58ef428834bc0e5ea1be2515e54c17",
+    "source_commit": "e6a7bcadc6b2b33958400e712ddcd041246b02d1",
+    "registry_digest": null
+  },
+  "alpine_packages": [
+    "busybox=1.37.0-r32",
+    "busybox-binsh=1.37.0-r32",
+    "ssl_client=1.37.0-r32",
+    "libcrypto3=3.5.10-r0",
+    "libssl3=3.5.10-r0",
+    "zlib=1.4-r0"
+  ],
+  "security": {
+    "scanner": "Trivy 0.77.0",
+    "sbom_tool": "Syft 1.57.2",
+    "ignore_rules": 0,
+    "db": {
+      "Version": 2,
+      "NextUpdate": "2026-12-05T07:08:40.772872228Z",
+      "UpdatedAt": "2026-12-04T07:08:40.772872489Z",
+      "DownloadedAt": "2026-12-04T08:18:57.748440245Z"
+    },
+    "counts": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "UNKNOWN": 0
+    },
+    "packages_scanned": {
+      "alpine": 19,
+      "node-pkg": 93
+    }
+  },
+  "node": {
+    "node": "v22.23.5",
+    "openssl": "3.5.9",
+    "sharedOpenSSL": false,
+    "quic": false,
+    "quicConfigured": false,
+    "zlib": "1.3.1-e00f703",
+    "sharedZlib": false
+  },
+  "node_22_high_advisory": {
+    "official_announcement": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+    "announcement_last_updated": "2026-12-02",
+    "severity": "HIGH",
+    "cve": null,
+    "issue_title": null,
+    "affected_release_lines": [
+      "22.x",
+      "24.x",
+      "26.x"
+    ],
+    "affected_22_minor_versions": "unpublished",
+    "publication_status": "Announcement only as of 2026-12-04; CVE, technical scope, prerequisites and fixed version unpublished",
+    "available_fix": "No fixed Node 22 version published; official release expected on or shortly after 2026-12-09",
+    "runtime_applicability": "undetermined; v22.23.5 is in the announced 22.x line and the issue path is unpublished",
+    "approval_state": "open"
+  },
+  "node_openssl_applicability": {
+    "review": "2026-12-04-node-openssl-applicability.md",
+    "offline_runtime_probe": "evidence/2026-12-04-local/node-openssl-runtime.json",
+    "published_openssl_3_5_10_cves_reviewed": 13,
+    "published_openssl_cves_with_identified_runtime_path": 0,
+    "scope": "Verified image and documented release profile",
+    "production_runtime_attested": false,
+    "announced_node_22_high_issue": "pending upstream applicability details"
+  },
+  "production_runbook": "neoworx-production-runbook.md",
+  "staging": {
+    "status": "passed",
+    "checks": [
+      "Strict health, API version, internal bridge and UID 1000",
+      "Authentication, custom role and tenant read, write, delete and admin denials",
+      "Protected customer portal routes deny unauthenticated access",
+      "ChatGPT start and bridge pairing denied",
+      "Chromium en agency/login",
+      "Chromium en agency/mcp-servers",
+      "Chromium en agency/partner-links",
+      "Chromium en agents/templates",
+      "Chromium en public portal",
+      "Chromium de agency/login",
+      "Chromium de agency/mcp-servers",
+      "Chromium de agency/partner-links",
+      "Chromium de agents/templates",
+      "Chromium de public portal",
+      "Native snapshot and stopped full-volume backup with SQLite integrity",
+      "Rollback preserved both fictional fixtures, language and disabled subscription features",
+      "Separate-volume restore retained earlier data and language and excluded the later marker"
+    ],
+    "transport": "Docker Desktop loopback relay with IP forwarding disabled",
+    "app_network": "Dedicated IPv4 internal bridge without a default route",
+    "candidate_engine_id": "sha256:cd210195c5bc8c8bd4f71b83f20d4e96ef8fd78ecb9160929fba0ef8cf192613",
+    "rollback_archive_loaded_for_run": false,
+    "rollback_engine_id": "sha256:f8a4db0517c7d2b810f36082b22dfcb71cb7492b5e9b3706dae8e6b3b97731c4",
+    "rollback_config_digest": "sha256:1bbceac989869cea0a8577dce7e1d79fbc51e171dc6d422bceaba5d92918326c",
+    "rollback_seconds": 14.5,
+    "restore_seconds": 19.11
+  },
+  "artifacts_sha256": {
+    "cloud-inputs/candidate.docker.tar": "ea3be3141fef52532201a442544ac42eee5c1afba240833615eb341072ce0815",
+    "cloud-inputs/rollback.docker.tar": "52d255d6d4c6ee4a6fbd3e7fad40259e48a189d6e8ae854ffae79b4bfa236761",
+    "cloud-inputs/source.tar.gz": "e3de8abdd917b89824fe042c39933e73caddfc99a869a10e8d11e4917b47050a",
+    "patched-zlib/candidate.docker.tar": "01010fd8fec6eb9a475391306681ac0d3a58ef428834bc0e5ea1be2515e54c17",
+    "patched-zlib/context/apk/SHA256SUMS": "3ab4e5f07bf13c5cf9c5dd250aa88984987bc9366d8267b0c2144c0ca57cafb2",
+    "patched-zlib/context/apk/packages.lock": "4671c0667f3514c36ba50c5dd1e5d719cc9f36ba8911631fea873750fe73e91e",
+    "zlib-scan-evidence/candidate-trivy.json": "f1281ef3ccb34fbdfa4565a8ad28b2b04eb5ec6070a42598a96dcedcfb705a4d",
+    "zlib-scan-evidence/candidate.cdx.json": "e3e050d61120767f0c742356442ec885bc52d19623a47d39e43b1c126b916016",
+    "zlib-scan-evidence/candidate.spdx.json": "09f1f8d3883a80f583a70946a685ee92d743b6eb58f4970d46c9afc3dc67512d",
+    "zlib-scan-evidence/trivy-db-metadata.json": "ec7b1a3b5f85fe0ba64241a8ca813694a3a61ce4c655fde70c5688777f178b18",
+    "zlib-scan-evidence/oci-manifest.json": "cd210195c5bc8c8bd4f71b83f20d4e96ef8fd78ecb9160929fba0ef8cf192613",
+    "zlib-scan-evidence/oci-blob-verification.txt": "7e458f7baa58f012aac7ded6c969bd0359aa5aa8732638523100b3eb8428a4bb",
+    "zlib-scan-evidence/actual-diff-ids.txt": "69a1716c74fd4962b17938dc5e355f8a4132d3cf716398703a6966dac7d88d21",
+    "staging-results-zlib.json": "2ce866351b7f10eab1687e36aa017d8bb31ffb5f79e45631ad33dc07e35d520c",
+    "node-final-runtime.json": "77a3c8ad09c7b7e7fce81497717c4b16fd2622693540a2c65443afa689f33557",
+    "node-final-linkage.txt": "5641fa32eda442d4567d2d79a8b8e27d4512b3cd2395af5d0423544817ea2bac",
+    "npm-audit-all-local.json": "8545b1d39c8b4320e3b9b7e47ef5ebcaf40243d812282a84c1addaee1ea476a3",
+    "npm-audit-runtime-local.json": "8545b1d39c8b4320e3b9b7e47ef5ebcaf40243d812282a84c1addaee1ea476a3",
+    "security-sweep-tenant-isolation.log": "4c00e1ec7bcc479b23b164d013df1a419aa80adcce8f04945d9933376cc6617a",
+    "security-tmpfs-tenant-timeout.log": "64f2dd08365af6e5d8cb505f6e7c8e71fc2faad438800f3725bd48f40c1d0b3d",
+    "security-sweep-cloud-isolation-independent.log": "540322d72081627d338def223c3faa3cd3d510ec0f10434c2e19bb8a6282f906",
+    "security-sweep-cloud-isolation-retry.log": "f03cd354ebe2f15ac920a5d4ba0d0b91e1f4a33199ecaa78ccc0f54338fa371f",
+    "security-tmpfs-cloud-isolation.log": "5703a7da608c221333e4ae677a5273ad59a782938ee5a679e5698e68e39b4323",
+    "security-sweep-privacy-coverage-independent.log": "e846d4e043ee44de03be51087784995f16cbf6691f657ef86accea76057f1112",
+    "security-tmpfs-mcp-sweep.log": "f4469bdf1184df9759f0f565bee671ba5e476d8e29a75ba6b4e6d2ba00d1f050"
+  },
+  "focused_source_checks": {
+    "distinct_checks_passed": 44,
+    "tenant_isolation": {
+      "passed": 11,
+      "first_run_passed": 10,
+      "first_run_timeout": 1,
+      "targeted_retry_passed": 1,
+      "original_case_timeout_ms": 600000
+    },
+    "cloud_isolation": {
+      "passed": 9,
+      "default_timeout_ms": 60000,
+      "original_default_timeout_ms": 20000
+    },
+    "privacy_coverage": 11,
+    "mcp_sweep": 13,
+    "rerun_image": "sha256:49bb88679a8b8b0225563c0379fd27461144bf3beaeca92eef421eae743947ca",
+    "fixture_storage": "tmpfs; container external networking disabled"
+  }
+}
