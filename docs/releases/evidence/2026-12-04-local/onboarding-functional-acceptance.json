@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-04",
+  "status": "Local functional acceptance recorded against the preserved candidate; production remains NO-GO.",
+  "candidate": {
+    "manifest_digest": "sha256:cd210195c5bc8c8bd4f71b83f20d4e96ef8fd78ecb9160929fba0ef8cf192613",
+    "runtime": "Node.js v22.23.5",
+    "source": "e6a7bcadc6b2b33958400e712ddcd041246b02d1"
+  },
+  "staging": {
+    "container": "hyperlevel-onboarding-20261204155558b",
+    "network": "hyperlevel-onboarding-20261204155558b-net",
+    "volume": "hyperlevel-onboarding-20261204155558b-data",
+    "binding": "127.0.0.1:4717->4700",
+    "fictional_data_only": true,
+    "existing_resources_preserved": [
+      "neoworx-aios-local-n8n-1",
+      "neoworx-aios-local-postgres-1",
+      "hyperlevel-onboarding-20261204155558",
+      "hyperlevel-local-release archives and candidate image"
+    ]
+  },
+  "api_acceptance": [
+    {
+      "test": "Initial administrator onboarding",
+      "status": "PASS",
+      "evidence": "Existing isolated setup verified by login HTTP 200, GET /api/me, English language and location djzJX3awGt4XlTci."
+    },
+    {
+      "test": "Session expiry and re-login",
+      "status": "PASS",
+      "evidence": "Node 22 built-in node:sqlite expired only disposable-candidate sessions; old GET /api/me returned 401, fresh login returned 200 and fresh GET /api/me returned 200."
+    },
+    {
+      "test": "Password reset and credential invalidation",
+      "status": "PASS",
+      "evidence": "Fictional member cPZpRm8p7hJx3CFX: old password login returned 401; reset password login returned 200."
+    },
+    {
+      "test": "Contact creation and editing",
+      "status": "PASS",
+      "evidence": "Contact j9zOe0MihgJxePGT created/edited; first_name, company and tags persisted."
+    },
+    {
+      "test": "CRM pipeline creation and opportunity movement",
+      "status": "PASS",
+      "evidence": "Pipeline QfEv3J5CJFMk6Abc and opportunity KQJld2tpaxzFMKt9 moved New to Qualified and persisted."
+    },
+    {
+      "test": "Workflow creation and trigger execution",
+      "status": "PASS",
+      "evidence": "Workflow 0nam0erPbSylqMC5 triggered by contact.tag_added, completed, and added fixture-triggered."
+    },
+    {
+      "test": "Appointment scheduling and public booking API",
+      "status": "PASS",
+      "evidence": "Calendar z97IleZkXF21WlsW accepted fictional booking N01DW8EcCfFBxMiY at 2026-12-07T08:00:00.000Z with confirmed status."
+    },
+    {
+      "test": "Provider integration paths with fictional fixtures",
+      "status": "PASS",
+      "evidence": "Mail and SMS log providers returned logged; fictional inbound email fixture returned HTTP 200 and found its fictional contact; no external credentials were sent."
+    }
+  ],
+  "browser_acceptance": [
+    {
+      "test": "Authenticated English UI",
+      "status": "PASS",
+      "evidence": "ChromeDriver verified document language en and English markers on /app/contacts, contact detail, /app/opportunities, /app/workflows, /app/calendars, /app/conversations and /app/agency/integrations."
+    },
+    {
+      "test": "Public booking English UI",
+      "status": "FAIL",
+      "evidence": "Preserved candidate route /book/fictional-consultation-2 returned document language de and no English marker. Server-rendered bookingPage remains German at server/modules/calendars.ts:246,259,265,270,293. Requires a future candidate localization fix; no rebuild or feature change was made."
+    }
+  ],
+  "external_provider_scope": "Live provider credentials and external delivery were intentionally not exercised; only fictional local log/inbound fixtures were tested.",
+  "production_scope": "No VPS access, production access, deployment, image publication, merge or n8n/PostgreSQL mutation occurred."
+}

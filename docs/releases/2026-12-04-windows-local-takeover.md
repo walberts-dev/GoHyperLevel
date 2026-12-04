@@ -39,6 +39,23 @@ The preserved application run for `e6a7bca` recorded **6,040 passed, 0 failed an
 
 All **44 distinct focused source checks** passed across the local runs. Tenant isolation passed 10 cases on the first attempt and the one timed-out case on a targeted rerun with its original ten-minute limit. Cloud isolation passed 9 cases with Vitest's default per-test limit increased from 20 to 60 seconds for the local run. The access-denial case that hit the earlier 20-second limit completed in 22.39 seconds. Privacy coverage passed 11 and MCP passed 13. The final retries ran with private in-memory fixture storage and disabled external networking. The original timeouts and rerun logs are retained. [Focused results and log checksums](neoworx-english-windows-candidate.json)
 
+## Isolated functional onboarding acceptance
+
+The preserved candidate was exercised once in a new loopback-only disposable container using fictional data. The existing n8n and PostgreSQL containers, the earlier disposable candidate, candidate image, archives and release evidence were not modified. [Detailed acceptance evidence](evidence/2026-12-04-local/onboarding-functional-acceptance.json)
+
+| Journey | Result | Evidence |
+| --- | --- | --- |
+| Initial administrator onboarding | **PASS** | Existing isolated setup, English preference and sub-account verified. |
+| Session expiry and password reset | **PASS** | Expired session returned 401; fresh login returned 200; old member password returned 401 and reset password returned 200. |
+| Contact, CRM pipeline and opportunity movement | **PASS** | Fictional contact edit and New-to-Qualified movement persisted. |
+| Workflow creation and trigger execution | **PASS** | `contact.tag_added` completed and added the expected fixture tag. |
+| Appointment scheduling and booking API | **PASS** | Fictional public booking returned a confirmed appointment. |
+| Provider fixture paths | **PASS** | Local mail/SMS log delivery and fictional inbound email returned the expected results; no external credentials were used. |
+| Authenticated English UI | **PASS** | Contacts, opportunities, workflows, calendars, conversations and agency integrations passed browser-language/marker checks. |
+| Public booking English UI | **FAIL** | `/book/fictional-consultation-2` returned `lang="de"` with German server-rendered labels in the preserved candidate. This requires a future candidate localization fix; no rebuild was performed. |
+
+The functional evidence is local acceptance only. Production remains NO-GO pending the Node advisory decision, the public-booking localization fix in a future candidate, and the authorised VPS gates below.
+
 ## Node's embedded OpenSSL
 
 The patched image reports Node `v22.23.5` with embedded OpenSSL `3.5.9`. The runtime build has `node_shared_openssl=false` and `openssl_quic=false`. Node exposes neither the `node:quic` built-in nor the `--experimental-quic` option. The runtime cipher list also has no AES-SIV entries. Dynamic linkage shows no `libssl` or `libcrypto` dependency for the Node executable.

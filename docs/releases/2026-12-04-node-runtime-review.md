@@ -48,10 +48,11 @@ The following local gates are closed from the preserved evidence; no test suite 
 - [x] The retained focused source evidence records 44 passed tenant, cloud, privacy and MCP checks, including cross-account denials and the documented timeout retries.
 - [x] English default, saved English/German preference persistence and the recorded Agency, MCP, Agent and portal Chromium checks passed on the preserved candidate.
 - [x] Staged native backup/SQLite integrity, rollback and separate-volume restore passed; rollback and restore times are recorded in the candidate index.
+- [x] The targeted fictional-data onboarding acceptance passed administrator setup, session expiry, password reset, contacts, CRM movement, workflow trigger execution, appointment booking, local provider fixtures and authenticated English UI. [Acceptance evidence](evidence/2026-12-04-local/onboarding-functional-acceptance.json)
 
 These local or candidate-specific gates remain open because the retained evidence does not cover them completely:
 
-- [ ] Initial-admin session expiry, password reset, contact/pipeline/workflow/booking journeys and any provider-fixture onboarding path not listed in the staging evidence must be run in a dedicated approved test window; do not infer completion from the browser smoke checks.
+- [ ] Public booking English UI is a candidate defect: `/book/fictional-consultation-2` returned `lang="de"` and German server-rendered labels. A future candidate must localize `server/modules/calendars.ts:246-293`; do not patch or rebuild the preserved candidate in place.
 - [ ] The official Node 22 HIGH announcement must be resolved as described below. Until then, the candidate remains potentially affected.
 - [ ] The production instance must be attested through the host-side checklist in the runbook. Local rehearsal evidence does not attest production TLS, proxy, credentials, data, monitoring or recovery.
 

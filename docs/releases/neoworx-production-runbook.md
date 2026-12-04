@@ -135,7 +135,7 @@ Do not mark the release GO until an authorised VPS operator records the followin
 | Effective runtime | Resolved Compose configuration, exact image/config IDs, `PGHL_*` values, Node/OpenSSL flags, trust/CRL/client-certificate settings and native add-ons | **OPEN — VPS access required** |
 | Data and dependencies | Data mount, migration decision, n8n/PostgreSQL dependency map and preservation confirmation | **OPEN — VPS access required; do not mutate resources** |
 | Backup and recovery | Encrypted full backup, protected key custody, SHA-256, SQLite integrity on a new volume, restore point, elapsed recovery and prior-image rollback | **OPEN for production; local rehearsal PASS** |
-| Onboarding and access | First-admin flow, login/logout, expiry, password reset, secure cookies, provider scope and disabled subscription/bridge controls | **OPEN for production; local covered subset PASS** |
+| Onboarding and access | First-admin flow, login/logout, expiry, password reset, secure cookies, provider scope and disabled subscription/bridge controls | **OPEN for production; local functional acceptance PASS, public booking English UI FAIL** |
 | Monitoring and incident response | Strict health, 5xx, restart, login-error, disk and backup-age alerts, delivery test, named owner and rollback instructions | **OPEN — VPS access required** |
 
 Keep private credentials, environment values, backup keys and customer data out of the shared release evidence. Do not inspect or change n8n or PostgreSQL merely to close this checklist; record only the approved dependency and preservation state.

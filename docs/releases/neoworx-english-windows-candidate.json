@@ -105,9 +105,16 @@
     "candidate_engine_id": "sha256:cd210195c5bc8c8bd4f71b83f20d4e96ef8fd78ecb9160929fba0ef8cf192613",
     "rollback_archive_loaded_for_run": false,
     "rollback_engine_id": "sha256:f8a4db0517c7d2b810f36082b22dfcb71cb7492b5e9b3706dae8e6b3b97731c4",
-    "rollback_config_digest": "sha256:1bbceac989869cea0a8577dce7e1d79fbc51e171dc6d422bceaba5d92918326c",
-    "rollback_seconds": 14.5,
-    "restore_seconds": 19.11
+                    "rollback_config_digest": "sha256:1bbceac989869cea0a8577dce7e1d79fbc51e171dc6d422bceaba5d92918326c",
+                    "rollback_seconds": 14.5,
+                    "restore_seconds": 19.11
+                },
+  "functional_acceptance": {
+    "evidence": "evidence/2026-12-04-local/onboarding-functional-acceptance.json",
+    "api_journeys": "PASS: administrator onboarding, session expiry, password reset, contacts, CRM movement, workflow trigger, appointment booking and fictional provider fixtures",
+    "authenticated_english_ui": "PASS",
+    "public_booking_english_ui": "FAIL: preserved candidate returns lang=de and German server-rendered booking labels",
+    "production_status": "NO-GO pending public booking localization fix, Node 22 HIGH advisory decision and authorised VPS acceptance"
   },
   "artifacts_sha256": {
     "cloud-inputs/candidate.docker.tar": "ea3be3141fef52532201a442544ac42eee5c1afba240833615eb341072ce0815",
