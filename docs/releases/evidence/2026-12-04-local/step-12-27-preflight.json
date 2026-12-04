@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-04",
+  "step": "12.27",
+  "scope": "read-only team-calendar renderer audit and RackZar VPS operational preflight",
+  "production_changes": "none",
+  "team_calendar_renderer_audit": {
+    "status": "FAIL - customer-facing localisation defects recorded",
+    "default_language": "German",
+    "affected_files": [
+      "server/services/teamcal-pages.ts",
+      "server/modules/teamcal-public.ts",
+      "server/modules/calendars.ts"
+    ],
+    "defects": [
+      {
+        "area": "Booking picker and validation",
+        "evidence": "teamcal-pages.ts:59-89, 114-165, 235-267",
+        "finding": "Hardcoded German labels, de-DE date/time formatting, German empty-state/loading text, German email validation and German confirmation text; no locale argument is accepted."
+      },
+      {
+        "area": "Manage, reschedule and cancellation",
+        "evidence": "teamcal-pages.ts:276-337",
+        "finding": "Status, payment, policy, reschedule, cancel, confirmation and error strings are hardcoded German; manage output calls publicPage without an explicit locale."
+      },
+      {
+        "area": "Payment return, routing and waitlist",
+        "evidence": "teamcal-pages.ts:341-413",
+        "finding": "Payment state, routing and waitlist confirmations/actions are hardcoded German and date/time formatting remains de-DE."
+      },
+      {
+        "area": "Public API and error pages",
+        "evidence": "teamcal-public.ts:57, 99, 111-113, 175-199",
+        "finding": "Duration, throttling and not-found errors are hardcoded German; public error pages do not select a request locale."
+      },
+      {
+        "area": "Locale propagation",
+        "evidence": "calendars.ts:662, 718; teamcal-public.ts:40, 147",
+        "finding": "The generic booking router has request locale context, but the team-calendar callbacks ignore the context and render the separate German-only renderer."
+      }
+    ],
+    "disposition": "No feature work or production change performed. A future narrowly scoped localisation candidate is required before claiming English readiness for team-calendar payment/routing journeys."
+  },
+  "vps_preflight": {
+    "target": "vps01.neoworx.ai",
+    "ssh_config": "Alias resolved; local OpenSSH has no usable authorized identity for the target session.",
+    "ssh_result": "BLOCKED before remote command execution: publickey authentication rejected for the configured identities.",
+    "dns": {
+      "status": "PASS",
+      "a_records": ["102.201.50.122"]
+    },
+    "tcp_reachability": {
+      "22": "PASS",
+      "80": "PASS",
+      "443": "PASS"
+    },
+    "https_headers": "BLOCKED: local Windows Schannel failed SEC_E_INTERNAL_ERROR; no certificate, Caddy or application headers were recorded.",
+    "remote_checks": {
+      "host_resources": "BLOCKED - SSH authentication",
+      "docker_compose": "BLOCKED - SSH authentication",
+      "dns_https_caddy_ingress": "PARTIAL - DNS/TCP only; HTTPS/Caddy unverified",
+      "runtime_security": "BLOCKED - SSH authentication",
+      "image_data_dependencies": "BLOCKED - SSH authentication",
+      "backup_recovery": "BLOCKED - SSH authentication",
+      "monitoring": "BLOCKED - SSH authentication",
+      "cloud_n8n_capacity": "BLOCKED - SSH authentication"
+    },
+    "remote_commands_executed": false,
+    "secrets_exposed": false
+  },
+  "write_authorisation_required": [
+    "Create or repair the authorized SSH access path for the named read-only operator.",
+    "Create or test a production backup or restore copy.",
+    "Change Caddy, DNS, firewall, Docker, Compose, runtime environment or service configuration.",
+    "Install, upgrade or configure cloud n8n or any dependency.",
+    "Send monitoring test alerts or change alert routing."
+  ],
+  "preservation": {
+    "candidate": "unchanged",
+    "archives": "unchanged",
+    "n8n": "not accessed or modified",
+    "postgresql": "not accessed or modified",
+    "production_services": "not accessed beyond DNS/TCP reachability checks"
+  }
+}
