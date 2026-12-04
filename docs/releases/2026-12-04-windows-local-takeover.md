@@ -56,7 +56,7 @@ The preserved candidate was exercised once in a new loopback-only disposable con
 
 The functional evidence is local acceptance only. Production remains NO-GO pending the Node advisory decision and the authorised VPS gates below.
 
-## Booking-localisation candidate r34
+## Step 12.26 — Booking-localisation candidate r34
 
 The public booking defect was fixed in source revision `be7c868520ebc34ed0b74901c91745088d869ad3` and built as the separately versioned `neoworx-hyperlevel:english-be7c868-booking-r34` candidate. The prior verified candidate, Docker archives, n8n and PostgreSQL resources remain preserved. The OCI manifest is `sha256:6b0f980271e4257e69a7974527bdf53158d4dd707eae667db04cb07737af40cf`; the Docker-save and OCI archive hashes are recorded in the [candidate manifest](neoworx-english-windows-booking-candidate.json).
 
