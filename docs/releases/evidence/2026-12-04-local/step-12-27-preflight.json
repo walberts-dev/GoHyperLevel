@@ -1,8 +1,8 @@
 {
   "date": "2026-12-04",
   "step": "12.27",
-  "scope": "read-only team-calendar renderer audit and RackZar VPS operational preflight",
-  "production_changes": "none",
+  "scope": "read-only team-calendar renderer audit plus authorised RackZar VPS remediation and verification",
+  "production_changes": "controlled remediation only: restic and sqlite3 packages plus root-only backup, restore-test and monitoring units; no application image, Node runtime, Caddyfile, firewall, SSH, n8n or PostgreSQL change",
   "team_calendar_renderer_audit": {
     "status": "FAIL - customer-facing localisation defects recorded",
     "default_language": "German",
@@ -65,15 +65,15 @@
       "80": "PASS",
       "443": "PASS"
     },
-    "https_headers": "FAIL: HTTP returned a Caddy 308 redirect to HTTPS, but HTTPS failed on the VPS with OpenSSL error 0A000438 (tlsv1 alert internal error); no certificate or application HTTPS headers were recorded.",
+    "https_headers": "SUPERSEDED: the initial TLS alert was recovered before remediation verification; the current endpoint returns HTTPS HTTP 200 with a valid Let's Encrypt chain and application security headers.",
     "remote_checks": {
       "host_resources": "PASS - 2 vCPU, 3.8 GiB RAM, 3.2 GiB available memory, 2 GiB swap, 52 GiB free on root filesystem",
       "docker_compose": "PASS - Docker 29.10.1, Compose v5.8.1, gohigh project and two running containers; HyperLevel health is healthy",
-      "dns_https_caddy_ingress": "PARTIAL/FAIL - DNS and listeners verified; Caddy 2.11.9 validates in-container and HTTP redirects, but HTTPS TLS fails",
+      "dns_https_caddy_ingress": "PASS - app.neoworx.ai resolves to 102.201.50.122, HTTP redirects with 308, Caddy 2.11.9 validates, the Let's Encrypt YE1 chain verifies and external HTTPS returns HTTP 200",
       "runtime_security": "PARTIAL - app and Caddy execute as uid 0; HyperLevel drops all capabilities and sets no-new-privileges, but both containers are not read-only root filesystems",
       "image_data_dependencies": "PARTIAL - image digest and three persistent Docker volumes verified; no PostgreSQL or n8n service/resource was present on this VPS",
-      "backup_recovery": "PARTIAL/FAIL - only OS package backup artifacts and generic system timers were found; no app backup schedule or recovery test was evidenced",
-      "monitoring": "PARTIAL/FAIL - health status and system services were observable, but no application monitoring, metrics, alerting or alert-routing service was found",
+      "backup_recovery": "PASS local / PARTIAL overall - encrypted restic backup, retention, integrity verification and isolated-volume restore test pass; off-host copy and password escrow remain pending",
+      "monitoring": "PASS local / PARTIAL overall - five-minute health, container, disk and backup-age checks pass; external alert delivery remains pending",
       "cloud_n8n_capacity": "PASS for capacity only - 2 vCPU, 3.2 GiB available RAM, 52 GiB free disk and ports 5678/5679/8080/8443 unbound; installation remains unauthorised"
     },
     "preflight_results": {
@@ -82,25 +82,70 @@
       "firewall": "UFW active with default deny incoming and explicit allow rules for TCP 22, 80 and 443 on IPv4 and IPv6",
       "caddy": "systemd caddy unit absent/inactive; Compose Caddy container v2.11.9 validates /etc/caddy/Caddyfile successfully",
       "persistent_volumes": ["gohigh_caddy-config", "gohigh_caddy-data", "gohigh_gohigh-data"],
-      "backup_metadata": "No app backup-like files outside source code; /var/backups contains OS package state only; no restore was attempted",
-      "monitoring_metadata": "No Prometheus, Grafana, node-exporter, uptime, alerting or backup-monitor service/container found; cron, sysstat, dpkg-db-backup and lvm2-monitor are present",
+      "backup_metadata": "restic 0.16.4 encrypted repository at /var/lib/hyperlevel-backup/repo; daily timer, 48-hourly/14-daily/6-monthly retention, SQLite integrity_check, restic read-data-subset 1/20 and isolated Docker-volume restore passed; password file is root-only",
+      "monitoring_metadata": "hyperlevel-monitor.service and five-minute timer check strict public health, container health, root disk under 80% and backup age under 26 hours; results are in the system journal and no external alert credentials are configured",
       "n8n_postgresql": "No n8n or PostgreSQL containers or named volumes found; existing local resources remain untouched"
     },
     "remote_commands_executed": true,
     "secrets_exposed": false
   },
-  "write_authorisation_required": [
-    "Create or repair the authorized SSH access path for the named read-only operator.",
-    "Create or test a production backup or restore copy.",
-    "Change Caddy, DNS, firewall, Docker, Compose, runtime environment or service configuration.",
-    "Install, upgrade or configure cloud n8n or any dependency.",
-    "Send monitoring test alerts or change alert routing."
+  "remediation": {
+    "rollback_bundle": "/root/hyperlevel-step-12-27-rollback-20261205T105143Z",
+    "rollback_bundle_contents": ["/opt/gohigh/deploy/caddy/Caddyfile", "/opt/gohigh/docker-compose.yml", "container, volume and network metadata"],
+    "rollback_hashes": {
+      "Caddyfile": "a905fdb7d09fe5ecb46f634ae77c322b8ff683301e24b41c87d9cf39077e0e2b",
+      "docker-compose.yml": "f8b7931e9429edfb562967eb9904ebc04301d5c8f96105c3828f410ab8614445"
+    },
+    "tls": {
+      "status": "PASS",
+      "dns": "app.neoworx.ai -> 102.201.50.122",
+      "certificate_subject": "app.neoworx.ai",
+      "certificate_issuer": "Let's Encrypt YE1",
+      "certificate_valid_until": "2027-03-02T14:54:16Z",
+      "chain_verification": "PASS; OpenSSL verify return code 0",
+      "external_https": "PASS; local Windows curl received HTTP 200",
+      "config_change": "none; automatic ACME state had recovered, so Caddy was not restarted"
+    },
+    "encrypted_backup": {
+      "status": "PASS local / PARTIAL overall",
+      "tool": "restic 0.16.4",
+      "repository": "/var/lib/hyperlevel-backup/repo",
+      "password_file": "/var/lib/hyperlevel-backup/restic-password",
+      "latest_snapshot": "b0e9babb at 2026-12-05T13:02:17+02:00",
+      "database_sha256": "865e68a6e6e26ce5e46eb81d4959b14affb13ab243e4b37be838dbafc213cf2d",
+      "schedule": "daily around 02:15 SAST",
+      "retention": "48 hourly, 14 daily, 6 monthly",
+      "integrity": "SQLite PRAGMA integrity_check plus restic read-data-subset 1/20",
+      "restore_test": "PASS at 2026-12-05T13:02:19+02:00 on disposable Docker volume; integrity=ok and database hash matched",
+      "offsite_dependency": "S3-compatible endpoint, bucket, scoped credentials and secure escrow of the root-only restic password are still required"
+    },
+    "monitoring": {
+      "status": "PASS local / PARTIAL overall",
+      "schedule": "every 5 minutes",
+      "checks": ["strict public health endpoint", "Docker container health", "root filesystem below 80%", "backup age below 26 hours"],
+      "latest_result": "PASS; backup, restore-test and monitor oneshot services exited with Result=success and ExecMainStatus=0",
+      "alert_dependency": "external webhook, Healthchecks-style URL or SMTP credentials are still required for delivery outside the VPS"
+    },
+    "hardening_assessment": {
+      "status": "PARTIAL; assessment only",
+      "verified_candidate_baseline": "UID 1000, cap-drop=ALL with only required additions, no-new-privileges, strict health and isolated internal network",
+      "current_production_gap": "app and Caddy run as uid 0; both root filesystems are writable; Caddy lacks the candidate's capability and no-new-privileges settings; image is referenced by latest tag",
+      "required_final_deployment_changes": ["pin the approved image by digest", "run the app as UID 1000 after staging ownership/write-path verification", "apply cap-drop=ALL and only documented required capabilities", "apply no-new-privileges to Caddy as well as the app", "use read-only root filesystems with explicit tmpfs and least-privilege writable mounts", "retain loopback app binding, health checks and restart policy"],
+      "production_hardening_applied": false
+    }
+  },
+  "remaining_approval_gates": [
+    "Provide and authorise an off-host encrypted backup destination, scoped credentials and secure restic-password escrow, then test recovery from that destination.",
+    "Provide and authorise alert-delivery credentials and perform a controlled alert test.",
+    "Approve a deployment window for candidate-compatible container hardening and digest-pinned image configuration.",
+    "Record the Node 22 HIGH advisory applicability and fixed-version decision.",
+    "Separately authorise any future cloud n8n installation."
   ],
   "preservation": {
     "candidate": "unchanged",
     "archives": "unchanged",
     "n8n": "not accessed or modified",
     "postgresql": "not accessed or modified",
-    "production_services": "not accessed beyond DNS/TCP reachability checks"
+    "production_services": "not restarted, redeployed or replaced; controlled package and backup/monitoring unit changes only"
   }
 }
