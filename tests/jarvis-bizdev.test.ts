@@ -229,6 +229,9 @@ beforeAll(async () => {
   fallbackPause.ms = 1;
   t = await startTestApp();
   await t.setup();
+  // Assert the new default, then explicitly select German for the existing German-copy fixtures.
+  expect((await t.api.get('/api/me')).data.user.lang).toBe('en');
+  expect((await t.api.put('/api/me/language', { lang: 'de' })).status).toBe(200);
   A = t.api.location;
   me = t.app.db.get<{ id: string }>("SELECT id FROM users WHERE email = 'chef@example.com'")!.id;
   B = (await t.api.post('/api/locations', { name: 'Zweite Firma' })).data.id;

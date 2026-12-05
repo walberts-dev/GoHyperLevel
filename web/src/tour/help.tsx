@@ -11,6 +11,8 @@ import type { Tour } from './types';
 
 /** „?“ in the top bar: the tours for the page you are on, „Weitermachen“ and the way to the academy. */
 export function HelpButton() {
+  const t = useT('tourplayer');
+  const tourText = useT('tourcopy');
   const session = useSession();
   const route = useRoute();
   const academy = useAcademy();
@@ -45,14 +47,14 @@ export function HelpButton() {
 
   return (
     <div className="help-wrap" ref={ref}>
-      <button className="btn secondary small help-btn" data-tour="help" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Hilfe und Touren" title="Hilfe: geführte Tour für diese Seite">
+      <button className="btn secondary small help-btn" data-tour="help" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={t('Hilfe und Touren')} title={t('Hilfe: geführte Tour für diese Seite')}>
         <Icon name="help" size={16} />
       </button>
       {open && (
-        <div className="help-pop" role="dialog" aria-label="Hilfe">
+        <div className="help-pop" role="dialog" aria-label={t('Hilfe')}>
           <div className="help-head">
-            <strong>Hilfe zu dieser Seite</strong>
-            <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Schließen">
+            <strong>{t('Hilfe zu dieser Seite')}</strong>
+            <button className="icon-btn" onClick={() => setOpen(false)} aria-label={t("Schließen")}>
               ✕
             </button>
           </div>
@@ -60,8 +62,8 @@ export function HelpButton() {
             <button className="help-row resume" onClick={() => begin(active, academy!.active!.step)}>
               <Icon name="play" size={15} />
               <span className="grow">
-                Weitermachen: {active.title}
-                <small>Schritt {academy!.active!.step + 1}</small>
+                {t('Weitermachen:')} {tourText(active.title)}
+                <small>{t('Schritt')} {academy!.active!.step + 1}</small>
               </span>
             </button>
           )}
@@ -69,20 +71,20 @@ export function HelpButton() {
             <button className="help-row" onClick={() => begin(first, resumeStep(first))} data-tour="help-first-tour">
               <Icon name="academy" size={15} />
               <span className="grow">
-                Lernen: In 10 Minuten startklar
-                <small>Geführte Tour „{first.title}“ · ca. {first.minutes} Min.</small>
+                {t('Lernen: In 10 Minuten startklar')}
+                <small>{t('Geführte Tour „')}{tourText(first.title)}{t('“ · ca.')} {first.minutes} {t('Min.')}</small>
               </span>
               <Icon name="play" size={14} className="ico muted" />
             </button>
           )}
           {tours.length ? (
-            tours.map((t) => (
-              <button key={t.id} className="help-row" onClick={() => begin(t, resumeStep(t))}>
-                <Icon name={t.icon} size={15} />
+            tours.map((tour) => (
+              <button key={tour.id} className="help-row" onClick={() => begin(tour, resumeStep(tour))}>
+                <Icon name={tour.icon} size={15} />
                 <span className="grow">
-                  {t.title}
+                  {tourText(tour.title)}
                   <small>
-                    {t.steps.length} Schritte · ca. {t.minutes} Min.{progress[t.id]?.done ? ' · ✓ erledigt' : resumeStep(t) ? ' · angefangen' : ''}
+                    {tour.steps.length} {t('Schritte · ca.')} {tour.minutes} {t('Min.')}{progress[tour.id]?.done ? t(' · ✓ erledigt') : resumeStep(tour) ? t(' · angefangen') : ''}
                   </small>
                 </span>
                 <Icon name="play" size={14} className="ico muted" />
@@ -90,16 +92,16 @@ export function HelpButton() {
             ))
           ) : (
             <p className="muted small" style={{ margin: '6px 10px' }}>
-              Für diese Seite gibt es keine eigene Tour – in der Akademie findest du alle.
+              {t('Für diese Seite gibt es keine eigene Tour – in der Akademie findest du alle.')}
             </p>
           )}
           {journey.next && (
             <button className="help-row" onClick={() => begin(journey.next!, resumeStep(journey.next!))}>
               <Icon name="trophy" size={15} />
               <span className="grow">
-                Gesamt-Guide „Firma übernehmen“
+                {t('Gesamt-Guide „Firma übernehmen“')}
                 <small>
-                  {journey.done}/{journey.total} Kapitel · weiter mit {journey.next.title}
+                  {journey.done}/{journey.total} {t('Kapitel · weiter mit')} {tourText(journey.next.title)}
                 </small>
               </span>
             </button>
@@ -113,7 +115,7 @@ export function HelpButton() {
               navigate('academy');
             }}
           >
-            Alle Touren in der Akademie →
+            {t('Alle Touren in der Akademie →')}
           </a>
         </div>
       )}

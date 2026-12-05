@@ -26,6 +26,7 @@ export const LOCALES = {
 } as const;
 export type Locale = keyof typeof LOCALES;
 export const SOURCE_LOCALE = 'de' satisfies Locale;
+export const DEFAULT_LOCALE = 'en' satisfies Locale;
 
 /**
  * Namespaces: the texts of a group of files (paths relative to web/src). `complete: true` means every text in those files
@@ -36,7 +37,7 @@ export const SOURCE_LOCALE = 'de' satisfies Locale;
 export const NAMESPACES = {
   // + the "Aufs Canvas" button of record pages and editors (contact, company, deal pipeline, ticket, workflow), the
   // opened/clicked note of e-mails (contact timeline, inbox, campaigns) and the sortable tiles (sortable/Sortable.tsx)
-  core: { complete: true, files: ['ui.tsx', 'api.ts', 'boot.tsx', 'lazy.tsx', 'i18n/LanguageMenu.tsx', 'canvas/pin.tsx', 'pages/MailEngagement.tsx', 'QrCode.tsx', 'qr.ts', 'charts/core.tsx', 'charts/BarChart.tsx', 'charts/LineChart.tsx', 'charts/Shapes.tsx', 'charts/ReportView.tsx', 'referrals.tsx', 'pages/ContentKit.tsx', 'sortable/Sortable.tsx'] },
+  core: { complete: true, files: ['ui.tsx', 'api.ts', 'boot.tsx', 'lazy.tsx', 'i18n/LanguageMenu.tsx', 'canvas/pin.tsx', 'pages/MailEngagement.tsx', 'QrCode.tsx', 'qr.ts', 'charts/core.tsx', 'charts/BarChart.tsx', 'charts/LineChart.tsx', 'charts/Shapes.tsx', 'charts/ReportView.tsx', 'referrals.tsx', 'pages/ContentKit.tsx', 'sortable/Sortable.tsx', 'tour/learn.tsx#LABELS,LearnLink'] },
   errors: { complete: false, server: true, files: [] },
   shell: {
     complete: true,
@@ -60,7 +61,7 @@ export const NAMESPACES = {
     // Mein Konto's panels from other files (sign-in methods, push, app devices, iPhone app, calendar connections)
     files: ['pages/Settings.tsx', 'pages/SignInMethods.tsx', 'pages/PushSettings.tsx', 'ios/push-flow.ts', 'pages/MobileApp.tsx#AppDevices', 'ios/IosAppCard.tsx', 'ios/install.ts', 'pages/OAuthConnect.tsx#CalendarConnections,ConnectionCard'],
   },
-  invoices: { complete: true, files: ['pages/Payments.tsx', 'pages/InvoiceLegal.tsx#StateBadge', 'pages/Stripe.tsx#StripeStatusBadge,StripePaidBadge'] },
+  invoices: { complete: true, files: ['pages/Payments.tsx', 'pages/InvoiceSettings.tsx', 'pages/InvoiceLegal.tsx', 'pages/Stripe.tsx#StripeStatusBadge,StripePaidBadge'] },
   // Live-Zusammenarbeit überall (top bar, sidebar avatars, banners, the Canvas header's people)
   presence: { complete: true, files: ['presence/Presence.tsx', 'presence/canvas.tsx'] },
   // phase 2 – automations: list, editor (builder, trigger and step settings, action picker, conditions), runs, test run, versions, import, AI builder
@@ -133,6 +134,26 @@ export const NAMESPACES = {
   reviewsources: { complete: true, files: ['pages/ReviewSources.tsx'] },
   // social comments in the inbox (reply, hide, AI suggestion) and which platforms are read
   socialcomments: { complete: true, files: ['pages/SocialComments.tsx'] },
+  projects: { complete: true, files: ['pages/Project.tsx'] },
+  integrations: { complete: true, files: ['pages/Integrations.tsx', 'pages/SupabaseMirror.tsx', 'pages/OAuthConnect.tsx#OAuthApps', 'pages/Mailboxes.tsx#MailboxAgencyCard', 'pages/TodoistSync.tsx#TodoistSync', 'pages/Nango.tsx#NangoAgencySetup', 'pages/Composio.tsx#ComposioAgencySetup', 'pages/CogneeAgency.tsx#CogneeAgencySetup', 'pages/VideoStudio.tsx#OpenShortsSetup'] },
+  assistant: { complete: true, files: ['pages/AiAssistant.tsx'] },
+  agentconfig: { complete: true, files: ['agent/AgentsPage.tsx', 'agent/AgentEditor.tsx'] },
+  tourplayer: { complete: true, files: ['tour/engine.tsx#StepView', 'tour/help.tsx#HelpButton', 'tour/catalog.ts#composeSteps'] },
+  agentmetadata: { complete: false, server: true, files: [] },
+  saasadmin: { complete: true, files: ['pages/Saas.tsx', 'pages/SaasBilling.tsx', 'pages/SubscriptionSettings.tsx'] },
+  cloudconsole: { complete: true, files: ['pages/CloudConsole.tsx', 'pages/CloudSettings.tsx'] },
+  mcpservers: { complete: true, files: ['pages/McpServers.tsx'] },
+  loginsettings: { complete: true, files: ['pages/LoginSettings.tsx'] },
+  partnerlinks: { complete: true, files: ['pages/PartnerLinks.tsx'] },
+  appearance: { complete: true, files: ['theme/BrandingLook.tsx#BrandingLook', 'theme/Profiles.tsx'] },
+  handover: { complete: true, files: ['tour/handover.tsx'] },
+  agencyplatform: { complete: true, files: ['pages/AgencyPlatform.tsx'] },
+  invoicediagnostics: { complete: false, files: [] },
+  tourcopy: { complete: false, files: [] },
+  agency: { complete: true, files: ['pages/Agency.tsx', 'pages/PermissionPicker.tsx', 'theme/BrandingLook.tsx#SLOTS,LogoSet,LogoPreview'] },
+  aisubs: { complete: true, files: ['pages/AiSubscriptions.tsx'] },
+  aiconn: { complete: true, files: ['pages/AiConnections.tsx', 'pages/AiEffort.tsx', 'pages/AiGallery.tsx', 'pages/ai-gallery-filter.ts#FILTERS'] },
+  aiprov: { complete: true, files: ['pages/AiProvider.tsx'] },
   aistudio: { complete: true, files: ['pages/AiStudio.tsx', 'pages/AiStudioPublish.tsx'] },
   // several Facebook pages / Instagram accounts under Einstellungen → Kanäle
   metapages: { complete: true, files: ['pages/MetaPages.tsx'] },
@@ -220,6 +241,26 @@ export const CATALOGS: { [L in Exclude<Locale, typeof SOURCE_LOCALE>]: Partial<R
     templates: () => import('./en/templates'),
     reviewsources: () => import('./en/reviewsources'),
     socialcomments: () => import('./en/socialcomments'),
+    projects: () => import('./en/projects'),
+    integrations: () => import('./en/integrations'),
+    assistant: () => import('./en/assistant'),
+    agentconfig: () => import('./en/agentconfig'),
+    tourplayer: () => import('./en/tourplayer'),
+    agentmetadata: () => import('./en/agentmetadata'),
+    saasadmin: () => import('./en/saasadmin'),
+    cloudconsole: () => import('./en/cloudconsole'),
+    mcpservers: () => import('./en/mcpservers'),
+    loginsettings: () => import('./en/loginsettings'),
+    partnerlinks: () => import('./en/partnerlinks'),
+    appearance: () => import('./en/appearance'),
+    handover: () => import('./en/handover'),
+    agencyplatform: () => import('./en/agencyplatform'),
+    invoicediagnostics: () => import('./en/invoicediagnostics'),
+    tourcopy: () => import('./en/tourcopy'),
+    agency: () => import('./en/agency'),
+    aisubs: () => import('./en/aisubs'),
+    aiconn: () => import('./en/aiconn'),
+    aiprov: () => import('./en/aiprov'),
     aistudio: () => import('./en/aistudio'),
     metapages: () => import('./en/metapages'),
     voiceout: () => import('./en/voiceout'),

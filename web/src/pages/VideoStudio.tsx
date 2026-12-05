@@ -1,3 +1,4 @@
+import { useT } from '../i18n';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ApiError, ago, api, currentLocation } from '../api';
 import { Icon, type IconName } from '../icons';
@@ -1019,6 +1020,7 @@ function UgcTask({ t, studio, reload }: { t: any; studio: Studio; reload: () => 
 // --- agency: connection card ----------------------------------------------------------------------------
 
 export function OpenShortsSetup() {
+  const t = useT('integrations');
   const s = useLoad(() => api.get<any>('/api/agency/video-studio'), []);
   const [url, setUrl] = useState<string | null>(null);
   const [key, setKey] = useState('');
@@ -1042,7 +1044,7 @@ export function OpenShortsSetup() {
           ...(maxActive !== null ? { max_active: Number(maxActive) } : {}),
           ...extra,
         }),
-      'Gespeichert',
+      t('Gespeichert'),
     );
     setBusy(false);
     if (r) {
@@ -1055,80 +1057,80 @@ export function OpenShortsSetup() {
   };
   const test = async () => {
     setBusy(true);
-    const r = await act(() => api.post('/api/agency/video-studio/test'), 'Verbindung steht');
+    const r = await act(() => api.post('/api/agency/video-studio/test'), t('Verbindung steht'));
     setBusy(false);
     void r;
     s.reload();
   };
   const i = v.info;
   const FEATURE_LABELS: [string, string][] = [
-    ['uploads', 'Datei-Uploads'],
-    ['youtube_studio', 'YouTube-Studio'],
-    ['thumbnails', 'Thumbnails'],
-    ['ai_shorts', 'KI-Shorts'],
-    ['translate', 'Vertonung'],
-    ['subtitles', 'Untertitel-Stile'],
-    ['rerender', 'Bildausschnitt'],
+    ['uploads', t('Datei-Uploads')],
+    ['youtube_studio', t('YouTube-Studio')],
+    ['thumbnails', t('Thumbnails')],
+    ['ai_shorts', t('KI-Shorts')],
+    ['translate', t('Vertonung')],
+    ['subtitles', t('Untertitel-Stile')],
+    ['rerender', t('Bildausschnitt')],
   ];
   const clear = (field: string) => save({ [field]: null });
   return (
     <div className="card vs-setup" data-tour="integrations-openshorts">
       <h2>
-        <Icon name="studio" /> OpenShorts (Video-Studio)
+        <Icon name="studio" /> {t('OpenShorts (Video-Studio)')}
       </h2>
-      <p className="muted small">Schneidet aus langen Videos Shorts mit Untertiteln. Selbst gehostet neben HyperLevel (Vorlage: deploy/openshorts/docker-compose.yml) oder die gehostete API von openshorts.app.</p>
-      <Field label="Adresse" hint="Selbst gehostet: das Backend im Docker-Netz, z. B. http://openshorts:8000 · gehostet: https://api.openshorts.app">
+      <p className="muted small">{t('Schneidet aus langen Videos Shorts mit Untertiteln. Selbst gehostet neben HyperLevel (Vorlage: deploy/openshorts/docker-compose.yml) oder die gehostete API von openshorts.app.')}</p>
+      <Field label={t('Adresse')} hint={t('Selbst gehostet: das Backend im Docker-Netz, z. B. http://openshorts:8000 · gehostet: https://api.openshorts.app')}>
         <Input value={url ?? v.url} onChange={setUrl} placeholder="http://openshorts:8000" />
       </Field>
-      <Field label="API-Schlüssel (nur openshorts.app)" hint="openshorts.app → Konto → API keys (osk_…). Selbst gehostet bleibt das leer – dann das Backend nicht öffentlich erreichbar machen.">
+      <Field label={t('API-Schlüssel (nur openshorts.app)')} hint={t('openshorts.app → Konto → API keys (osk_…). Selbst gehostet bleibt das leer – dann das Backend nicht öffentlich erreichbar machen.')}>
         <div className="vs-inline">
-          <Input type="password" value={key} onChange={setKey} placeholder={v.key_set ? `•••••••• ${v.key_hint} (gespeichert)` : ''} autoComplete="off" />
+          <Input type="password" value={key} onChange={setKey} placeholder={v.key_set ? t('•••••••• {v0} (gespeichert)', { v0: v.key_hint }) : ''} autoComplete="off" />
           {v.key_set && v.key_hint !== 'Umgebung' && (
             <button className="btn small ghost" onClick={() => clear('api_key')}>
-              Entfernen
+              {t("Entfernen")}
             </button>
           )}
         </div>
       </Field>
       <details className="vs-details">
-        <summary>Eigene Schlüssel für Vertonung und KI-Shorts (optional)</summary>
-        <p className="muted small">Gemini (bzw. LLM_BASE_URL) steht in der Umgebung von OpenShorts selbst. ElevenLabs und fal.ai nimmt OpenShorts nur pro Anfrage an – HyperLevel schickt sie verschlüsselt gespeichert mit. <SignupLink id="gemini" label="Gemini-Konto anlegen" /></p>
-        <Field label="ElevenLabs-Schlüssel" hint={<>KI-Vertonung in andere Sprachen und Stimmen für KI-Shorts <SignupLink id="elevenlabs" /></>}>
+        <summary>{t('Eigene Schlüssel für Vertonung und KI-Shorts (optional)')}</summary>
+        <p className="muted small">{t('Gemini (bzw. LLM_BASE_URL) steht in der Umgebung von OpenShorts selbst. ElevenLabs und fal.ai nimmt OpenShorts nur pro Anfrage an – HyperLevel schickt sie verschlüsselt gespeichert mit.')} <SignupLink id="gemini" label={t('Gemini-Konto anlegen')} /></p>
+        <Field label={t('ElevenLabs-Schlüssel')} hint={<>{t('KI-Vertonung in andere Sprachen und Stimmen für KI-Shorts')} <SignupLink id="elevenlabs" /></>}>
           <div className="vs-inline">
-            <Input type="password" value={eleven} onChange={setEleven} placeholder={v.elevenlabs_set ? `•••••••• ${v.elevenlabs_hint} (gespeichert)` : ''} autoComplete="off" />
+            <Input type="password" value={eleven} onChange={setEleven} placeholder={v.elevenlabs_set ? t('•••••••• {v0} (gespeichert)', { v0: v.elevenlabs_hint }) : ''} autoComplete="off" />
             {v.elevenlabs_set && (
               <button className="btn small ghost" onClick={() => clear('elevenlabs_key')}>
-                Entfernen
+                {t("Entfernen")}
               </button>
             )}
           </div>
         </Field>
-        <Field label="fal.ai-Schlüssel" hint={<>KI-Darsteller, Lippensynchron-Video und B-Roll für KI-Shorts <SignupLink id="fal" /></>}>
+        <Field label={t('fal.ai-Schlüssel')} hint={<>{t('KI-Darsteller, Lippensynchron-Video und B-Roll für KI-Shorts')} <SignupLink id="fal" /></>}>
           <div className="vs-inline">
-            <Input type="password" value={fal} onChange={setFal} placeholder={v.fal_set ? `•••••••• ${v.fal_hint} (gespeichert)` : ''} autoComplete="off" />
+            <Input type="password" value={fal} onChange={setFal} placeholder={v.fal_set ? t('•••••••• {v0} (gespeichert)', { v0: v.fal_hint }) : ''} autoComplete="off" />
             {v.fal_set && (
               <button className="btn small ghost" onClick={() => clear('fal_key')}>
-                Entfernen
+                {t("Entfernen")}
               </button>
             )}
           </div>
         </Field>
       </details>
       <div className="grid2">
-        <Field label="Max. Dateigröße (MB)" hint="OpenShorts nimmt bis 2048 MB">
+        <Field label={t('Max. Dateigröße (MB)')} hint={t('OpenShorts nimmt bis 2048 MB')}>
           <Input type="number" min={10} max={2048} value={maxMb ?? v.max_upload_mb} onChange={setMaxMb} />
         </Field>
-        <Field label="Laufende Jobs je Sub-Account">
+        <Field label={t('Laufende Jobs je Sub-Account')}>
           <Input type="number" min={1} max={20} value={maxActive ?? v.max_active} onChange={setMaxActive} />
         </Field>
       </div>
       <div className="vs-inline">
         <button className="btn" disabled={busy} onClick={() => save()}>
-          Speichern & testen
+          {t('Speichern & testen')}
         </button>
         {v.configured && (
           <button className="btn secondary" disabled={busy} onClick={test}>
-            Verbindung testen
+            {t('Verbindung testen')}
           </button>
         )}
       </div>
@@ -1136,28 +1138,28 @@ export function OpenShortsSetup() {
         <div className="vs-status">
           {v.error ? (
             <p>
-              <Badge tone="red">Fehler</Badge> <span className="small">{v.error}</span>
+              <Badge tone="red">{t('Fehler')}</Badge> <span className="small">{v.error}</span>
             </p>
           ) : i ? (
             <>
               <p>
-                <Badge tone="green">verbunden</Badge> <span className="small">{i.mode === 'hosted' ? `openshorts.app${i.plan ? ` · Tarif ${i.plan}` : ''}${i.minutes_remaining !== null && i.minutes_remaining !== undefined ? ` · ${i.minutes_remaining} Minuten übrig` : ''}` : `Selbst gehostet${i.local_llm ? ` · eigenes LLM ${i.local_llm}` : ''}`}</span>
+                <Badge tone="green">{t('verbunden')}</Badge> <span className="small">{i.mode === 'hosted' ? `openshorts.app${i.plan ? t(' · Tarif {v0}', { v0: i.plan }) : ''}${i.minutes_remaining !== null && i.minutes_remaining !== undefined ? t(' · {v0} Minuten übrig', { v0: i.minutes_remaining }) : ''}` : t('Selbst gehostet{v0}', { v0: i.local_llm ? t(' · eigenes LLM {v0}', { v0: i.local_llm }) : '' })}</span>
               </p>
               <div className="vs-feats">
                 {FEATURE_LABELS.map(([k, l]) => (
                   <span key={k} className={i.features?.[k] ? 'on' : ''}>
-                    {i.features?.[k] ? '✓' : '–'} {l}
+                    {i.features?.[k] ? '✓' : '–'} {t(l)}
                   </span>
                 ))}
               </div>
               <p className="muted small">
-                {v.webhooks ? 'Fertig-Meldungen kommen per signiertem Webhook; zusätzlich fragt HyperLevel regelmäßig nach.' : `HyperLevel ist unter ${v.base_url} nicht öffentlich erreichbar – Status kommt per Abfrage (alle 20 s), Postiz kann Clips erst mit https-Adresse abholen.`}
-                {i.retention_hours ? ` OpenShorts hebt Jobs ${hours(i.retention_hours)} auf (JOB_RETENTION_SECONDS).` : ''}
-                {!i.youtube_urls ? ' YouTube-Links sind in dieser Instanz abgeschaltet.' : ''}
+                {v.webhooks ? t('Fertig-Meldungen kommen per signiertem Webhook; zusätzlich fragt HyperLevel regelmäßig nach.') : t('HyperLevel ist unter {v0} nicht öffentlich erreichbar – Status kommt per Abfrage (alle 20 s), Postiz kann Clips erst mit https-Adresse abholen.', { v0: v.base_url })}
+                {i.retention_hours ? t(' OpenShorts hebt Jobs {v0} auf (JOB_RETENTION_SECONDS).', { v0: hours(i.retention_hours) }) : ''}
+                {!i.youtube_urls ? t(' YouTube-Links sind in dieser Instanz abgeschaltet.') : ''}
               </p>
             </>
           ) : (
-            <p className="muted small">Noch nicht getestet.</p>
+            <p className="muted small">{t('Noch nicht getestet.')}</p>
           )}
         </div>
       )}

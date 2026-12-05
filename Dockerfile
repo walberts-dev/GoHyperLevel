@@ -20,8 +20,20 @@ RUN npm run build \
  && node scripts/check-licenses.mjs --texts dist-web/THIRD_PARTY_LICENSES.txt \
  && npm prune --omit=dev --no-audit --no-fund \
  && rm -rf node_modules/.cache
+# Assemble the application separately from the build tools and sources.
+RUN mkdir /runtime-app \
+ && cp -a package.json node_modules dist-server dist-web docs README.md README.de.md LICENSE NOTICE CHANGELOG.md bridge /runtime-app/ \
+ && cp scripts/docker-start.mjs /runtime-app/
 
-FROM node:${NODE_VERSION}-alpine AS runtime
+FROM node:${NODE_VERSION}-alpine AS runtime-base
+# The server and its operational CLIs run directly on Node. Keep build tooling out of
+# the delivered filesystem and image layers, including npm's transitive dependencies.
+RUN rm -rf /usr/local/lib/node_modules /opt/yarn* \
+ && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg \
+ && mkdir -p /data && chown node:node /data
+
+FROM scratch AS runtime
+COPY --from=runtime-base / /
 LABEL org.opencontainers.image.title="HyperLevel" \
       org.opencontainers.image.description="The open-source, self-hosted alternative to GoHighLevel and HubSpot" \
       org.opencontainers.image.licenses="AGPL-3.0-only" \
@@ -34,20 +46,11 @@ WORKDIR /app
 # The app runs as the image's unprivileged "node" user (uid 1000). docker-start.mjs starts as root only to
 # hand /data to that user (volumes and platform disks are often root-owned) and then drops privileges
 # before the server loads; `docker run --user 1000:1000` skips that step entirely.
-RUN mkdir -p /data && chown node:node /data
-COPY --from=build /app/package.json ./
-COPY --from=build /app/node_modules ./node_modules
-COPY --from=build /app/dist-server ./dist-server
-COPY --from=build /app/dist-web ./dist-web
-# Guides for the in-app academy, plus the license files.
-COPY --from=build /app/docs ./docs
-COPY --from=build /app/README.md /app/README.de.md /app/LICENSE /app/NOTICE /app/CHANGELOG.md ./
-COPY --from=build /app/scripts/docker-start.mjs ./docker-start.mjs
-# Local bridge for the AI agent (downloaded from /api/agent/bridge/script)
-COPY --from=build /app/bridge ./bridge
+COPY --from=build /runtime-app/ ./
 VOLUME /data
 EXPOSE 4700
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
   CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||4700)+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 STOPSIGNAL SIGTERM
+ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["node", "--no-warnings", "docker-start.mjs"]

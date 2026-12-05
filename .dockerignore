@@ -17,6 +17,7 @@ android
 integrations
 deploy
 docs/assets
+docs/releases/evidence
 tests
 coverage
 .vscode

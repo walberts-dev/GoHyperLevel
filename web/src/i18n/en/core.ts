@@ -209,4 +209,9 @@ export default {
   'Verschoben auf Position {n} von {total}': 'Moved to position {n} of {total}',
   'Pfeiltasten wechseln die Kachel, Alt+Umschalt+Pfeiltasten verschieben sie.': 'Arrow keys switch tiles, Alt+Shift+arrow keys move this one.',
   'Reihenfolge zurücksetzen': 'Reset order',
+  'Tour starten': 'Start tour',
+  Lernen: 'Learn',
+  'Geführte Tour starten': 'Start guided tour',
+  'Academy starten': 'Open Academy',
+  'Geführte Tour zu diesem Bereich – direkt in der echten Oberfläche': 'Take a guided tour of this area in the app',
 } satisfies Catalog;

@@ -15,11 +15,11 @@ import { bad } from '../core/http.js';
 
 export const UI_LOCALES = ['de', 'en'] as const;
 export type UiLocale = (typeof UI_LOCALES)[number];
-const DEFAULT: UiLocale = 'de';
+export const DEFAULT_UI_LOCALE: UiLocale = 'en';
 const isUiLocale = (v: unknown): v is UiLocale => typeof v === 'string' && (UI_LOCALES as readonly string[]).includes(v);
 
-/** `en-US,en;q=0.9,de;q=0.8` → the supported language with the highest weight (ties: order of the header); German when none. */
-export function pickLocale(header: string | string[] | undefined): UiLocale {
+/** `en-US,en;q=0.9,de;q=0.8` → the supported language with the highest weight (ties: order of the header); English when none. */
+export function pickLocale(header: string | string[] | undefined, fallback: UiLocale = DEFAULT_UI_LOCALE): UiLocale {
   const raw = (Array.isArray(header) ? header.join(',') : (header ?? '')).slice(0, 1000);
   const ranked = raw
     .split(',')
@@ -31,7 +31,7 @@ export function pickLocale(header: string | string[] | undefined): UiLocale {
     .filter((x) => x.base && x.q > 0)
     .sort((a, b) => b.q - a.q || a.i - b.i);
   const hit = ranked.find((x) => isUiLocale(x.base));
-  return hit ? (hit.base as UiLocale) : DEFAULT;
+  return hit ? (hit.base as UiLocale) : fallback;
 }
 
 export const languageModule: Module = {

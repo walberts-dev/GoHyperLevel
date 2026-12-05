@@ -1,0 +1,234 @@
+name: NeoWorx Alpine security verification
+
+on:
+  workflow_call:
+    inputs:
+      handoff_run_id:
+        required: true
+        type: string
+      resources_confirmed:
+        required: true
+        type: boolean
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: neoworx-alpine-review
+    steps:
+      - name: Verify manual branch and runner resources
+        env:
+          CONFIRMED: ${{ inputs.resources_confirmed }}
+          HANDOFF_RUN: ${{ inputs.handoff_run_id }}
+          CALLER_WORKFLOW: ${{ github.workflow_ref }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ||
+                "$CALLER_WORKFLOW" != 'walberts-dev/GoHyperLevel/.github/workflows/ci.yml@refs/heads/neoworx/english-localisation' ||
+                "$CONFIRMED" != true || ! "$HANDOFF_RUN" =~ ^[1-9][0-9]{0,18}$ ]]; then
+            echo '::error::Use the manual CI dispatch on the localisation branch with a confirmed handoff run ID and runner resources.'
+            exit 1
+          fi
+          if [[ "$RUNNER_OS" != Linux || "$RUNNER_ARCH" != X64 || "$(nproc)" -lt 2 ]] ||
+             ! awk '/^MemTotal:/ { exit !($2 >= 6*1024*1024) }' /proc/meminfo; then
+            echo '::error::An Ubuntu x64 runner with at least two CPUs and 6 GiB RAM is required.'
+            exit 1
+          fi
+          docker_root=$(docker info --format '{{.DockerRootDir}}')
+          for location in "$RUNNER_TEMP" "$docker_root"; do
+            if ! df -Pk "$location" | awk 'NR == 2 { exit !($4 >= 12*1024*1024) }'; then
+              echo '::error::The runner and Docker filesystems each need 12 GiB free. No release checks were run.'
+              exit 1
+            fi
+          done
+          if ! docker image save --help | grep -F -- '--platform' >/dev/null ||
+             ! docker buildx ls --format '{{if eq .Name "default"}}{{.Driver}}{{end}}' | grep -Fx docker >/dev/null; then
+            echo '::error::Docker platform-aware export and the default docker Buildx driver are required.'
+            exit 1
+          fi
+          driver=$(command -v chromedriver || true)
+          if [[ -z "$driver" && -n "${CHROMEWEBDRIVER:-}" ]]; then
+            driver="$CHROMEWEBDRIVER/chromedriver"
+          fi
+          if [[ ! -x "$driver" ]] || ! command -v google-chrome >/dev/null; then
+            echo '::error::The runner needs Google Chrome and ChromeDriver.'
+            exit 1
+          fi
+          chrome=$(google-chrome --version | sed -E 's/^[^0-9]*([0-9]+).*$/\1/')
+          driver_version=$("$driver" --version | sed -E 's/^[^0-9]*([0-9]+).*$/\1/')
+          if [[ ! "$chrome" =~ ^[0-9]+$ || "$chrome" != "$driver_version" ]]; then
+            echo '::error::The browser check requires matching installed Chrome and ChromeDriver versions.'
+            exit 1
+          fi
+          RELEASE_WORK="$RUNNER_TEMP/neoworx-alpine"
+          printf 'NEOWORX_CHROMEDRIVER=%s\nRELEASE_WORK=%s\n' "$driver" "$RELEASE_WORK" >> "$GITHUB_ENV"
+          umask 077
+          mkdir -p "$RELEASE_WORK/evidence"
+          {
+            printf 'Workflow commit %s\n' "$GITHUB_SHA"
+            printf 'Runner image %s %s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
+            nproc
+            grep '^MemTotal:' /proc/meminfo
+            df -Pk "$RUNNER_TEMP" "$docker_root"
+            google-chrome --version
+            "$driver" --version
+          } > "$RELEASE_WORK/evidence/runner.txt"
+
+      - name: Prepare evidence encryption
+        id: encryption
+        env:
+          AGE_RECIPIENT: ${{ vars.NEOWORX_EVIDENCE_AGE_RECIPIENT }}
+        run: |
+          if [[ ! "$AGE_RECIPIENT" =~ ^age1[0-9a-z]{58}$ ]]; then
+            echo '::error::Configure the review environment with the approved age public recipient.'
+            exit 1
+          fi
+          if ! command -v age >/dev/null; then
+            sudo apt-get update -q > "$RELEASE_WORK/evidence/age-install.log" 2>&1
+            sudo apt-get install -qy --no-install-recommends age >> "$RELEASE_WORK/evidence/age-install.log" 2>&1
+          fi
+          age -r "$AGE_RECIPIENT" -o "$RELEASE_WORK/age-probe.age" </dev/null
+
+      - name: Check the official Alpine stable index and pinned packages over HTTPS
+        run: |
+          repository=https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64
+          files=(APKINDEX.tar.gz busybox-1.37.0-r32.apk busybox-binsh-1.37.0-r32.apk
+            ssl_client-1.37.0-r32.apk libcrypto3-3.5.10-r0.apk libssl3-3.5.10-r0.apk)
+          for file in "${files[@]}"; do
+            if ! code=$(curl --silent --show-error --fail --head --proto '=https' --tlsv1.2 \
+              --retry 2 --connect-timeout 10 --max-time 30 --output /dev/null --write-out '%{http_code}' \
+              "$repository/$file" 2>> "$RELEASE_WORK/evidence/alpine-https.log") || [[ "$code" != 200 ]]; then
+              printf '%s HTTP %s\n' "$file" "${code:-unknown}" >> "$RELEASE_WORK/evidence/alpine-https.log"
+              echo "::error::The official Alpine v3.24 repository could not supply $file."
+              exit 1
+            fi
+            printf '%s HTTP %s\n' "$file" "$code" >> "$RELEASE_WORK/evidence/alpine-https.log"
+          done
+
+      - name: Verify the authorised private handoff is available
+        id: handoff
+        env:
+          GH_TOKEN: ${{ secrets.NEOWORX_HANDOFF_READ_TOKEN }}
+          HANDOFF_REPOSITORY: ${{ vars.NEOWORX_HANDOFF_REPOSITORY }}
+          HANDOFF_RUN: ${{ inputs.handoff_run_id }}
+        run: |
+          if [[ -z "$GH_TOKEN" || ! "$HANDOFF_REPOSITORY" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
+            echo '::error::The approved private handoff repository or its read-only token is missing.'
+            exit 1
+          fi
+          if ! metadata=$({
+            gh api "repos/$HANDOFF_REPOSITORY" | jq -e '.visibility == "private"' >/dev/null &&
+            gh api "repos/$HANDOFF_REPOSITORY/actions/runs/$HANDOFF_RUN" |
+              jq -e '.status == "completed" and .conclusion == "success"' >/dev/null &&
+            gh api "repos/$HANDOFF_REPOSITORY/actions/runs/$HANDOFF_RUN/artifacts?name=neoworx-verified-image-inputs" |
+              jq -ce 'select(.total_count == 1 and (.artifacts | length == 1)) | .artifacts[0] |
+                       select(.name == "neoworx-verified-image-inputs" and .expired == false and
+                              .size_in_bytes > 0 and .size_in_bytes <= 1073741824 and (.id | type == "number")) |
+                       {id, name, size_in_bytes, digest}'
+          } 2> "$RELEASE_WORK/evidence/handoff-errors.log"); then
+            echo '::error::The authorised private run or its single unexpired image input artifact is unavailable.'
+            exit 1
+          fi
+          printf 'artifact_id=%s\n' "$(jq -r '.id' <<< "$metadata")" >> "$GITHUB_OUTPUT"
+          jq --arg repo "$HANDOFF_REPOSITORY" --arg run "$HANDOFF_RUN" '. + {repository:$repo, run_id:$run}' \
+            <<< "$metadata" > "$RELEASE_WORK/evidence/handoff.json"
+
+      - name: Download the exact private handoff
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          github-token: ${{ secrets.NEOWORX_HANDOFF_READ_TOKEN }}
+          repository: ${{ vars.NEOWORX_HANDOFF_REPOSITORY }}
+          run-id: ${{ inputs.handoff_run_id }}
+          artifact-ids: ${{ steps.handoff.outputs.artifact_id }}
+          merge-multiple: true
+          path: ${{ env.RELEASE_WORK }}/handoff
+
+      - name: Check out the reviewed release tooling
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Verify the exact image and rollback inputs
+        run: |
+          for file in candidate.docker.tar rollback.docker.tar; do
+            if [[ ! -f "$RELEASE_WORK/handoff/$file" || -L "$RELEASE_WORK/handoff/$file" ]]; then
+              echo "::error::The private handoff is missing its verified $file."
+              exit 1
+            fi
+          done
+          if ! (cd "$RELEASE_WORK/handoff" && sha256sum -c <<'SUMS'
+          ea3be3141fef52532201a442544ac42eee5c1afba240833615eb341072ce0815  candidate.docker.tar
+          52d255d6d4c6ee4a6fbd3e7fad40259e48a189d6e8ae854ffae79b4bfa236761  rollback.docker.tar
+          SUMS
+          ) > "$RELEASE_WORK/evidence/handoff-checksums.log" 2>&1; then
+            echo '::error::The handoff archive checksums did not match the immutable release inputs.'
+            exit 1
+          fi
+          jq -e '.application | select(.source_commit == "e6a7bcadc6b2b33958400e712ddcd041246b02d1")' \
+            docs/releases/neoworx-english-remediated-candidate.json > "$RELEASE_WORK/evidence/application-source.json"
+
+      - name: Apply the signed Alpine packages and export the local image
+        run: |
+          if ! bash docs/releases/build-alpine-candidate.sh "$RELEASE_WORK/handoff/candidate.docker.tar" \
+            "$RELEASE_WORK/build" > "$RELEASE_WORK/evidence/build.log" 2>&1; then
+            echo '::error::Signed Alpine package acquisition, installation or image validation failed. See encrypted evidence.'
+            exit 1
+          fi
+
+      - name: Record OCI identity, generate SBOMs and run the full Trivy gate
+        id: scan
+        run: |
+          if ! bash docs/releases/scan-alpine-candidate.sh "$RELEASE_WORK/build" "$RELEASE_WORK/evidence" \
+            > "$RELEASE_WORK/evidence/scan.log" 2>&1; then
+            echo '::error::Image evidence or zero CRITICAL and HIGH Trivy gate failed. See encrypted evidence.'
+            exit 1
+          fi
+
+      - name: Rehearse isolated application, browser, tenant and rollback checks
+        id: staging
+        run: |
+          if ! python3 docs/releases/stage-alpine-candidate.py "$RELEASE_WORK/build/candidate-id.txt" \
+            "$RELEASE_WORK/handoff/rollback.docker.tar" "$RELEASE_WORK/evidence/staging.json" \
+            > "$RELEASE_WORK/evidence/staging.log" 2>&1; then
+            echo '::error::The isolated staging or recovery check failed. See encrypted evidence.'
+            exit 1
+          fi
+
+      - name: Encrypt the evidence for the approved release reviewers
+        id: seal
+        if: ${{ !cancelled() && steps.encryption.outcome == 'success' }}
+        env:
+          AGE_RECIPIENT: ${{ vars.NEOWORX_EVIDENCE_AGE_RECIPIENT }}
+          SCAN: ${{ steps.scan.outcome }}
+          STAGING: ${{ steps.staging.outcome }}
+        run: |
+          for file in candidate-id.txt candidate-inspect.json base-inspect.json base-payload.sha256 \
+            candidate-payload.sha256 apk-changes.txt apk-fetch-and-verify.log node-runtime.json \
+            build-artifacts.sha256 docker-version.txt buildx-version.txt context/Dockerfile \
+            context/apk/packages.lock context/apk/SHA256SUMS; do
+            if [[ -f "$RELEASE_WORK/build/$file" ]]; then
+              cp "$RELEASE_WORK/build/$file" "$RELEASE_WORK/evidence/"
+            fi
+          done
+          jq -n --arg scan "$SCAN" --arg staging "$STAGING" '{scan:$scan, staging:$staging}' \
+            > "$RELEASE_WORK/evidence/gates.json"
+          set -o pipefail
+          tar -C "$RELEASE_WORK/evidence" -czf - . |
+            age -r "$AGE_RECIPIENT" -o "$RELEASE_WORK/neoworx-alpine-evidence.tar.gz.age"
+
+      - name: Upload only the encrypted review evidence
+        if: ${{ !cancelled() && steps.seal.outcome == 'success' }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: neoworx-alpine-review-evidence
+          path: ${{ env.RELEASE_WORK }}/neoworx-alpine-evidence.tar.gz.age
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

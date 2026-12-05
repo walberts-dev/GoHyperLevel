@@ -1,3 +1,4 @@
+import { trackSqliteChanges } from './sqlite-write-tracker.js';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { startTestApp } from './helpers.js';
 import { seedDemo } from '../server/services/demo-seed.js';
@@ -84,22 +85,7 @@ const call = (name: string, args: unknown, key = agencyKey) => rpc(key, 'tools/c
 const problem = (r: Awaited<ReturnType<typeof rpc>>) =>
   r.status !== 200 ? `HTTP ${r.status}` : r.j.error && ![-32600, -32601, -32602].includes(r.j.error.code) ? `RPC-Code ${r.j.error.code}` : CRASH.test(r.text) ? r.text.slice(0, 200) : '';
 
-/** Tables written since the last reset (temporary triggers on every table). */
-function trackChanges() {
-  const db = t.app.db;
-  db.raw.exec('CREATE TEMP TABLE IF NOT EXISTS _sweep_changes (tbl TEXT)');
-  for (const { name } of db.all<{ name: string }>(`SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'`))
-    for (const ev of ['INSERT', 'UPDATE', 'DELETE'])
-      try {
-        db.raw.exec(`CREATE TEMP TRIGGER IF NOT EXISTS "_sweep_${name}_${ev}" AFTER ${ev} ON main."${name}" BEGIN INSERT INTO _sweep_changes VALUES ('${name}'); END`);
-      } catch {
-        /* virtual tables */
-      }
-  return {
-    reset: () => db.raw.exec('DELETE FROM _sweep_changes'),
-    tables: () => db.all<{ tbl: string }>('SELECT DISTINCT tbl FROM _sweep_changes').map((r) => r.tbl),
-  };
-}
+const trackChanges = () => trackSqliteChanges(t.app.db);
 
 beforeAll(async () => {
   installOutboundGuard();

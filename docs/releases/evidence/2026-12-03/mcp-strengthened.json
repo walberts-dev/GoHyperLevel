@@ -1,0 +1,23 @@
+{
+  "application_source_commit": "fef7348ab829cfa9f54bb24c28ad9cc3cda2a17f",
+  "note": "Post-candidate test instrumentation also detects same-value/net-zero writes through change-counter accounting; original assertions/timeouts retained.",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--maxWorkers=1",
+    "--no-file-parallelism",
+    "tests/mcp-sweep.test.ts",
+    "--reporter=verbose",
+    "--reporter=json",
+    "--outputFile=/workspace/work/release-gate-20261203/mcp-strengthened-bounded.vitest.json"
+  ],
+  "passed": 13,
+  "failed": 0,
+  "skipped": 0,
+  "exit_code": 0,
+  "memory_events_before": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0",
+  "memory_events_after": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0",
+  "raw_log_sha256": "a3bb340b92b5ae1da7078323f1e2d4bc7a0e846508b98bb2f727f8bec0d163fe",
+  "instrumentation_regression_tests_passed": 2
+}

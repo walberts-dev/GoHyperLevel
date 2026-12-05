@@ -1,5 +1,5 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { startTestApp } from './helpers.js';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { pinClock, startTestApp, unpinClock } from './helpers.js';
 
 /**
  * More concurrency, idempotency and retry regressions (continues tests/races.test.ts): the same thing twice or at the same
@@ -215,15 +215,18 @@ describe('a community invite or discount code with a limit is not used more ofte
 // --- date triggers after a server outage ---------------------------------------------------------------------------------------------
 
 describe('birthday and date workflows catch up on days the server was off (up to 3 days back, once per contact, date and year)', () => {
+  beforeEach(() => pinClock('2026-10-30T10:00:00Z'));
+  afterEach(() => {
+    delete t.app.services.wfxNow;
+    unpinClock();
+  });
+
   const runs = (wfId: string) => t.app.db.all<any>('SELECT contact_id, event FROM workflow_runs WHERE workflow_id = ? ORDER BY created_at', wfId).map((r) => ({ contact: r.contact_id, late: JSON.parse(r.event).late_days }));
   const flow = async (trigger: { type: string; config: Record<string, unknown> }) => {
     const wf = (await t.api.post('/api/workflows', { name: `Datum ${Math.random()}`, trigger, steps: [{ type: 'set_variable', rows: [{ name: 'x', value: '1' }] }] })).data;
     expect((await t.api.patch(`/api/workflows/${wf.id}`, { status: 'active' })).status).toBe(200);
     return wf;
   };
-  afterAll(() => {
-    delete t.app.services.wfxNow;
-  });
 
   it('Geburtstag (contact.birthday): a missed day is sent late; older days, a new or a paused workflow are not', async () => {
     const scan = async (iso: string) => {
@@ -247,6 +250,7 @@ describe('birthday and date workflows catch up on days the server was off (up to
     expect(runs(wf.id).map((r) => [r.contact, r.late]).sort()).toEqual([[c2.id, 1], [c8.id, 2], [c9.id, 1]].sort());
     expect(runs(wf.id).some((r) => r.contact === c5.id)).toBe(false);
     // a workflow switched on today does not send what fell due before
+    pinClock('2026-11-10T10:20:00Z');
     const fresh = await flow({ type: 'contact.birthday', config: { time: '09:00' } });
     await scan('2026-11-10T10:30:00Z');
     expect(runs(fresh.id)).toEqual([]);

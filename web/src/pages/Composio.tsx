@@ -1,3 +1,4 @@
+import { useT } from '../i18n';
 import { useEffect, useMemo, useState } from 'react';
 import { api, dt } from '../api';
 import { Icon } from '../icons';
@@ -929,6 +930,7 @@ function AiTest() {
 // --- Agentur → Integrationen → Einrichtung ----------------------------------------------------------------
 
 export function ComposioAgencySetup() {
+  const t = useT('integrations');
   const s = useLoad(() => api.get<Json>('/api/agency/composio'), []);
   const [key, setKey] = useState('');
   const [test, setTest] = useState<Json | null>(null);
@@ -936,35 +938,35 @@ export function ComposioAgencySetup() {
   const v = s.data;
   return (
     <div className="card" style={{ flex: '1 1 340px' }} data-tour="composio-agency">
-      <h2>Composio (250+ Apps) <SignupLink id="composio" /></h2>
+      <h2>{t('Composio (250+ Apps)')} <SignupLink id="composio" /></h2>
       <p className="muted small">
-        Ein Projekt-Schlüssel von <a href="https://composio.dev" target="_blank" rel="noopener">composio.dev</a> für alle Sub-Accounts: Slack, Notion, HubSpot, Shopify, Google Sheets & Co. mit verwalteter Anmeldung. Jeder Sub-Account verbindet seine eigenen Konten; ein Sub-Account kann auch einen eigenen Schlüssel nutzen.
+        {t('Ein Projekt-Schlüssel von')} <a href="https://composio.dev" target="_blank" rel="noopener">composio.dev</a> {t('für alle Sub-Accounts: Slack, Notion, HubSpot, Shopify, Google Sheets & Co. mit verwalteter Anmeldung. Jeder Sub-Account verbindet seine eigenen Konten; ein Sub-Account kann auch einen eigenen Schlüssel nutzen.')}
       </p>
-      <Field label="API-Schlüssel" hint="Composio → Settings → API Keys (Projekt-Schlüssel). Wird verschlüsselt gespeichert.">
-        <Input type="password" value={key} onChange={setKey} autoComplete="off" placeholder={v.key_set ? `•••••••• ${v.key_hint} (${v.source === 'env' ? 'aus der Umgebung' : 'gespeichert'})` : 'ak_…'} />
+      <Field label={t('API-Schlüssel')} hint={t('Composio → Settings → API Keys (Projekt-Schlüssel). Wird verschlüsselt gespeichert.')}>
+        <Input type="password" value={key} onChange={setKey} autoComplete="off" placeholder={v.key_set ? `•••••••• ${v.key_hint} (${v.source === 'env' ? t('aus der Umgebung') : 'gespeichert'})` : 'ak_…'} />
       </Field>
       <div className="row" style={{ gap: 6 }}>
-        <button className="btn" disabled={!key} onClick={async () => (await act(() => api.put('/api/agency/composio', { api_key: key }), 'Gespeichert')) && (setKey(''), s.reload())}>
-          Speichern
+        <button className="btn" disabled={!key} onClick={async () => (await act(() => api.put('/api/agency/composio', { api_key: key }), t('Gespeichert'))) && (setKey(''), s.reload())}>
+          {t("Speichern")}
         </button>
         {v.key_set && (
           <button className="btn secondary" onClick={async () => setTest((await act(() => api.post('/api/agency/composio/test'))) ?? null)}>
-            Verbindung testen
+            {t('Verbindung testen')}
           </button>
         )}
         {v.key_set && v.source !== 'env' && (
-          <button className="btn ghost" onClick={async () => confirmAsk('Composio-Schlüssel der Agentur entfernen? Verbundene Apps der Sub-Accounts funktionieren dann nicht mehr.') && (await act(() => api.del('/api/agency/composio'), 'Entfernt')) && s.reload()}>
-            Entfernen
+          <button className="btn ghost" onClick={async () => confirmAsk(t('Composio-Schlüssel der Agentur entfernen? Verbundene Apps der Sub-Accounts funktionieren dann nicht mehr.')) && (await act(() => api.del('/api/agency/composio'), t('Entfernt'))) && s.reload()}>
+            {t("Entfernen")}
           </button>
         )}
       </div>
       {test && (
         <p className="small">
-          <Badge tone="green">verbunden</Badge> {test.auth_configs} Auth-Konfigurationen{test.webhook ? (test.webhook.exists ? (test.webhook.ours ? ' · Webhook zeigt auf HyperLevel' : ' · Webhook zeigt auf eine andere Adresse') : ' · noch kein Webhook') : ''}
+          <Badge tone="green">{t('verbunden')}</Badge> {test.auth_configs} {t('Auth-Konfigurationen')}{test.webhook ? (test.webhook.exists ? (test.webhook.ours ? t(' · Webhook zeigt auf HyperLevel') : t(' · Webhook zeigt auf eine andere Adresse')) : t(' · noch kein Webhook')) : ''}
         </p>
       )}
       <p className="muted small">
-        {v.connections} verbundene Apps in {v.locations} Sub-Accounts{v.overrides ? ` · ${v.overrides} Sub-Account(s) mit eigenem Schlüssel` : ''}. App-Ereignisse kommen an <code>{v.webhook_url}</code> – HyperLevel richtet den Webhook beim ersten Abo selbst ein.
+        {v.connections} {t('verbundene Apps in')} {v.locations} {t('Sub-Accounts')}{v.overrides ? t(' · {v0} Sub-Account(s) mit eigenem Schlüssel', { v0: v.overrides }) : ''}{t('. App-Ereignisse kommen an')} <code>{v.webhook_url}</code> {t('– HyperLevel richtet den Webhook beim ersten Abo selbst ein.')}
       </p>
     </div>
   );

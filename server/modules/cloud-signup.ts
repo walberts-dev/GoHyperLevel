@@ -1,3 +1,4 @@
+import { DEFAULT_UI_LOCALE } from './language.js';
 import type { Module } from '../core/app.js';
 import { HttpError, redirect, type RawResult } from '../core/http.js';
 import { hashPasswordAsync, id, normalizeEmail, now, sha256, token } from '../core/util.js';
@@ -169,7 +170,7 @@ export const cloudSignupModule: Module = {
         }
         if (!snapped) starterContent(app, loc.id);
         const userId = id();
-        db.insert('users', { id: userId, email: signup.email, name: signup.name || signup.company, password_hash: signup.password_hash || `!unset-${token(12)}`, role: 'member', locations: [loc.id], permissions: ALL_AREAS, created_at: now(), password_set: signup.password_hash ? 1 : 0 });
+        db.insert('users', { lang: DEFAULT_UI_LOCALE, id: userId, email: signup.email, name: signup.name || signup.company, password_hash: signup.password_hash || `!unset-${token(12)}`, role: 'member', locations: [loc.id], permissions: ALL_AREAS, created_at: now(), password_set: signup.password_hash ? 1 : 0 });
         grantOwnerHr(app, loc.id, userId);
         if (signup.google_sub) db.insert('auth_identities', { id: id(), user_id: userId, provider: 'google', subject: signup.google_sub, email: signup.email, name: signup.name, created_at: now(), last_login_at: now() });
         const tid = id();

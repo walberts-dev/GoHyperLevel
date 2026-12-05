@@ -5,6 +5,8 @@ the English UI) and of automations, marketing, the builders, projects, reports, 
 wiki and team chat, and courses (phase 2). This page explains how the language layer works, how to translate a page and how to add a
 language. The [roadmap](roadmap.md) lists what comes next.
 
+See the [English localisation progress register](english-localisation.md) for the NeoWorx workstream and review evidence.
+
 ## What is translated
 
 **Phase 1 (English):**
@@ -44,11 +46,13 @@ language. The [roadmap](roadmap.md) lists what comes next.
 of record pages, the opened/clicked note of e-mails, the *Konto anlegen ↗* links next to provider key fields, and the
 uploads browser, image picker and Markdown editor of the blog and course editors.
 
+**NeoWorx localisation** adds Agency navigation and client management, AI providers and connections, subscription interfaces, invoice settings and public portal sign-in. The progress register lists the specific components and remaining gaps.
+
 **Still German** (they fall back cleanly – a missing translation shows the German text, never a raw key): every other
 page – among them the community, calls and the phone system, accounting, inventory, HR, the AI and video studios,
-SaaS/agency and the integrations pages –, the panels other areas render inside the translated pages (e.g. mailbox
+the remaining SaaS/agency panels and the integrations pages –, the panels other areas render inside the translated pages (e.g. mailbox
 and channel settings, the legal panels of an invoice), the guided tours themselves (the tour bubble, the *?* help menu, the handover status and the steps of the module tours),
-server-rendered public pages (booking pages, forms, funnels, invoice, portal and course member pages), e-mails the
+server-rendered public pages (booking pages, forms, funnels, invoice, signed-in portal and course member pages), e-mails the
 server sends, and the server's messages to other clients (API keys, MCP, scripts). Texts that come from the server as
 data stay German as well: the line "Anna hat zugewiesen …" in the inbox timeline, the undo journal's labels, the
 names and descriptions in the workflow trigger/action catalogue, the starter templates of the email, form and site
@@ -57,18 +61,18 @@ and lesson, a report widget's title).
 
 ## Choosing the language
 
-- **Signed in:** the language saved at the user – *Einstellungen → Mein Konto → Sprache* or the language button in
-  the sidebar's account corner (next to *Darstellung*). It applies on every device.
+- **Signed in:** new profiles start in English. A language selected under *Settings → My account → Language* or from
+  the sidebar account menu applies on every device. Profiles without a saved language still follow the browser.
 - **Signed out** (login, setup, the AI app consent screen): the language picked on this device before, else what the
   browser asks for (`Accept-Language`). The login card has a *Deutsch · English* switch; a choice made there is
   saved to the profile with the next sign-in.
-- When the browser asks for no supported language, the app is German.
+- When the browser asks for no supported language, the app uses English.
 
 The server side lives in `server/modules/language.ts`:
 
 | Route | Auth | |
 | --- | --- | --- |
-| `GET /api/language` | public | `{ lang, locales }` – the language `Accept-Language` asks for (weights honoured), German when none matches |
+| `GET /api/language` | public | `{ lang, locales }` – the language `Accept-Language` asks for (weights honoured), English when none matches |
 | `GET /api/me/language` | user | `{ lang, auto, locales }` – the saved choice (or `null`) and the `Accept-Language` pick |
 | `PUT /api/me/language` | user | `{ lang: "de" \| "en" \| null }` – `null` follows the browser again |
 

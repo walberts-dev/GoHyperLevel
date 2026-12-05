@@ -99,11 +99,11 @@ describe('the language layer', () => {
     }
   });
 
-  it('picks the first supported language of a list, German when none matches', () => {
+  it('picks the first supported language of a list, English when none matches', () => {
     expect(pickLocale(['en-US', 'de'])).toBe('en');
     expect(pickLocale(['fr-FR', 'de-AT'])).toBe('de');
-    expect(pickLocale(['fr', 'es'])).toBe('de');
-    expect(pickLocale(undefined)).toBe('de');
+    expect(pickLocale(['fr', 'es'])).toBe('en');
+    expect(pickLocale(undefined)).toBe('en');
   });
 });
 
@@ -118,21 +118,21 @@ describe('the language preference on the server', () => {
   it('reads Accept-Language with weights for the login page', async () => {
     expect(serverPick('en-US,en;q=0.9,de;q=0.8')).toBe('en');
     expect(serverPick('de-CH;q=0.5, en;q=0.8')).toBe('en');
-    expect(serverPick('fr-FR,fr;q=0.9')).toBe('de');
+    expect(serverPick('fr-FR,fr;q=0.9')).toBe('en');
     expect(serverPick('en;q=0, de')).toBe('de');
-    expect(serverPick(undefined)).toBe('de');
+    expect(serverPick(undefined)).toBe('en');
     const r = await (await t.api.raw('/api/language', { headers: { 'accept-language': 'en-GB,en;q=0.9' } })).json();
     expect(r).toEqual({ lang: 'en', locales: ['de', 'en'] });
-    const de = await (await t.api.raw('/api/language')).json();
+    const de = await (await t.api.raw('/api/language', { headers: { 'accept-language': 'de-ZA' } })).json();
     expect(de.lang).toBe('de');
   });
 
   it('keeps each person’s choice on the user and hands it to the app with /api/me', async () => {
-    expect((await t.api.get('/api/me')).data.user.lang).toBeNull();
-    expect((await t.api.get('/api/me/language', { 'accept-language': 'en' })).data).toMatchObject({ lang: null, auto: 'en' });
-    expect((await t.api.put('/api/me/language', { lang: 'en' })).data).toEqual({ lang: 'en' });
+    expect((await t.api.get('/api/me')).data.user.lang).toBe('en');
+    expect((await t.api.get('/api/me/language', { 'accept-language': 'en' })).data).toMatchObject({ lang: 'en', auto: 'en' });
+    expect((await t.api.put('/api/me/language', { lang: 'de' })).data).toEqual({ lang: 'de' });
     const me = (await t.api.get('/api/me')).data.user;
-    expect(me.lang).toBe('en');
+    expect(me.lang).toBe('de');
     expect(me.role).toBe('admin'); // the hook adds fields, it never replaces the core ones
     expect((await t.api.put('/api/me/language', { lang: 'fr' })).status).toBe(400);
     expect((await t.api.put('/api/me/language', { lang: { evil: 1 } })).status).toBe(400);

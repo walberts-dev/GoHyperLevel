@@ -9,6 +9,8 @@ import { durationChoices, needsTeamPage } from '../services/teamcal-model.js';
 import { bookFromWaitlist, bookTeam, calendarById, cancelAppointment, completeHold, rescheduleAppointment, type BookResult } from '../services/teamcal-book.js';
 import { bookingPage, managePage, paidPage, routingPage, waitlistPage } from '../services/teamcal-pages.js';
 import { fetchSession, holdBy } from '../services/teamcal-pay.js';
+import { localizeTeamCalText } from '../services/teamcal-pages.js';
+import type { UiLocale } from './language.js';
 
 /**
  * The public side of the Team-Kalender: the booking page of a team calendar (server-rendered, questions, price, policy), its slots and
@@ -27,6 +29,11 @@ function throttled(ip: string, max = 15, windowMs = 10 * 60_000): boolean {
   return list.length > max;
 }
 const verifyStamp = new Map<string, number>();
+const publicLocale = (ctx: Pick<Ctx, 'query'>): UiLocale => String(ctx.query.get('lang') ?? '').toLowerCase().split(/[-_]/)[0] === 'de' ? 'de' : 'en';
+const localizedError = (locale: UiLocale, error: unknown): never => {
+  if (error instanceof HttpError) throw new HttpError(error.status, localizeTeamCalText(error.message, locale), error.data);
+  throw error;
+};
 /** For tests: forget the booking attempts counted so far. */
 export const resetThrottle = () => stamp.clear();
 
@@ -37,10 +44,10 @@ export const teamCalPublicModule: Module = {
     const base = (s: string) => `${app.baseUrl()}${s}`;
 
     // --- the booking page -------------------------------------------------------------------------------------------
-    app.services.teamcalPage = (cal: CalendarRow, embed: boolean) => {
+    app.services.teamcalPage = (cal: CalendarRow, embed: boolean, ctx?: Ctx) => {
       if (!hasConfig(app, cal.id)) return undefined;
       const cfg = getConfig(app, cal.id);
-      return needsTeamPage(cfg) ? bookingPage(app, cal, cfg, { embed }) : undefined;
+      return needsTeamPage(cfg) ? bookingPage(app, cal, cfg, { embed, locale: ctx ? publicLocale(ctx) : 'en' }) : undefined;
     };
 
     const activeCal = (slug: string): CalendarRow => {
@@ -50,15 +57,15 @@ export const teamCalPublicModule: Module = {
     };
 
     /** A calendar with several meeting lengths: the row with the length the visitor chose (one of the offered ones). */
-    const withDuration = (cal: CalendarRow, raw: unknown): CalendarRow => {
+    const withDuration = (cal: CalendarRow, raw: unknown, locale: UiLocale = 'en'): CalendarRow => {
       if (raw === undefined || raw === null || raw === '') return cal;
       const n = Math.round(Number(raw));
       if (n === cal.duration) return cal;
-      if (!durationChoices(cal.duration, getConfig(app, cal.id)).includes(n)) throw bad('Diese Dauer gibt es bei diesem Termin nicht');
+      if (!durationChoices(cal.duration, getConfig(app, cal.id)).includes(n)) throw bad(localizeTeamCalText('Diese Dauer gibt es bei diesem Termin nicht', locale));
       return { ...cal, duration: n };
     };
     router.get('/api/public/team-calendars/:slug/slots', 'public', (ctx) => {
-      const cal = withDuration(activeCal(ctx.params.slug), ctx.query.get('duration'));
+      const cal = withDuration(activeCal(ctx.params.slug), ctx.query.get('duration'), publicLocale(ctx));
       return slotsPayload(cal, ctx.query.get('from'), num(ctx.query.get('days'), 7));
     });
 
@@ -93,26 +100,32 @@ export const teamCalPublicModule: Module = {
     };
 
     router.post('/api/public/team-calendars/:slug/book', 'public', async (ctx) => {
+      const locale = publicLocale(ctx);
       const b = ctx.body ?? {};
-      const cal = withDuration(activeCal(ctx.params.slug), b.duration);
-      if (String(b.website ?? '').trim()) throw bad('Das hat nicht geklappt – bitte noch einmal versuchen');
-      if (throttled(ctx.ip)) throw new HttpError(429, 'Zu viele Buchungsversuche – bitte in ein paar Minuten noch einmal');
+      const cal = withDuration(activeCal(ctx.params.slug), b.duration, locale);
+      if (String(b.website ?? '').trim()) throw bad(localizeTeamCalText('Das hat nicht geklappt – bitte noch einmal versuchen', locale));
+      if (throttled(ctx.ip)) throw new HttpError(429, localizeTeamCalText('Zu viele Buchungsversuche – bitte in ein paar Minuten noch einmal', locale));
       const meta: Record<string, string> = {};
       if (typeof b._ab === 'string' && /^[A-Za-z0-9]{8,40}$/.test(b._ab)) meta.ab = b._ab;
       for (const k of ['_attr', '_page', '_utm_source', '_utm_medium', '_utm_campaign', '_utm_term', '_utm_content', '_gclid', '_fbclid', '_ref']) if (typeof b[k] === 'string' && b[k]) meta[k] = b[k].slice(0, 400);
-      const r = await bookTeam(app, cal, { start: String(b.start ?? ''), first_name: b.first_name, last_name: b.last_name, email: b.email, phone: b.phone, notes: b.notes, answers: b.answers, consent: b.consent === true, meta, via: typeof b.via === 'string' ? b.via : undefined, waitlist: b.waitlist === true, guests: b.guests }, {});
-      if (r.status === 'confirmed') app.services.attribution?.capture(ctx, cal.location_id, r.appointment.contact_id, 'booking', { attr: meta._attr, page: meta._page, params: meta });
-      return publicResult(r);
+      try {
+        const r = await bookTeam(app, cal, { start: String(b.start ?? ''), first_name: b.first_name, last_name: b.last_name, email: b.email, phone: b.phone, notes: b.notes, answers: b.answers, consent: b.consent === true, meta, via: typeof b.via === 'string' ? b.via : undefined, waitlist: b.waitlist === true, guests: b.guests }, {});
+        if (r.status === 'confirmed') app.services.attribution?.capture(ctx, cal.location_id, r.appointment.contact_id, 'booking', { attr: meta._attr, page: meta._page, params: meta });
+        return publicResult(r);
+      } catch (error) {
+        localizedError(locale, error);
+      }
     });
 
     // --- paying -----------------------------------------------------------------------------------------------------
     router.get('/book/paid/:token', 'public', (ctx) => {
+      const locale = publicLocale(ctx);
       const hold = holdBy(app, 'token', ctx.params.token);
-      if (!hold) return html(messagePage('Nicht gefunden', 'Diese Buchung gibt es nicht (mehr).'), 404);
+      if (!hold) return html(messagePage(locale === 'de' ? 'Nicht gefunden' : 'Not found', locale === 'de' ? 'Diese Buchung gibt es nicht (mehr).' : 'This booking no longer exists.', locale), 404);
       const cal = calendarById(app, hold.calendar_id);
-      if (!cal) return html(messagePage('Nicht gefunden', 'Diesen Kalender gibt es nicht mehr.'), 404);
+      if (!cal) return html(messagePage(locale === 'de' ? 'Nicht gefunden' : 'Not found', locale === 'de' ? 'Diesen Kalender gibt es nicht mehr.' : 'This calendar no longer exists.', locale), 404);
       const sid = String(ctx.query.get('session_id') ?? '');
-      return html(paidPage(app, hold, cal, ctx.query.get('cancelled') === '1', /^cs_[A-Za-z0-9_]+$/.test(sid) ? sid : ''));
+      return html(paidPage(app, hold, cal, ctx.query.get('cancelled') === '1', /^cs_[A-Za-z0-9_]+$/.test(sid) ? sid : '', locale));
     });
 
     router.get('/api/public/team-calendars/hold/:token', 'public', async (ctx) => {
@@ -144,11 +157,11 @@ export const teamCalPublicModule: Module = {
       if (!cal) throw notFound();
       return { a, cal };
     };
-    app.services.teamcalManagePage = (a: any, cal: CalendarRow) => {
+    app.services.teamcalManagePage = (a: any, cal: CalendarRow, ctx?: Ctx) => {
       if (!hasConfig(app, cal.id)) return undefined;
       const hostIds = parseJsonSafe<string[]>(a.host_ids, []);
       const hosts = hostNames(app, hostIds.length ? hostIds : a.assignee_id ? [a.assignee_id] : []).map((h) => h.name);
-      return managePage(app, a, cal, getConfig(app, cal.id), hosts);
+      return managePage(app, a, cal, getConfig(app, cal.id), hosts, ctx ? publicLocale(ctx) : 'en');
     };
 
     router.get('/api/public/team-calendars/manage/:token/slots', 'public', (ctx) => {
@@ -159,42 +172,55 @@ export const teamCalPublicModule: Module = {
       return slotsPayload(sized, ctx.query.get('from'), num(ctx.query.get('days'), 7), a.id);
     });
     router.post('/api/public/team-calendars/manage/:token/cancel', 'public', async (ctx) => {
+      const locale = publicLocale(ctx);
       const { a } = apptOf(ctx.params.token);
-      return cancelAppointment(app, a, { by: 'customer', reason: String(ctx.body?.reason ?? '') });
+      try {
+        return await cancelAppointment(app, a, { by: 'customer', reason: String(ctx.body?.reason ?? '') });
+      } catch (error) {
+        localizedError(locale, error);
+      }
     });
     router.post('/api/public/team-calendars/manage/:token/reschedule', 'public', async (ctx) => {
+      const locale = publicLocale(ctx);
       const { a } = apptOf(ctx.params.token);
-      if (throttled(ctx.ip, 30)) throw new HttpError(429, 'Zu viele Versuche – bitte in ein paar Minuten noch einmal');
-      const next = await rescheduleAppointment(app, a, String(ctx.body?.start ?? ''), { by: 'customer' });
-      return { ok: true, start_at: next.start_at };
+      if (throttled(ctx.ip, 30)) throw new HttpError(429, localizeTeamCalText('Zu viele Versuche – bitte in ein paar Minuten noch einmal', locale));
+      try {
+        const next = await rescheduleAppointment(app, a, String(ctx.body?.start ?? ''), { by: 'customer' });
+        return { ok: true, start_at: next.start_at };
+      } catch (error) {
+        localizedError(locale, error);
+      }
     });
 
     // --- routing forms ------------------------------------------------------------------------------------------------
     router.get('/book/r/:slug', 'public', (ctx) => {
+      const locale = publicLocale(ctx);
       const r = db.get<any>('SELECT * FROM teamcal_routes WHERE slug = ? AND active = 1', ctx.params.slug);
-      if (!r) return html(messagePage('Nicht gefunden', 'Dieses Formular gibt es nicht (mehr).'), 404);
+      if (!r) return html(messagePage(locale === 'de' ? 'Nicht gefunden' : 'Not found', locale === 'de' ? 'Dieses Formular gibt es nicht (mehr).' : 'This form no longer exists.', locale), 404);
       const options = parseJsonSafe<{ id: string; label: string; calendar_id: string }[]>(r.options, []);
       const slugs: Record<string, string> = {};
       for (const o of options) {
         const c = db.get<{ slug: string }>('SELECT slug FROM calendars WHERE id = ? AND location_id = ? AND active = 1', o.calendar_id, r.location_id);
         if (c) slugs[o.calendar_id] = c.slug;
       }
-      return html(routingPage({ ...r, options: options.filter((o) => slugs[o.calendar_id]) }, slugs, ctx.query.get('embed') === '1'));
+      return html(routingPage({ ...r, options: options.filter((o) => slugs[o.calendar_id]) }, slugs, ctx.query.get('embed') === '1', locale));
     });
 
     // --- waiting list ------------------------------------------------------------------------------------------------
     router.get('/book/waitlist/:token', 'public', (ctx) => {
+      const locale = publicLocale(ctx);
       const w = db.get<any>('SELECT * FROM teamcal_waitlist WHERE token = ?', ctx.params.token);
-      if (!w) return html(messagePage('Nicht gefunden', 'Dieses Angebot gibt es nicht.'), 404);
+      if (!w) return html(messagePage(locale === 'de' ? 'Nicht gefunden' : 'Not found', locale === 'de' ? 'Dieses Angebot gibt es nicht.' : 'This offer does not exist.', locale), 404);
       const cal = calendarById(app, w.calendar_id);
-      if (!cal) return html(messagePage('Nicht gefunden', 'Diesen Kalender gibt es nicht mehr.'), 404);
+      if (!cal) return html(messagePage(locale === 'de' ? 'Nicht gefunden' : 'Not found', locale === 'de' ? 'Diesen Kalender gibt es nicht mehr.' : 'This calendar no longer exists.', locale), 404);
       const state = w.status === 'booked' ? 'booked' : w.status === 'offered' && (!w.offer_expires_at || w.offer_expires_at > new Date().toISOString()) ? 'offer' : 'expired';
-      return html(waitlistPage(app, w, cal, state));
+      return html(waitlistPage(app, w, cal, state, locale));
     });
     router.post('/api/public/team-calendars/waitlist/:token/book', 'public', async (ctx: Ctx) => {
-      if (throttled(ctx.ip, 20)) throw new HttpError(429, 'Zu viele Versuche – bitte in ein paar Minuten noch einmal');
+      const locale = publicLocale(ctx);
+      if (throttled(ctx.ip, 20)) throw new HttpError(429, localizeTeamCalText('Zu viele Versuche – bitte in ein paar Minuten noch einmal', locale));
       const r = await bookFromWaitlist(app, ctx.params.token);
-      if ('error' in r) throw new HttpError(409, r.error);
+      if ('error' in r) throw new HttpError(409, localizeTeamCalText(r.error, locale));
       if ('checkout_url' in r) return { ok: true, checkout_url: r.checkout_url };
       return { ok: true, manageUrl: base(`/book/manage/${r.appointment.manage_token}`) };
     });

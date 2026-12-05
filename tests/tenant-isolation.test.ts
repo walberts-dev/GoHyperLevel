@@ -1,3 +1,4 @@
+import { installOutboundGuard, uninstallOutboundGuard } from '../server/services/outbound-guard.js';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Route } from '../server/core/http.js';
 import { startTestApp } from './helpers.js';
@@ -29,6 +30,8 @@ const realFetch = globalThis.fetch;
 const SELF = [/^POST \/api\/auth\/logout$/, /^POST \/api\/me\/password$/, /^\w+ \/api\/me\/2fa/, /^\w+ \/api\/me\/sessions/, /^POST \/api\/mobile\/logout$/];
 
 beforeAll(async () => {
+  // Cover native HTTP/DNS as well as fetch: fixtures must never contact external services.
+  installOutboundGuard();
   // No outbound network from the app: only our own server answers.
   globalThis.fetch = (async (input: any, init?: any) => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
@@ -95,7 +98,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   globalThis.fetch = realFetch;
-  await t?.close();
+  try { await t?.close(); } finally { uninstallOutboundGuard(); }
 });
 
 const norm = (s: string) =>
@@ -152,6 +155,8 @@ async function attack(who: string, call: Call, routes: Route[]) {
   const leaks: string[] = [];
   // Only random ids are needles: keys and slugs ("allgemein", "1") also occur in A's own rows.
   const needles = [B, ...foreign.filter((f) => f.kind === 'id' && f.id.length >= 12).map((f) => f.id)];
+  // Seed events may still update their own tenant’s webhook status. Settle them before the boundary snapshot.
+  await t.app.events.flush();
   let snap = foreignSnapshot(t.app, needles);
   const body = referenceBody();
   const c = body.contact_id;
@@ -169,6 +174,8 @@ async function attack(who: string, call: Call, routes: Route[]) {
       if (r.text.toUpperCase().includes(MARK)) leaks.push(`${who} READ ${route.method} ${path} → ${r.status} ${r.text.slice(Math.max(0, r.text.toUpperCase().indexOf(MARK) - 80), r.text.toUpperCase().indexOf(MARK) + 40)}`);
     }
 
+    // Observe all side effects of the attempted route, rather than attributing delayed events to a later request.
+    await t.app.events.flush();
     if (route.method !== 'GET') {
       const next = foreignSnapshot(t.app, needles);
       const d = diffSnapshots(snap, next);
@@ -188,6 +195,8 @@ async function attackNatural(who: string, call: Call, routes: Route[]) {
   const leaks: string[] = [];
   const ids = foreign.filter((f) => f.kind === 'id' && f.id.length >= 12).map((f) => f.id);
   const needles = [B, ...ids];
+  // Seed events may still update their own tenant’s webhook status. Settle them before the boundary snapshot.
+  await t.app.events.flush();
   let snap = foreignSnapshot(t.app, needles);
   const natural = foreignNaturalKeys(t.app, B);
   for (const route of routes) {
@@ -197,6 +206,7 @@ async function attackNatural(who: string, call: Call, routes: Route[]) {
     const r = await call(route.method, '/' + route.parts.join('/'), nb);
     const hit = ids.find((x) => r.text.includes(x));
     if (hit) leaks.push(`${who} READ(natural) ${route.method} ${route.pattern} → ${r.status} returned B's ${foreign.find((f) => f.id === hit)?.table} ${hit}`);
+    await t.app.events.flush();
     const next = foreignSnapshot(t.app, needles);
     const d = diffSnapshots(snap, next);
     if (d.length) leaks.push(`${who} WRITE(natural) ${route.method} ${route.pattern}: ${d.slice(0, 3).join(' | ')}`);
@@ -258,6 +268,8 @@ describe('tenant isolation', () => {
     expect(tools.length).toBeGreaterThan(20);
     const leaks: string[] = [];
     const needles = [B, ...foreign.filter((f) => f.kind === 'id' && f.id.length >= 12).map((f) => f.id)];
+    // Settle seed events before the boundary snapshot.
+    await t.app.events.flush();
     let snap = foreignSnapshot(t.app, needles);
     const ids = foreign.filter((f) => f.kind === 'id');
     for (const tool of tools) {
@@ -283,6 +295,7 @@ describe('tenant isolation', () => {
         const out = JSON.stringify(await rpc('tools/call', { name: tool.name, arguments: args }));
         if (out.toUpperCase().includes(MARK)) leaks.push(`mcp READ ${tool.name} ${JSON.stringify(args).slice(0, 120)} → ${out.slice(Math.max(0, out.toUpperCase().indexOf(MARK) - 80), out.toUpperCase().indexOf(MARK) + 40)}`);
       }
+      await t.app.events.flush();
       if (!tool.annotations?.readOnlyHint) {
         const next = foreignSnapshot(t.app, needles);
         const d = diffSnapshots(snap, next);

@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-05",
+  "status": "LOCAL CANDIDATE VERIFIED; PRODUCTION NO-GO",
+  "candidate_id": "teamcal-localisation-r35",
+  "tag": "neoworx-hyperlevel:english-501e100-teamcal-r35",
+  "source": "501e100",
+  "previous_verified_candidate": {
+    "manifest": "sha256:cd210195c5bc8c8bd4f71b83f20d4e96ef8fd78ecb9160929fba0ef8cf192613",
+    "tag": "neoworx-hyperlevel:english-e6a7bca-alpine-r32-zlib",
+    "retained": true
+  },
+  "build": {
+    "recipe": "Dockerfile",
+    "recipe_sha256": "9b487c62fcd6f80841c5e4e23f95843825e695ad50962e77c3db9e5446dc3c5e",
+    "platform": "linux/amd64",
+    "build_args": { "NODE_VERSION": "22.23.5" },
+    "base_images": {
+      "node:22.23.5-bookworm-slim": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+      "node:22.23.5-alpine": "sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694"
+    },
+    "registry_digest": null
+  },
+  "image": {
+    "manifest_digest": "sha256:7afa5586ddbb932f6703e4d7710ec05c53b0758f2402ecd862502fbd113695de",
+    "config_digest": "sha256:279e7f2cf33c131fec8aaa2610f136863b53a7442358513c02573c0727f6cd29",
+    "docker_archive_sha256": "3813f6042f2f5d9839de20473eee325264f09ee010e7e258a5b620aca7ff29fb",
+    "docker_archive": "../hyperlevel-local-release/teamcal-localisation-r35/candidate.docker.tar",
+    "oci_archive": null,
+    "source_commit": "501e100"
+  },
+  "node": {
+    "node": "v22.23.5",
+    "openssl": "3.5.9",
+    "zlib": "1.3.1-e00f703",
+    "quic": false,
+    "node_22_high_advisory": "undetermined; official technical scope and fixed Node 22 release remain unpublished"
+  },
+  "security": {
+    "scanner": "Trivy 0.77.0",
+    "scanner_image_digest": "sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+    "scan_report": "evidence/2026-12-04-local/teamcal-r35-trivy.json",
+    "scan_report_sha256": "2f4ef339ee265582bfaf638174d4ca41ca276d22ea6814f235951895472639b7",
+    "counts": { "CRITICAL": 0, "HIGH": 0, "MEDIUM": 0, "LOW": 0, "UNKNOWN": 0 },
+    "sbom": {
+      "cyclonedx": "evidence/2026-12-04-local/teamcal-r35-sbom.cdx.json",
+      "cyclonedx_sha256": "1921ebebe9395b3e38f529749642624c73a30dc8c30c3b8ff476da83cf7e6af30a",
+      "spdx": "evidence/2026-12-04-local/teamcal-r35-sbom.spdx.json",
+      "spdx_sha256": "9b4ee5fd7192ecdf8f488c2d8f3e60c22aece1c744f93c5e7b19cc60bdef228a"
+    }
+  },
+  "functional_acceptance": {
+    "status": "PASS",
+    "evidence": "evidence/2026-12-04-local/teamcal-localisation-regression.json",
+    "tests": "51/51 targeted team-calendar tests passed in disposable node:22.23.5-bookworm-slim",
+    "scope": ["English default public pages", "explicit German pages", "validation", "payment", "routing", "waitlist", "booking", "rescheduling", "cancellation"]
+  },
+  "staging": {
+    "status": "PASS",
+    "container": "hyperlevel-teamcal-r35-staging",
+    "network": "hyperlevel-teamcal-r35-net",
+    "volume": "hyperlevel-teamcal-r35-data",
+    "health": "healthy; /healthz HTTP 200",
+    "uid": "1000:1000",
+    "hardening": ["read-only root filesystem", "cap-drop=ALL", "no-new-privileges", "isolated internal network", "fictional disposable data only"]
+  },
+  "recovery": {
+    "status": "PASS",
+    "restore_volume": "hyperlevel-teamcal-r35-restore",
+    "archive": "../hyperlevel-local-release/teamcal-localisation-r35/recovery/data.tar.gz",
+    "archive_sha256": "416667271c46ed7a5e428173c005954db89947e75cc1100cbbd80457f90e3106",
+    "sqlite_integrity": "ok",
+    "db_bytes": 9592832,
+    "production_data_touched": false
+  },
+  "preservation": {
+    "n8n": "not modified",
+    "postgresql": "not modified",
+    "previous_candidate": "retained",
+    "archives": "retained; new r35 archive stored separately",
+    "production": "not accessed",
+    "publication": "not performed",
+    "merge": "not performed"
+  }
+}

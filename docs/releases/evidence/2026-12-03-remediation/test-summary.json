@@ -1,0 +1,38 @@
+{
+  "run": {
+    "name": "full-notice-bounded",
+    "cwd": "/workspace/GoHyperLevel",
+    "command": [
+      "npm",
+      "test",
+      "--",
+      "--maxWorkers=2",
+      "--reporter=verbose",
+      "--reporter=json",
+      "--outputFile=/workspace/work/remediation/full-notice.vitest.json"
+    ],
+    "source_commit": "e6a7bcadc6b2b33958400e712ddcd041246b02d1",
+    "started_utc": "2026-12-03T15:24:13.153506+00:00",
+    "memory_events_before": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0",
+    "exit_code": 0,
+    "node_options": "--max-old-space-size=2048",
+    "malloc_arena_max": "2",
+    "pid": 108226,
+    "finished_utc": "2026-12-03T16:09:44.251042+00:00",
+    "memory_events_after": "low 0\nhigh 0\nmax 15015\noom 8\noom_kill 3\noom_group_kill 0"
+  },
+  "files": {
+    "passed": 429,
+    "skipped": 1
+  },
+  "tests": {
+    "numTotalTests": 6048,
+    "numPassedTests": 6040,
+    "numFailedTests": 0,
+    "numPendingTests": 8,
+    "numTodoTests": 0
+  },
+  "failures": [],
+  "raw_log_sha256": "93ac92a5381bedf7c0b882e98c4719d537af0273b779d112a9319caa93e9db79",
+  "native_json_sha256": "9aa8f10a51b0c0aa454d01daea13223930fc489b496347f2e172cd8c84f151b6"
+}

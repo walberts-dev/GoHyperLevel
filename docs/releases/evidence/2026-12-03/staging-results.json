@@ -1,0 +1,54 @@
+{
+  "started_utc": "2026-12-03T13:13:15.238008+00:00",
+  "production_accessed": false,
+  "checks": [
+    {
+      "check": "stopped full-volume backup SQLite integrity",
+      "result": "ok"
+    },
+    {
+      "check": "full backup file checksums retained",
+      "result": 5
+    },
+    {
+      "check": "candidate health before rollback",
+      "result": "degraded: disk"
+    },
+    {
+      "check": "prior image health",
+      "result": "degraded: disk"
+    },
+    {
+      "check": "actual image rollback passed; existing and later rows plus saved German preference retained; seconds",
+      "result": 10.28
+    },
+    {
+      "check": "restored candidate health",
+      "result": "degraded: disk"
+    },
+    {
+      "check": "backup restored to separate volume; earlier rows and English preference retained; post-backup marker absent; seconds",
+      "result": 3.7
+    },
+    {
+      "check": "non-root restored app",
+      "result": "Uid:\t1000\t1000\t1000\t1000"
+    },
+    {
+      "check": "prior-image OCI archive retained",
+      "result": "sha256:5193cece8be69a7dfcff84090e84741ccab60ab90062bf3429339c11988dda60"
+    },
+    {
+      "check": "strict health after releasing prior vfs image storage",
+      "result": "ok"
+    },
+    {
+      "check": "isolated staging service stopped after verification",
+      "result": true
+    }
+  ],
+  "candidate_image_id": "sha256:1bbceac989869cea0a8577dce7e1d79fbc51e171dc6d422bceaba5d92918326c",
+  "rollback_image_id": "sha256:8b5aed2e3f56840ecfdf3533230d72a29859708e1c5f4869f208ffd44fadcae3",
+  "method": "One application container at a time; stopped-volume docker cp; no helper container; separate restored volume",
+  "status": "PASS: actual prior-image rollback and backup restoration verified; no production approval"
+}

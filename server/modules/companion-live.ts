@@ -292,14 +292,14 @@ export const companionLiveModule: Module = {
     };
 
     // --- events ----------------------------------------------------------------------------------------------------------
-    const eventOut = (r: any) => {
+    const eventOut = (r: any, lang?: Lang) => {
       let d: any = {};
       try {
         d = JSON.parse(r.data || '{}');
       } catch {
         /* damaged row */
       }
-      return { id: r.id, kind: r.kind, title: r.title, say: r.say, route: r.route, priority: r.priority, action: d.action ?? null, suggestion: d.suggestion ?? null, created_at: r.created_at };
+      return { id: r.id, kind: r.kind, title: (lang && d.titles?.[lang]) ?? r.title, say: r.say, route: r.route, priority: r.priority, action: d.action ?? null, suggestion: d.suggestion ?? null, created_at: r.created_at };
     };
 
     /** A draft for an event worth one (new lead, waiting message, negative review) – AI only, level allowing; else null. */
@@ -341,17 +341,19 @@ export const companionLiveModule: Module = {
         if (isDup(loc, rc.user.id, key, def.dedupeMs, at)) continue;
         const msg = triggerMessage(trigger, data, rc.lang);
         if (!msg) continue;
+        const titles = { de: triggerMessage(trigger, data, 'de')?.title, en: triggerMessage(trigger, data, 'en')?.title };
+        const eventData = { action: msg.action ?? null, titles };
         const s = slot(rc.user.id, loc);
         const route: Route = routeEvent({ priority: rc.priority, quiet: quietFor(loc, rc.prefs, at), visible: at.getTime() - (seen.get(s) ?? 0) < VISIBLE_MS, lastSpokenAt: spoken.get(s) ?? null, lastPushAt: pushed.get(s) ?? null, now: at.getTime() });
         // claim the key first: a slow draft never announces the same record twice
-        const row = { id: id(), location_id: loc, user_id: rc.user.id, kind: trigger, dedupe_key: key, priority: rc.priority, route, title: msg.title, say: msg.say, data: JSON.stringify({ action: msg.action ?? null }), status: 'new', created_at: at.toISOString(), delivered_at: null };
+        const row = { id: id(), location_id: loc, user_id: rc.user.id, kind: trigger, dedupe_key: key, priority: rc.priority, route, title: msg.title, say: msg.say, data: JSON.stringify(eventData), status: 'new', created_at: at.toISOString(), delivered_at: null };
         db.insert('companion_events', row);
         if (route === 'speak') (spoken.set(s, at.getTime()), trim(spoken));
         if (route === 'push') (pushed.set(s, at.getTime()), trim(pushed));
         const sugg = route !== 'digest' && o.facts ? await draftFor(rc, loc, trigger, msg, o.facts) : null;
         if (sugg) {
           row.say = sugg.say;
-          row.data = JSON.stringify({ action: msg.action ?? null, suggestion: sugg });
+          row.data = JSON.stringify({ ...eventData, suggestion: sugg });
           db.run('UPDATE companion_events SET say = ?, data = ? WHERE id = ?', row.say, row.data, row.id);
         }
         if (route === 'push') {
@@ -475,8 +477,9 @@ export const companionLiveModule: Module = {
       const pending = db.all<any>("SELECT * FROM companion_events WHERE user_id = ? AND location_id = ? AND status = 'new' AND route IN ('digest', 'push') ORDER BY created_at LIMIT 20", user.id, locationId);
       if (pending.length) db.run(`UPDATE companion_events SET status = 'digested', delivered_at = ? WHERE id IN (${pending.map(() => '?').join(',')})`, now(), ...pending.map((r) => r.id));
       const suggestions = manual || initiativeDue(user, locationId, prefs, changed || pending.length > 0) ? await runInitiative(ctx, user, locationId, { briefing, prefs, lang, origin: manual ? 'manual' : 'checkin' }) : [];
-      const say = [digestSay(pending.map((r) => r.title), lang), suggestions[0]?.say].filter(Boolean).join(' ');
-      return { say, data: { digest: pending.map(eventOut), suggestions }, substantive: pending.length > 0 || suggestions.length > 0 };
+      const digest = pending.map((r) => eventOut(r, lang));
+      const say = [digestSay(digest.map((r) => r.title), lang), suggestions[0]?.say].filter(Boolean).join(' ');
+      return { say, data: { digest, suggestions }, substantive: pending.length > 0 || suggestions.length > 0 };
     };
     app.services.companionCheckinHooks = [...(app.services.companionCheckinHooks ?? []), checkinHook];
 
@@ -490,7 +493,7 @@ export const companionLiveModule: Module = {
       const fresh = db.all<any>("SELECT * FROM companion_events WHERE user_id = ? AND location_id = ? AND status = 'new' AND route IN ('speak', 'card') AND created_at > ? ORDER BY created_at LIMIT 10", u.id, ctx.locationId, new Date(at.getTime() - 30 * 60_000).toISOString());
       if (fresh.length) db.run(`UPDATE companion_events SET status = 'delivered', delivered_at = ? WHERE id IN (${fresh.map(() => '?').join(',')})`, now(), ...fresh.map((r) => r.id));
       const open = db.all<any>("SELECT * FROM companion_suggestions WHERE user_id = ? AND location_id = ? AND status = 'offered' AND created_at > ? ORDER BY created_at DESC LIMIT 5", u.id, ctx.locationId, new Date(at.getTime() - IGNORED_AFTER_MS).toISOString());
-      return { events: fresh.map(eventOut), suggestions: open.map(suggestionOut), at: at.toISOString() };
+      return { events: fresh.map((r) => eventOut(r)), suggestions: open.map(suggestionOut), at: at.toISOString() };
     });
     router.get('/api/companion/events/:id', 'location', (ctx) => {
       const u = person(ctx);

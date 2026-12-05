@@ -177,6 +177,30 @@ describe('courses', () => {
     await t.api.patch(`/api/courses/${course.id}`, { access: { welcome_email: false } });
   });
 
+  it('localises the public sign-in form, validation and expired link by request language', async () => {
+    const path = `/portal/${t.api.location}`;
+    const en = { 'accept-language': 'en-ZA, de;q=0.2' };
+    const de = { 'accept-language': 'de-DE, en;q=0.2' };
+    const english = await (await t.api.raw(path, { headers: en })).text();
+    expect(english).toContain('<html lang="en">');
+    expect(english).toContain('Send sign-in link');
+    expect(english).toContain('Members area');
+    const german = await (await t.api.raw(path, { headers: de })).text();
+    expect(german).toContain('<html lang="de">');
+    expect(german).toContain('Login-Link senden');
+
+    const invalid = await t.api.raw(`${path}/login`, {
+      method: 'POST',
+      headers: { ...en, 'content-type': 'application/x-www-form-urlencoded' },
+      body: form({ email: 'invalid' }),
+    });
+    expect(invalid.status).toBe(400);
+    expect(await invalid.text()).toContain('Enter a valid email address.');
+    const expired = await t.api.raw(`${path}/auth`, { headers: en });
+    expect(expired.status).toBe(400);
+    expect(await expired.text()).toContain('Request a new link');
+  });
+
   it('accepts the login form from real browsers (Origin: null + Sec-Fetch-Site) and refuses foreign origins', async () => {
     const loc = t.api.location;
     const post = (headers: Record<string, string>) =>

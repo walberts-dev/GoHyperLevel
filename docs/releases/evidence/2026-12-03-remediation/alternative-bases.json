@@ -1,0 +1,61 @@
+{
+  "comparison_only": true,
+  "method": "Official Linux/amd64 Node images scanned against the same Trivy database as the remediated image. These are base-only scans, before application packaging or removal of global npm.",
+  "images": [
+    {
+      "tag": "node:22.23.5-bookworm-slim",
+      "repo_digests": [
+        "node@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb"
+      ],
+      "report_sha256": "db28d592090c3ceef9b64905fa57010604dc569585cdf6f83b758be431c61c34",
+      "groups": [
+        {
+          "type": "debian",
+          "counts": {
+            "LOW": 93,
+            "HIGH": 30,
+            "MEDIUM": 113,
+            "UNKNOWN": 9,
+            "CRITICAL": 1
+          }
+        },
+        {
+          "type": "node-pkg",
+          "counts": {
+            "MEDIUM": 14,
+            "HIGH": 29,
+            "CRITICAL": 1,
+            "LOW": 1
+          }
+        }
+      ]
+    },
+    {
+      "tag": "node:22-trixie-slim",
+      "repo_digests": [
+        "node@sha256:f0960f8dc047f358e3fb428f36ccba21732194fa5f0cac849f401e63e62fb9e6"
+      ],
+      "report_sha256": "ae3baa9dd1f53339599d76bed5f84d145cdc4e0b9deecbba9cd5ee397b5a6ab8",
+      "groups": [
+        {
+          "type": "debian",
+          "counts": {
+            "LOW": 82,
+            "HIGH": 51,
+            "MEDIUM": 73,
+            "UNKNOWN": 9
+          }
+        },
+        {
+          "type": "node-pkg",
+          "counts": {
+            "MEDIUM": 14,
+            "HIGH": 29,
+            "CRITICAL": 1,
+            "LOW": 1
+          }
+        }
+      ]
+    }
+  ]
+}

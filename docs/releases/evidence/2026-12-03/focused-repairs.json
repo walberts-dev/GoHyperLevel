@@ -1,0 +1,32 @@
+{
+  "note": "Latest completed outcomes per file; the 69-minute complete run remains separately recorded with 21 failures. No second full run is claimed.",
+  "application_source_commit": "fef7348ab829cfa9f54bb24c28ad9cc3cda2a17f",
+  "files": {
+    "companion-live.test.ts": 31,
+    "companion.test.ts": 20,
+    "docs.test.ts": 20,
+    "easy-settings.test.ts": 17,
+    "jarvis-bizdev.test.ts": 27,
+    "oss.test.ts": 11,
+    "permissions-compatibility.test.ts": 1
+  },
+  "passed": 127,
+  "failed": 0,
+  "skipped": 0,
+  "first_focused_run": {
+    "passed": 126,
+    "failed": 1,
+    "reason": "Public CVE advisory example address triggered the repository public-IP heuristic; now documented using its native allow marker. No vulnerability was waived."
+  },
+  "oss_repeat": {
+    "passed": 11,
+    "failed": 0
+  },
+  "german_fixture_diagnostic": {
+    "passed": 77,
+    "failed": 0,
+    "assertions_unchanged": true,
+    "patch_sha256": "60d133fd397ef68660e62eb956839b70b682d5003b93bb92e9831123c5598974"
+  },
+  "runtime_application_diff_since_image_empty": true
+}

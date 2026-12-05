@@ -1,4 +1,5 @@
 import { JOURNEY, MODULE_TOURS, GROUPS } from './catalog';
+import { TOUR_STEPS_EN } from './steps.en';
 import { HANDBOOK_EN } from './handbook.en';
 import { slug } from './slug';
 import type { Tour } from './types';
@@ -347,7 +348,8 @@ function chapter(t: Tour, brand: string, lang: HandbookLang): string {
 const translator = (lang: HandbookLang) => (s: string) => (lang === 'en' ? (HANDBOOK_EN[s] ?? s) : s);
 
 /** A tour text (title, summary, group, chapter step) in the UI language – what the handbook translates; the rest stays German. */
-export const tourText = (s: string, lang: HandbookLang): string => translator(lang)(s);
+export const tourText = (s: string, lang: HandbookLang): string =>
+  lang === 'en' && Object.hasOwn(TOUR_STEPS_EN, s) ? TOUR_STEPS_EN[s] : translator(lang)(s);
 
 export function handbookMarkdown(brand = 'HyperLevel', lang: HandbookLang = 'de'): string {
   const w = WORDS[lang];
