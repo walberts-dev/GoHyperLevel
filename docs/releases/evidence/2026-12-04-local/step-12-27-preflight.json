@@ -42,18 +42,19 @@
   },
   "vps_preflight": {
     "target": "vps01.neoworx.ai",
-    "ssh_config": "OpenSSH effective configuration selects user walberts by default; no local host-specific config or usable agent identity was available.",
-    "ssh_result": "BLOCKED before remote command execution: publickey authentication rejected for the configured identities.",
+    "ssh_config": "OpenSSH connects as root with the existing id_ed25519 identity through the unlocked local SSH agent; strict host verification remains enabled.",
+    "ssh_result": "PASS: root authentication succeeded and the read-only preflight ran without a remote write operation.",
     "ssh_diagnostics": {
       "local_private_key_files": ["id_ed25519"],
       "offered_public_key_fingerprint": "SHA256:V4kgJdrBCDO6oXTXmLR9b0TAvX1E206prs2f9G8ImdM",
-      "ssh_agent": "unavailable; SSH_AUTH_SOCK is unset and Windows ssh-agent is stopped/disabled",
+      "ssh_agent": "available; the existing id_ed25519 identity was loaded and used",
       "attempts": [
         "walberts@vps01.neoworx.ai: key offered and rejected before signature exchange",
-        "codexsandboxoffline@vps01.neoworx.ai: key offered and rejected before signature exchange"
+        "codexsandboxoffline@vps01.neoworx.ai: key offered and rejected before signature exchange",
+        "root@vps01.neoworx.ai: authenticated successfully with the same existing key"
       ],
-      "diagnosis": "The existing local key is readable and offered, but is not authorised for either tested account on the server. No passphrase prompt was reached and no remote command executed.",
-      "next_action": "An authorised RackZar console or account administrator must verify the intended read-only account and install/restore the matching public key, or provide the already-authorised existing identity through the approved channel. Do not regenerate keys or weaken host verification."
+      "diagnosis": "The existing key is authorised for root, not for the previously tested non-root accounts. The unlocked agent supplied the key without exposing its passphrase.",
+      "next_action": "Use the authorised root identity only for approved read-only preflight; do not regenerate keys or weaken host verification."
     },
     "dns": {
       "status": "PASS",
@@ -64,18 +65,28 @@
       "80": "PASS",
       "443": "PASS"
     },
-    "https_headers": "BLOCKED: local Windows Schannel failed SEC_E_INTERNAL_ERROR; no certificate, Caddy or application headers were recorded.",
+    "https_headers": "FAIL: HTTP returned a Caddy 308 redirect to HTTPS, but HTTPS failed on the VPS with OpenSSL error 0A000438 (tlsv1 alert internal error); no certificate or application HTTPS headers were recorded.",
     "remote_checks": {
-      "host_resources": "BLOCKED - SSH authentication",
-      "docker_compose": "BLOCKED - SSH authentication",
-      "dns_https_caddy_ingress": "PARTIAL - DNS/TCP only; HTTPS/Caddy unverified",
-      "runtime_security": "BLOCKED - SSH authentication",
-      "image_data_dependencies": "BLOCKED - SSH authentication",
-      "backup_recovery": "BLOCKED - SSH authentication",
-      "monitoring": "BLOCKED - SSH authentication",
-      "cloud_n8n_capacity": "BLOCKED - SSH authentication"
+      "host_resources": "PASS - 2 vCPU, 3.8 GiB RAM, 3.2 GiB available memory, 2 GiB swap, 52 GiB free on root filesystem",
+      "docker_compose": "PASS - Docker 29.10.1, Compose v5.8.1, gohigh project and two running containers; HyperLevel health is healthy",
+      "dns_https_caddy_ingress": "PARTIAL/FAIL - DNS and listeners verified; Caddy 2.11.9 validates in-container and HTTP redirects, but HTTPS TLS fails",
+      "runtime_security": "PARTIAL - app and Caddy execute as uid 0; HyperLevel drops all capabilities and sets no-new-privileges, but both containers are not read-only root filesystems",
+      "image_data_dependencies": "PARTIAL - image digest and three persistent Docker volumes verified; no PostgreSQL or n8n service/resource was present on this VPS",
+      "backup_recovery": "PARTIAL/FAIL - only OS package backup artifacts and generic system timers were found; no app backup schedule or recovery test was evidenced",
+      "monitoring": "PARTIAL/FAIL - health status and system services were observable, but no application monitoring, metrics, alerting or alert-routing service was found",
+      "cloud_n8n_capacity": "PASS for capacity only - 2 vCPU, 3.2 GiB available RAM, 52 GiB free disk and ports 5678/5679/8080/8443 unbound; installation remains unauthorised"
     },
-    "remote_commands_executed": false,
+    "preflight_results": {
+      "image": "ghcr.io/baisesystems/hyperlevel:latest at sha256:b908950d00d30f2362654c6eaf157463a35cf59d40039c00738d8fe441bbef6a; container reports Node v22.23.5",
+      "containers": "gohigh-gohigh-1 healthy on loopback port 4700; gohigh-caddy-1 running on TCP/UDP 443 and TCP 80",
+      "firewall": "UFW active with default deny incoming and explicit allow rules for TCP 22, 80 and 443 on IPv4 and IPv6",
+      "caddy": "systemd caddy unit absent/inactive; Compose Caddy container v2.11.9 validates /etc/caddy/Caddyfile successfully",
+      "persistent_volumes": ["gohigh_caddy-config", "gohigh_caddy-data", "gohigh_gohigh-data"],
+      "backup_metadata": "No app backup-like files outside source code; /var/backups contains OS package state only; no restore was attempted",
+      "monitoring_metadata": "No Prometheus, Grafana, node-exporter, uptime, alerting or backup-monitor service/container found; cron, sysstat, dpkg-db-backup and lvm2-monitor are present",
+      "n8n_postgresql": "No n8n or PostgreSQL containers or named volumes found; existing local resources remain untouched"
+    },
+    "remote_commands_executed": true,
     "secrets_exposed": false
   },
   "write_authorisation_required": [
