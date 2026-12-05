@@ -1,0 +1,2601 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a2461c-3e48-764d-921d-ac7fbee54b8b",
+  "CreatedAt": "2026-12-05T12:09:45.800416842Z",
+  "ArtifactID": "sha256:fbb363f4bb1c8d2190ae3d7d0e4ee9a94d4f3b2b8cef65cf4b1c81e4cd411fa8",
+  "ArtifactName": "neoworx-hyperlevel:english-501e100-teamcal-r35",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "Size": 229409280,
+    "OS": {
+      "Family": "alpine",
+      "Name": "3.25.0"
+    },
+    "ImageID": "sha256:7afa5586ddbb932f6703e4d7710ec05c53b0758f2402ecd862502fbd113695de",
+    "DiffIDs": [
+      "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d",
+      "sha256:5fb7375e392dbf26ace4887fb6ee2e37e77bbdfbacb7a96e929e17280df2b7a0",
+      "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+    ],
+    "RepoTags": [
+      "neoworx-hyperlevel:english-501e100-teamcal-r35"
+    ],
+    "RepoDigests": [
+      "neoworx-hyperlevel@sha256:7afa5586ddbb932f6703e4d7710ec05c53b0758f2402ecd862502fbd113695de"
+    ],
+    "Reference": "neoworx-hyperlevel:english-501e100-teamcal-r35",
+    "ImageConfig": {
+      "architecture": "amd64",
+      "created": "2026-12-05T12:07:01.899704888Z",
+      "history": [
+        {
+          "created": "2026-12-05T12:03:20Z",
+          "created_by": "COPY / / # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-05T12:03:20Z",
+          "created_by": "LABEL org.opencontainers.image.title=HyperLevel org.opencontainers.image.description=The open-source, self-hosted alternative to GoHighLevel and HubSpot org.opencontainers.image.licenses=AGPL-3.0-only org.opencontainers.image.source=https://github.com/BAISESYSTEMS/GoHyperLevel",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-05T12:03:20Z",
+          "created_by": "ENV NODE_ENV=production PGHL_DATA_DIR=/data PGHL_BEHIND_PROXY=1 PORT=4700",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-05T12:03:20Z",
+          "created_by": "WORKDIR /app",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-05T12:07:01Z",
+          "created_by": "COPY /runtime-app/ ./ # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-05T12:07:01Z",
+          "created_by": "VOLUME [/data]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-05T12:07:01Z",
+          "created_by": "EXPOSE map[4700/tcp:{}]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-05T12:07:01Z",
+          "created_by": "HEALTHCHECK \u0026{[\"CMD-SHELL\" \"node -e \\\"fetch('http://127.0.0.1:'+(process.env.PORT||4700)+'/healthz').then(r=\u003eprocess.exit(r.ok?0:1)).catch(()=\u003eprocess.exit(1))\\\"\"] \"30s\" \"5s\" \"20s\" \"0s\" '\\x03'}",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-05T12:07:01Z",
+          "created_by": "STOPSIGNAL SIGTERM",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-05T12:07:01Z",
+          "created_by": "ENTRYPOINT [\"docker-entrypoint.sh\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-05T12:07:01Z",
+          "created_by": "CMD [\"node\" \"--no-warnings\" \"docker-start.mjs\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d",
+          "sha256:5fb7375e392dbf26ace4887fb6ee2e37e77bbdfbacb7a96e929e17280df2b7a0",
+          "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+        ]
+      },
+      "config": {
+        "Cmd": [
+          "node",
+          "--no-warnings",
+          "docker-start.mjs"
+        ],
+        "Healthcheck": {
+          "Test": [
+            "CMD-SHELL",
+            "node -e \"fetch('http://127.0.0.1:'+(process.env.PORT||4700)+'/healthz').then(r=\u003eprocess.exit(r.ok?0:1)).catch(()=\u003eprocess.exit(1))\""
+          ],
+          "Interval": 30000000000,
+          "Timeout": 5000000000,
+          "StartPeriod": 20000000000,
+          "Retries": 3
+        },
+        "Entrypoint": [
+          "docker-entrypoint.sh"
+        ],
+        "Env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "NODE_ENV=production",
+          "PGHL_DATA_DIR=/data",
+          "PGHL_BEHIND_PROXY=1",
+          "PORT=4700"
+        ],
+        "Labels": {
+          "org.opencontainers.image.description": "The open-source, self-hosted alternative to GoHighLevel and HubSpot",
+          "org.opencontainers.image.licenses": "AGPL-3.0-only",
+          "org.opencontainers.image.source": "https://github.com/BAISESYSTEMS/GoHyperLevel",
+          "org.opencontainers.image.title": "HyperLevel"
+        },
+        "Volumes": {
+          "/data": {}
+        },
+        "WorkingDir": "/app",
+        "ExposedPorts": {
+          "4700/tcp": {}
+        },
+        "ArgsEscaped": true,
+        "StopSignal": "SIGTERM"
+      }
+    },
+    "Layers": [
+      {
+        "Size": 152053760,
+        "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+        "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+      },
+      {
+        "Size": 1536,
+        "Digest": "sha256:608ee9542f43d903cdb22e0fe25c1899bac05837479bbf16600a7e59b5e35217",
+        "DiffID": "sha256:5fb7375e392dbf26ace4887fb6ee2e37e77bbdfbacb7a96e929e17280df2b7a0"
+      },
+      {
+        "Size": 77353984,
+        "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+        "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+      }
+    ]
+  },
+  "Results": [
+    {
+      "Target": "neoworx-hyperlevel:english-501e100-teamcal-r35 (alpine 3.25.0)",
+      "Class": "os-pkgs",
+      "Type": "alpine",
+      "Packages": [
+        {
+          "ID": "alpine-baselayout@3.8.0-r0",
+          "Name": "alpine-baselayout",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/alpine-baselayout@3.8.0-r0?arch=x86_64\u0026distro=3.25.0",
+            "UID": "89a1e6836b7e1266"
+          },
+          "Version": "3.8.0-r0",
+          "Arch": "x86_64",
+          "SrcName": "alpine-baselayout",
+          "SrcVersion": "3.8.0-r0",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "alpine-baselayout-data@3.8.0-r0",
+            "busybox-binsh@1.38.0-r9"
+          ],
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:7f183fb7e1aac01c4738f63a2de014536bbb7cd2",
+          "Digests": [
+            {
+              "Digest": "sha1:7f183fb7e1aac01c4738f63a2de014536bbb7cd2",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/motd",
+            "etc/crontabs/root",
+            "etc/modprobe.d/aliases.conf",
+            "etc/modprobe.d/blacklist.conf",
+            "etc/modprobe.d/i386.conf",
+            "etc/profile.d/20locale.sh",
+            "etc/profile.d/README",
+            "etc/profile.d/color_prompt.sh.disabled",
+            "usr/lib/sysctl.d/00-alpine.conf",
+            "var/lock",
+            "var/run",
+            "var/spool/mail",
+            "var/spool/cron/crontabs"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "alpine-baselayout-data@3.8.0-r0",
+          "Name": "alpine-baselayout-data",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/alpine-baselayout-data@3.8.0-r0?arch=x86_64\u0026distro=3.25.0",
+            "UID": "c557ab2abe5a2cd5"
+          },
+          "Version": "3.8.0-r0",
+          "Arch": "x86_64",
+          "SrcName": "alpine-baselayout",
+          "SrcVersion": "3.8.0-r0",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:83e56390c6f4cc5b6dedbe3f5b3692a251f7adda",
+          "Digests": [
+            {
+              "Digest": "sha1:83e56390c6f4cc5b6dedbe3f5b3692a251f7adda",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/fstab",
+            "etc/group",
+            "etc/hostname",
+            "etc/hosts",
+            "etc/inittab",
+            "etc/modules",
+            "etc/mtab",
+            "etc/nsswitch.conf",
+            "etc/passwd",
+            "etc/profile",
+            "etc/protocols",
+            "etc/services",
+            "etc/shadow",
+            "etc/shells",
+            "etc/sysctl.conf"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "alpine-keys@2.6-r0",
+          "Name": "alpine-keys",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64\u0026distro=3.25.0",
+            "UID": "93022a18bd5d1def"
+          },
+          "Version": "2.6-r0",
+          "Arch": "x86_64",
+          "SrcName": "alpine-keys",
+          "SrcVersion": "2.6-r0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:d6cf606cb7edc22858bf360411a2010b88d76de6",
+          "Digests": [
+            {
+              "Digest": "sha1:d6cf606cb7edc22858bf360411a2010b88d76de6",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/apk/keys/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub",
+            "etc/apk/keys/alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub",
+            "etc/apk/keys/alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-5243ef4b.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-60ac2099.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616adfeb.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616db30d.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-66ba20fe.rsa.pub",
+            "usr/share/apk/keys/aarch64/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub",
+            "usr/share/apk/keys/aarch64/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+            "usr/share/apk/keys/armhf/alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub",
+            "usr/share/apk/keys/armhf/alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub",
+            "usr/share/apk/keys/armv7/alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub",
+            "usr/share/apk/keys/armv7/alpine-devel@lists.alpinelinux.org-616adfeb.rsa.pub",
+            "usr/share/apk/keys/loongarch64/alpine-devel@lists.alpinelinux.org-66ba20fe.rsa.pub",
+            "usr/share/apk/keys/mips64/alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub",
+            "usr/share/apk/keys/ppc64le/alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub",
+            "usr/share/apk/keys/ppc64le/alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub",
+            "usr/share/apk/keys/riscv64/alpine-devel@lists.alpinelinux.org-60ac2099.rsa.pub",
+            "usr/share/apk/keys/riscv64/alpine-devel@lists.alpinelinux.org-616db30d.rsa.pub",
+            "usr/share/apk/keys/s390x/alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub",
+            "usr/share/apk/keys/s390x/alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub",
+            "usr/share/apk/keys/x86/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub",
+            "usr/share/apk/keys/x86/alpine-devel@lists.alpinelinux.org-5243ef4b.rsa.pub",
+            "usr/share/apk/keys/x86/alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub",
+            "usr/share/apk/keys/x86_64/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub",
+            "usr/share/apk/keys/x86_64/alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub",
+            "usr/share/apk/keys/x86_64/alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "alpine-release@3.25.0-r0",
+          "Name": "alpine-release",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/alpine-release@3.25.0-r0?arch=x86_64\u0026distro=3.25.0",
+            "UID": "f50cb9321b8310c2"
+          },
+          "Version": "3.25.0-r0",
+          "Arch": "x86_64",
+          "SrcName": "alpine-base",
+          "SrcVersion": "3.25.0-r0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "alpine-keys@2.6-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:93c323f7eba6624740bf44e05e1ad306d414599c",
+          "Digests": [
+            {
+              "Digest": "sha1:93c323f7eba6624740bf44e05e1ad306d414599c",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/alpine-release",
+            "etc/issue",
+            "etc/os-release",
+            "etc/secfixes.d/alpine",
+            "usr/lib/os-release"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "apk-tools@3.0.11-r0",
+          "Name": "apk-tools",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/apk-tools@3.0.11-r0?arch=x86_64\u0026distro=3.25.0",
+            "UID": "55bb26012f4de4cc"
+          },
+          "Version": "3.0.11-r0",
+          "Arch": "x86_64",
+          "SrcName": "apk-tools",
+          "SrcVersion": "3.0.11-r0",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "ca-certificates-bundle@20261020-r0",
+            "libapk@3.0.11-r0",
+            "libcrypto3@3.5.10-r0",
+            "musl@1.2.6-r7",
+            "zlib@1.4-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:49ec467c65a78909f782dfcc0af1d75d9efe921a",
+          "Digests": [
+            {
+              "Digest": "sha1:49ec467c65a78909f782dfcc0af1d75d9efe921a",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "sbin/apk"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "busybox@1.38.0-r9",
+          "Name": "busybox",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "4192c7a8c91e27a8"
+          },
+          "Version": "1.38.0-r9",
+          "Arch": "x86_64",
+          "SrcName": "busybox",
+          "SrcVersion": "1.38.0-r9",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Maintainer": "Sören Tempel \u003csoeren+alpine@soeren-tempel.net\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r7"
+          ],
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:071cc2f73a3806b39164a0ec20cc0143a2c71570",
+          "Digests": [
+            {
+              "Digest": "sha1:071cc2f73a3806b39164a0ec20cc0143a2c71570",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "bin/busybox",
+            "etc/securetty",
+            "etc/busybox-paths.d/busybox",
+            "etc/logrotate.d/acpid",
+            "etc/network/if-up.d/dad",
+            "etc/udhcpc/udhcpc.conf",
+            "usr/share/udhcpc/default.script"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "busybox-binsh@1.38.0-r9",
+          "Name": "busybox-binsh",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "48629a8347323c3e"
+          },
+          "Version": "1.38.0-r9",
+          "Arch": "x86_64",
+          "SrcName": "busybox",
+          "SrcVersion": "1.38.0-r9",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Maintainer": "Sören Tempel \u003csoeren+alpine@soeren-tempel.net\u003e",
+          "DependsOn": [
+            "busybox@1.38.0-r9"
+          ],
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:4521e08428d375636b2152f5084285521928db0b",
+          "Digests": [
+            {
+              "Digest": "sha1:4521e08428d375636b2152f5084285521928db0b",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "bin/sh"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "ca-certificates-bundle@20261020-r0",
+          "Name": "ca-certificates-bundle",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/ca-certificates-bundle@20261020-r0?arch=x86_64\u0026distro=3.25.0",
+            "UID": "b5df6b0803f2488c"
+          },
+          "Version": "20261020-r0",
+          "Arch": "x86_64",
+          "SrcName": "ca-certificates",
+          "SrcVersion": "20261020-r0",
+          "Licenses": [
+            "MPL-2.0",
+            "MIT"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:68129f34d877aef92a1a492c76cc8b5d0d71eef4",
+          "Digests": [
+            {
+              "Digest": "sha1:68129f34d877aef92a1a492c76cc8b5d0d71eef4",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/ssl/cert.pem",
+            "etc/ssl/certs/ca-certificates.crt",
+            "etc/ssl1.1/cert.pem",
+            "etc/ssl1.1/certs"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libapk@3.0.11-r0",
+          "Name": "libapk",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libapk@3.0.11-r0?arch=x86_64\u0026distro=3.25.0",
+            "UID": "f5cdf8bd5271f619"
+          },
+          "Version": "3.0.11-r0",
+          "Arch": "x86_64",
+          "SrcName": "apk-tools",
+          "SrcVersion": "3.0.11-r0",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "libcrypto3@3.5.10-r0",
+            "libssl3@3.5.10-r0",
+            "musl@1.2.6-r7",
+            "zlib@1.4-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:f74fe56c4e9ab6a73e0f64eea7b62682e1315b12",
+          "Digests": [
+            {
+              "Digest": "sha1:f74fe56c4e9ab6a73e0f64eea7b62682e1315b12",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libapk.so.3.0.0"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libatomic@15.2.0-r9",
+          "Name": "libatomic",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libatomic@15.2.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "80fb137f340029b4"
+          },
+          "Version": "15.2.0-r9",
+          "Arch": "x86_64",
+          "SrcName": "gcc",
+          "SrcVersion": "15.2.0-r9",
+          "Licenses": [
+            "GPL-2.0-or-later",
+            "LGPL-2.1-or-later"
+          ],
+          "Maintainer": "Ariadne Conill \u003cariadne@dereferenced.org\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r7"
+          ],
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:96622a39eb12aafb303488d908ca64f1e0d842d3",
+          "Digests": [
+            {
+              "Digest": "sha1:96622a39eb12aafb303488d908ca64f1e0d842d3",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libatomic.so.1",
+            "usr/lib/libatomic.so.1.2.0"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libcrypto3@3.5.10-r0",
+          "Name": "libcrypto3",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libcrypto3@3.5.10-r0?arch=x86_64\u0026distro=3.25.0",
+            "UID": "e27979a8f0c2ee66"
+          },
+          "Version": "3.5.10-r0",
+          "Arch": "x86_64",
+          "SrcName": "openssl",
+          "SrcVersion": "3.5.10-r0",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r7"
+          ],
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:465f072d9edb2ea7b37966fa9b9fd59e444bf728",
+          "Digests": [
+            {
+              "Digest": "sha1:465f072d9edb2ea7b37966fa9b9fd59e444bf728",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/ssl/ct_log_list.cnf",
+            "etc/ssl/ct_log_list.cnf.dist",
+            "etc/ssl/openssl.cnf",
+            "etc/ssl/openssl.cnf.dist",
+            "usr/lib/libcrypto.so.3",
+            "usr/lib/engines-3/afalg.so",
+            "usr/lib/engines-3/capi.so",
+            "usr/lib/engines-3/loader_attic.so",
+            "usr/lib/engines-3/padlock.so",
+            "usr/lib/ossl-modules/legacy.so"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libgcc@15.2.0-r9",
+          "Name": "libgcc",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libgcc@15.2.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "eaea5f8fac244191"
+          },
+          "Version": "15.2.0-r9",
+          "Arch": "x86_64",
+          "SrcName": "gcc",
+          "SrcVersion": "15.2.0-r9",
+          "Licenses": [
+            "GPL-2.0-or-later",
+            "LGPL-2.1-or-later"
+          ],
+          "Maintainer": "Ariadne Conill \u003cariadne@dereferenced.org\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r7"
+          ],
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:7cd5eadaf2979e75d96db290f3540224fd6483cb",
+          "Digests": [
+            {
+              "Digest": "sha1:7cd5eadaf2979e75d96db290f3540224fd6483cb",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libgcc_s.so.1"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libssl3@3.5.10-r0",
+          "Name": "libssl3",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libssl3@3.5.10-r0?arch=x86_64\u0026distro=3.25.0",
+            "UID": "f4a546f96a838e6b"
+          },
+          "Version": "3.5.10-r0",
+          "Arch": "x86_64",
+          "SrcName": "openssl",
+          "SrcVersion": "3.5.10-r0",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "libcrypto3@3.5.10-r0",
+            "musl@1.2.6-r7"
+          ],
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:c22e9ef50da3c23ca3f7e32a25adf43b6ac7b4ef",
+          "Digests": [
+            {
+              "Digest": "sha1:c22e9ef50da3c23ca3f7e32a25adf43b6ac7b4ef",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libssl.so.3"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libstdc++@15.2.0-r9",
+          "Name": "libstdc++",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libstdc%2B%2B@15.2.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "2ca9dea8b8b44f59"
+          },
+          "Version": "15.2.0-r9",
+          "Arch": "x86_64",
+          "SrcName": "gcc",
+          "SrcVersion": "15.2.0-r9",
+          "Licenses": [
+            "GPL-2.0-or-later",
+            "LGPL-2.1-or-later"
+          ],
+          "Maintainer": "Ariadne Conill \u003cariadne@dereferenced.org\u003e",
+          "DependsOn": [
+            "libgcc@15.2.0-r9",
+            "musl@1.2.6-r7"
+          ],
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:6d78e26a665972720fe9d0ccdf88390711ebed42",
+          "Digests": [
+            {
+              "Digest": "sha1:6d78e26a665972720fe9d0ccdf88390711ebed42",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libstdc++.so.6",
+            "usr/lib/libstdc++.so.6.0.34"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "musl@1.2.6-r7",
+          "Name": "musl",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/musl@1.2.6-r7?arch=x86_64\u0026distro=3.25.0",
+            "UID": "19a3ca3c1ec838a0"
+          },
+          "Version": "1.2.6-r7",
+          "Arch": "x86_64",
+          "SrcName": "musl",
+          "SrcVersion": "1.2.6-r7",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:54f2e126512cd7a825b773d5c2c9fc02665bd4e2",
+          "Digests": [
+            {
+              "Digest": "sha1:54f2e126512cd7a825b773d5c2c9fc02665bd4e2",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "lib/ld-musl-x86_64.so.1",
+            "lib/libc.musl-x86_64.so.1"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "musl-utils@1.2.6-r7",
+          "Name": "musl-utils",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/musl-utils@1.2.6-r7?arch=x86_64\u0026distro=3.25.0",
+            "UID": "ed3eaa9e8abff5e2"
+          },
+          "Version": "1.2.6-r7",
+          "Arch": "x86_64",
+          "SrcName": "musl",
+          "SrcVersion": "1.2.6-r7",
+          "Licenses": [
+            "MIT",
+            "BSD-2-Clause",
+            "GPL-2.0-or-later"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r7",
+            "scanelf@1.3.11-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:3ea034ccf2c33a9112c460c7dbf56e8c4b42071e",
+          "Digests": [
+            {
+              "Digest": "sha1:3ea034ccf2c33a9112c460c7dbf56e8c4b42071e",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "sbin/ldconfig",
+            "usr/bin/getconf",
+            "usr/bin/getent",
+            "usr/bin/iconv",
+            "usr/bin/ldd"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "scanelf@1.3.11-r0",
+          "Name": "scanelf",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/scanelf@1.3.11-r0?arch=x86_64\u0026distro=3.25.0",
+            "UID": "e3569440cf4aa46e"
+          },
+          "Version": "1.3.11-r0",
+          "Arch": "x86_64",
+          "SrcName": "pax-utils",
+          "SrcVersion": "1.3.11-r0",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r7"
+          ],
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:b61eb30bd4209faea2ce0dd02b42f27c01c10e76",
+          "Digests": [
+            {
+              "Digest": "sha1:b61eb30bd4209faea2ce0dd02b42f27c01c10e76",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/bin/scanelf"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "ssl_client@1.38.0-r9",
+          "Name": "ssl_client",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "ec82c431ba667847"
+          },
+          "Version": "1.38.0-r9",
+          "Arch": "x86_64",
+          "SrcName": "busybox",
+          "SrcVersion": "1.38.0-r9",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Maintainer": "Sören Tempel \u003csoeren+alpine@soeren-tempel.net\u003e",
+          "DependsOn": [
+            "libcrypto3@3.5.10-r0",
+            "libssl3@3.5.10-r0",
+            "musl@1.2.6-r7"
+          ],
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:6c74b2455e5effb43542644fb78a1269f38d39d9",
+          "Digests": [
+            {
+              "Digest": "sha1:6c74b2455e5effb43542644fb78a1269f38d39d9",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/bin/ssl_client"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "zlib@1.4-r0",
+          "Name": "zlib",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/zlib@1.4-r0?arch=x86_64\u0026distro=3.25.0",
+            "UID": "da974b229fe1f85d"
+          },
+          "Version": "1.4-r0",
+          "Arch": "x86_64",
+          "SrcName": "zlib",
+          "SrcVersion": "1.4-r0",
+          "Licenses": [
+            "Zlib"
+          ],
+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
+          "DependsOn": [
+            "musl@1.2.6-r7"
+          ],
+          "Layer": {
+            "Digest": "sha256:9f4bfdd29d4f03c6cab1444e8ffc4121546b93603cd6193ea21a34e18653e944",
+            "DiffID": "sha256:933bf10fc64bbd8ca12ae706bed76a3d295622dc43ae302d021e37c16c3d145d"
+          },
+          "Digest": "sha1:a831b62540dab4546b2d6b33571dec53ea37f10a",
+          "Digests": [
+            {
+              "Digest": "sha1:a831b62540dab4546b2d6b33571dec53ea37f10a",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libz.so.1",
+            "usr/lib/libz.so.1.4"
+          ],
+          "AnalyzedBy": "apk"
+        }
+      ]
+    },
+    {
+      "Target": "Node.js",
+      "Class": "lang-pkgs",
+      "Type": "node-pkg",
+      "Packages": [
+        {
+          "ID": "@pinojs/redact@0.4.0",
+          "Name": "@pinojs/redact",
+          "Identifier": {
+            "PURL": "pkg:npm/%40pinojs/redact@0.4.0",
+            "UID": "44baeddb49bb846"
+          },
+          "Version": "0.4.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/@pinojs/redact/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "@selderee/plugin-htmlparser2@0.12.0",
+          "Name": "@selderee/plugin-htmlparser2",
+          "Identifier": {
+            "PURL": "pkg:npm/%40selderee/plugin-htmlparser2@0.12.0",
+            "UID": "4db4e2a9ba4ce141"
+          },
+          "Version": "0.12.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/@selderee/plugin-htmlparser2/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "@twilio/voice-errors@1.7.0",
+          "Name": "@twilio/voice-errors",
+          "Identifier": {
+            "PURL": "pkg:npm/%40twilio/voice-errors@1.7.0",
+            "UID": "7176cc834b4069fc"
+          },
+          "Version": "1.7.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/@twilio/voice-errors/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "@twilio/voice-sdk@2.18.5",
+          "Name": "@twilio/voice-sdk",
+          "Identifier": {
+            "PURL": "pkg:npm/%40twilio/voice-sdk@2.18.5",
+            "UID": "b3f223fd70b022f7"
+          },
+          "Version": "2.18.5",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/@twilio/voice-sdk/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "@types/events@3.0.3",
+          "Name": "@types/events",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/events@3.0.3",
+            "UID": "cdff8e964363d9"
+          },
+          "Version": "3.0.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/@types/events/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "@zone-eu/mailsplit@5.4.16",
+          "Name": "@zone-eu/mailsplit",
+          "Identifier": {
+            "PURL": "pkg:npm/%40zone-eu/mailsplit@5.4.16",
+            "UID": "b8261da23c5b8c6d"
+          },
+          "Version": "5.4.16",
+          "Licenses": [
+            "(MIT OR EUPL-1.1+)"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/@zone-eu/mailsplit/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "@zone-eu/mailsplit@5.4.27",
+          "Name": "@zone-eu/mailsplit",
+          "Identifier": {
+            "PURL": "pkg:npm/%40zone-eu/mailsplit@5.4.27",
+            "UID": "44a6330d40b8a71f"
+          },
+          "Version": "5.4.27",
+          "Licenses": [
+            "(MIT OR EUPL-1.1+)"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/mailparser/node_modules/@zone-eu/mailsplit/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "ansi-regex@5.0.1",
+          "Name": "ansi-regex",
+          "Identifier": {
+            "PURL": "pkg:npm/ansi-regex@5.0.1",
+            "UID": "36ae639bde2db0af"
+          },
+          "Version": "5.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/ansi-regex/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "ansi-styles@4.3.0",
+          "Name": "ansi-styles",
+          "Identifier": {
+            "PURL": "pkg:npm/ansi-styles@4.3.0",
+            "UID": "eea7bd34ab76df42"
+          },
+          "Version": "4.3.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/ansi-styles/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "atomic-sleep@1.0.0",
+          "Name": "atomic-sleep",
+          "Identifier": {
+            "PURL": "pkg:npm/atomic-sleep@1.0.0",
+            "UID": "29cfef624165662b"
+          },
+          "Version": "1.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/atomic-sleep/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "camelcase@5.3.1",
+          "Name": "camelcase",
+          "Identifier": {
+            "PURL": "pkg:npm/camelcase@5.3.1",
+            "UID": "5904ee3c1d90ef56"
+          },
+          "Version": "5.3.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/camelcase/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "cliui@6.0.0",
+          "Name": "cliui",
+          "Identifier": {
+            "PURL": "pkg:npm/cliui@6.0.0",
+            "UID": "d586911b1bbb7e55"
+          },
+          "Version": "6.0.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/qrcode/node_modules/cliui/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "color-convert@2.0.1",
+          "Name": "color-convert",
+          "Identifier": {
+            "PURL": "pkg:npm/color-convert@2.0.1",
+            "UID": "53f53a05810a0c4f"
+          },
+          "Version": "2.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/color-convert/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "color-name@1.1.4",
+          "Name": "color-name",
+          "Identifier": {
+            "PURL": "pkg:npm/color-name@1.1.4",
+            "UID": "a8d1ab0198f379c0"
+          },
+          "Version": "1.1.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/color-name/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "decamelize@1.2.0",
+          "Name": "decamelize",
+          "Identifier": {
+            "PURL": "pkg:npm/decamelize@1.2.0",
+            "UID": "87ccd847bc413ec0"
+          },
+          "Version": "1.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/decamelize/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "deepmerge-ts@8.0.2",
+          "Name": "deepmerge-ts",
+          "Identifier": {
+            "PURL": "pkg:npm/deepmerge-ts@8.0.2",
+            "UID": "61d89c4f10a6eebf"
+          },
+          "Version": "8.0.2",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/deepmerge-ts/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "dijkstrajs@1.0.3",
+          "Name": "dijkstrajs",
+          "Identifier": {
+            "PURL": "pkg:npm/dijkstrajs@1.0.3",
+            "UID": "a343785435ebfdbb"
+          },
+          "Version": "1.0.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/dijkstrajs/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "dom-serializer@2.0.0",
+          "Name": "dom-serializer",
+          "Identifier": {
+            "PURL": "pkg:npm/dom-serializer@2.0.0",
+            "UID": "68be9f2bc9f258c2"
+          },
+          "Version": "2.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/dom-serializer/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "domelementtype@2.3.0",
+          "Name": "domelementtype",
+          "Identifier": {
+            "PURL": "pkg:npm/domelementtype@2.3.0",
+            "UID": "cdd7977b7cfb03c5"
+          },
+          "Version": "2.3.0",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/domelementtype/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "domhandler@5.0.3",
+          "Name": "domhandler",
+          "Identifier": {
+            "PURL": "pkg:npm/domhandler@5.0.3",
+            "UID": "d6fb3f8c14d14e96"
+          },
+          "Version": "5.0.3",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/domhandler/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "domutils@3.2.2",
+          "Name": "domutils",
+          "Identifier": {
+            "PURL": "pkg:npm/domutils@3.2.2",
+            "UID": "a400e89e69dbbc1d"
+          },
+          "Version": "3.2.2",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/domutils/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "emoji-regex@8.0.0",
+          "Name": "emoji-regex",
+          "Identifier": {
+            "PURL": "pkg:npm/emoji-regex@8.0.0",
+            "UID": "27ea84a5d939fe33"
+          },
+          "Version": "8.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/emoji-regex/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "encoding-japanese@2.3.0",
+          "Name": "encoding-japanese",
+          "Identifier": {
+            "PURL": "pkg:npm/encoding-japanese@2.3.0",
+            "UID": "c342208f028fc413"
+          },
+          "Version": "2.3.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/encoding-japanese/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "encoding-japanese@2.4.0",
+          "Name": "encoding-japanese",
+          "Identifier": {
+            "PURL": "pkg:npm/encoding-japanese@2.4.0",
+            "UID": "a3aa3e73d6c6f76e"
+          },
+          "Version": "2.4.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/mailparser/node_modules/encoding-japanese/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "entities@4.5.0",
+          "Name": "entities",
+          "Identifier": {
+            "PURL": "pkg:npm/entities@4.5.0",
+            "UID": "fe8759a1996a9feb"
+          },
+          "Version": "4.5.0",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/entities/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "entities@7.0.1",
+          "Name": "entities",
+          "Identifier": {
+            "PURL": "pkg:npm/entities@7.0.1",
+            "UID": "dcea124c8fc04ef7"
+          },
+          "Version": "7.0.1",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/htmlparser2/node_modules/entities/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "esbuild-wasm@0.28.2",
+          "Name": "esbuild-wasm",
+          "Identifier": {
+            "PURL": "pkg:npm/esbuild-wasm@0.28.2",
+            "UID": "e3bd3aa0c51fe993"
+          },
+          "Version": "0.28.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/esbuild-wasm/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "events@3.3.0",
+          "Name": "events",
+          "Identifier": {
+            "PURL": "pkg:npm/events@3.3.0",
+            "UID": "ffcac6fa0120d801"
+          },
+          "Version": "3.3.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/events/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "find-up@4.1.0",
+          "Name": "find-up",
+          "Identifier": {
+            "PURL": "pkg:npm/find-up@4.1.0",
+            "UID": "3e2ddebb897500ca"
+          },
+          "Version": "4.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/find-up/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "get-caller-file@2.0.5",
+          "Name": "get-caller-file",
+          "Identifier": {
+            "PURL": "pkg:npm/get-caller-file@2.0.5",
+            "UID": "ff67218c901ae2d2"
+          },
+          "Version": "2.0.5",
+          "Licenses": [
+            "ISC"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/get-caller-file/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "gohigh@1.0.77",
+          "Name": "gohigh",
+          "Identifier": {
+            "PURL": "pkg:npm/gohigh@1.0.77",
+            "UID": "f194be54796873a9"
+          },
+          "Version": "1.0.77",
+          "Licenses": [
+            "AGPL-3.0-only"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "gohigh-bridge@1.1.0",
+          "Name": "gohigh-bridge",
+          "Identifier": {
+            "PURL": "pkg:npm/gohigh-bridge@1.1.0",
+            "UID": "2a33a714f68502a4"
+          },
+          "Version": "1.1.0",
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/bridge/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "he@1.2.0",
+          "Name": "he",
+          "Identifier": {
+            "PURL": "pkg:npm/he@1.2.0",
+            "UID": "bdb4514c6b2ed30"
+          },
+          "Version": "1.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/he/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "html-to-text@10.0.1",
+          "Name": "html-to-text",
+          "Identifier": {
+            "PURL": "pkg:npm/html-to-text@10.0.1",
+            "UID": "27d773851509caac"
+          },
+          "Version": "10.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/html-to-text/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "htmlparser2@10.1.0",
+          "Name": "htmlparser2",
+          "Identifier": {
+            "PURL": "pkg:npm/htmlparser2@10.1.0",
+            "UID": "b0aa8534b8c3144b"
+          },
+          "Version": "10.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/htmlparser2/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "iconv-lite@0.7.3",
+          "Name": "iconv-lite",
+          "Identifier": {
+            "PURL": "pkg:npm/iconv-lite@0.7.3",
+            "UID": "c86bfaaa49cf5081"
+          },
+          "Version": "0.7.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/iconv-lite/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "imapflow@1.7.8",
+          "Name": "imapflow",
+          "Identifier": {
+            "PURL": "pkg:npm/imapflow@1.7.8",
+            "UID": "63ec8c9cc50ce5c3"
+          },
+          "Version": "1.7.8",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/imapflow/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "ip-address@10.7.7",
+          "Name": "ip-address",
+          "Identifier": {
+            "PURL": "pkg:npm/ip-address@10.7.7",
+            "UID": "b9af4686f1eafce0"
+          },
+          "Version": "10.7.7",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/ip-address/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "is-fullwidth-code-point@3.0.0",
+          "Name": "is-fullwidth-code-point",
+          "Identifier": {
+            "PURL": "pkg:npm/is-fullwidth-code-point@3.0.0",
+            "UID": "69e255603a2214ba"
+          },
+          "Version": "3.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/is-fullwidth-code-point/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "leac@0.7.0",
+          "Name": "leac",
+          "Identifier": {
+            "PURL": "pkg:npm/leac@0.7.0",
+            "UID": "cefe53f8b69f9931"
+          },
+          "Version": "0.7.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/leac/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "libbase64@1.3.0",
+          "Name": "libbase64",
+          "Identifier": {
+            "PURL": "pkg:npm/libbase64@1.3.0",
+            "UID": "ab788b29e54d710d"
+          },
+          "Version": "1.3.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/libbase64/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "libbase64@1.4.1",
+          "Name": "libbase64",
+          "Identifier": {
+            "PURL": "pkg:npm/libbase64@1.4.1",
+            "UID": "a9fe3e007dcb9057"
+          },
+          "Version": "1.4.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/mailparser/node_modules/libbase64/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "libmime@5.4.3",
+          "Name": "libmime",
+          "Identifier": {
+            "PURL": "pkg:npm/libmime@5.4.3",
+            "UID": "998c16db0deaefc4"
+          },
+          "Version": "5.4.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/libmime/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "libmime@5.5.2",
+          "Name": "libmime",
+          "Identifier": {
+            "PURL": "pkg:npm/libmime@5.5.2",
+            "UID": "8952a8f0bf7872b1"
+          },
+          "Version": "5.5.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/mailparser/node_modules/libmime/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "libqp@2.1.1",
+          "Name": "libqp",
+          "Identifier": {
+            "PURL": "pkg:npm/libqp@2.1.1",
+            "UID": "7697f0bcafb39f62"
+          },
+          "Version": "2.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/libqp/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "libqp@3.0.1",
+          "Name": "libqp",
+          "Identifier": {
+            "PURL": "pkg:npm/libqp@3.0.1",
+            "UID": "8da4066f182b182c"
+          },
+          "Version": "3.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/mailparser/node_modules/libqp/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "linkify-it@5.0.2",
+          "Name": "linkify-it",
+          "Identifier": {
+            "PURL": "pkg:npm/linkify-it@5.0.2",
+            "UID": "1722aab062a2ff81"
+          },
+          "Version": "5.0.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/linkify-it/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "locate-path@5.0.0",
+          "Name": "locate-path",
+          "Identifier": {
+            "PURL": "pkg:npm/locate-path@5.0.0",
+            "UID": "5d3bdc4a49fdb767"
+          },
+          "Version": "5.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/locate-path/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "loglevel@1.9.2",
+          "Name": "loglevel",
+          "Identifier": {
+            "PURL": "pkg:npm/loglevel@1.9.2",
+            "UID": "fd890e743b7d2e84"
+          },
+          "Version": "1.9.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/loglevel/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "mailparser@3.10.0",
+          "Name": "mailparser",
+          "Identifier": {
+            "PURL": "pkg:npm/mailparser@3.10.0",
+            "UID": "e94e148ceecd2d5f"
+          },
+          "Version": "3.10.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/mailparser/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "nodemailer@10.1.7",
+          "Name": "nodemailer",
+          "Identifier": {
+            "PURL": "pkg:npm/nodemailer@10.1.7",
+            "UID": "2d08e5bd78978de1"
+          },
+          "Version": "10.1.7",
+          "Licenses": [
+            "MIT-0"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/nodemailer/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "on-exit-leak-free@2.1.2",
+          "Name": "on-exit-leak-free",
+          "Identifier": {
+            "PURL": "pkg:npm/on-exit-leak-free@2.1.2",
+            "UID": "14d1d9766c3d20e0"
+          },
+          "Version": "2.1.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/on-exit-leak-free/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "p-limit@2.3.0",
+          "Name": "p-limit",
+          "Identifier": {
+            "PURL": "pkg:npm/p-limit@2.3.0",
+            "UID": "4958558597fcea15"
+          },
+          "Version": "2.3.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/p-limit/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "p-locate@4.1.0",
+          "Name": "p-locate",
+          "Identifier": {
+            "PURL": "pkg:npm/p-locate@4.1.0",
+            "UID": "1162b9c44ee91d"
+          },
+          "Version": "4.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/p-locate/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "p-try@2.2.0",
+          "Name": "p-try",
+          "Identifier": {
+            "PURL": "pkg:npm/p-try@2.2.0",
+            "UID": "b7cbdb36a3c49ca5"
+          },
+          "Version": "2.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/p-try/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "parseley@0.13.1",
+          "Name": "parseley",
+          "Identifier": {
+            "PURL": "pkg:npm/parseley@0.13.1",
+            "UID": "f652c26ba0abe22b"
+          },
+          "Version": "0.13.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/parseley/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "path-exists@4.0.0",
+          "Name": "path-exists",
+          "Identifier": {
+            "PURL": "pkg:npm/path-exists@4.0.0",
+            "UID": "5aaa79f5094f7e95"
+          },
+          "Version": "4.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/path-exists/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "peberminta@0.10.0",
+          "Name": "peberminta",
+          "Identifier": {
+            "PURL": "pkg:npm/peberminta@0.10.0",
+            "UID": "de2faf76209c0979"
+          },
+          "Version": "0.10.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/peberminta/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "pino@10.3.1",
+          "Name": "pino",
+          "Identifier": {
+            "PURL": "pkg:npm/pino@10.3.1",
+            "UID": "e45b474540c6ab6b"
+          },
+          "Version": "10.3.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/pino/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "pino-abstract-transport@3.0.0",
+          "Name": "pino-abstract-transport",
+          "Identifier": {
+            "PURL": "pkg:npm/pino-abstract-transport@3.0.0",
+            "UID": "2f5640a9fb120e3c"
+          },
+          "Version": "3.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/pino-abstract-transport/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "pino-std-serializers@7.1.0",
+          "Name": "pino-std-serializers",
+          "Identifier": {
+            "PURL": "pkg:npm/pino-std-serializers@7.1.0",
+            "UID": "73103079b0579ed8"
+          },
+          "Version": "7.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/pino-std-serializers/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "pngjs@5.0.0",
+          "Name": "pngjs",
+          "Identifier": {
+            "PURL": "pkg:npm/pngjs@5.0.0",
+            "UID": "a0b47012612256f1"
+          },
+          "Version": "5.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/pngjs/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "process-warning@5.1.0",
+          "Name": "process-warning",
+          "Identifier": {
+            "PURL": "pkg:npm/process-warning@5.1.0",
+            "UID": "9e3cbd53d3b105e0"
+          },
+          "Version": "5.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/process-warning/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "punycode.js@2.3.1",
+          "Name": "punycode.js",
+          "Identifier": {
+            "PURL": "pkg:npm/punycode.js@2.3.1",
+            "UID": "8b1cfd614061b031"
+          },
+          "Version": "2.3.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/punycode.js/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "qrcode@1.5.4",
+          "Name": "qrcode",
+          "Identifier": {
+            "PURL": "pkg:npm/qrcode@1.5.4",
+            "UID": "514e060f8db496ea"
+          },
+          "Version": "1.5.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/qrcode/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "quick-format-unescaped@4.0.4",
+          "Name": "quick-format-unescaped",
+          "Identifier": {
+            "PURL": "pkg:npm/quick-format-unescaped@4.0.4",
+            "UID": "cf0aacfbf3ff0c14"
+          },
+          "Version": "4.0.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/quick-format-unescaped/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "react@19.3.0",
+          "Name": "react",
+          "Identifier": {
+            "PURL": "pkg:npm/react@19.3.0",
+            "UID": "1b0af1a4b513412e"
+          },
+          "Version": "19.3.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/react/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "react-dom@19.3.0",
+          "Name": "react-dom",
+          "Identifier": {
+            "PURL": "pkg:npm/react-dom@19.3.0",
+            "UID": "12a1e1e013818db0"
+          },
+          "Version": "19.3.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/react-dom/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "real-require@0.2.0",
+          "Name": "real-require",
+          "Identifier": {
+            "PURL": "pkg:npm/real-require@0.2.0",
+            "UID": "bcc90b8e28541d84"
+          },
+          "Version": "0.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/real-require/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "real-require@1.0.0",
+          "Name": "real-require",
+          "Identifier": {
+            "PURL": "pkg:npm/real-require@1.0.0",
+            "UID": "4b6dad8216b38402"
+          },
+          "Version": "1.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/thread-stream/node_modules/real-require/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "require-directory@2.1.1",
+          "Name": "require-directory",
+          "Identifier": {
+            "PURL": "pkg:npm/require-directory@2.1.1",
+            "UID": "9edc0f3ac64c11b4"
+          },
+          "Version": "2.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/require-directory/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "require-main-filename@2.0.0",
+          "Name": "require-main-filename",
+          "Identifier": {
+            "PURL": "pkg:npm/require-main-filename@2.0.0",
+            "UID": "1663962c3ec6b98d"
+          },
+          "Version": "2.0.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/require-main-filename/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "safe-stable-stringify@2.5.0",
+          "Name": "safe-stable-stringify",
+          "Identifier": {
+            "PURL": "pkg:npm/safe-stable-stringify@2.5.0",
+            "UID": "5a438bc11a692527"
+          },
+          "Version": "2.5.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/safe-stable-stringify/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "safer-buffer@2.1.2",
+          "Name": "safer-buffer",
+          "Identifier": {
+            "PURL": "pkg:npm/safer-buffer@2.1.2",
+            "UID": "cdf3536e56ce54f9"
+          },
+          "Version": "2.1.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/safer-buffer/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "scheduler@0.28.0",
+          "Name": "scheduler",
+          "Identifier": {
+            "PURL": "pkg:npm/scheduler@0.28.0",
+            "UID": "b3c64a90367dffb0"
+          },
+          "Version": "0.28.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/scheduler/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "selderee@0.12.0",
+          "Name": "selderee",
+          "Identifier": {
+            "PURL": "pkg:npm/selderee@0.12.0",
+            "UID": "efa8c8f4f3eb6237"
+          },
+          "Version": "0.12.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/selderee/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "set-blocking@2.0.0",
+          "Name": "set-blocking",
+          "Identifier": {
+            "PURL": "pkg:npm/set-blocking@2.0.0",
+            "UID": "37e7f49e136251c0"
+          },
+          "Version": "2.0.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/set-blocking/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "smart-buffer@4.2.0",
+          "Name": "smart-buffer",
+          "Identifier": {
+            "PURL": "pkg:npm/smart-buffer@4.2.0",
+            "UID": "67108c59cb121266"
+          },
+          "Version": "4.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/smart-buffer/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "socks@2.8.9",
+          "Name": "socks",
+          "Identifier": {
+            "PURL": "pkg:npm/socks@2.8.9",
+            "UID": "8af004dd4174556"
+          },
+          "Version": "2.8.9",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/socks/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "sonic-boom@4.2.1",
+          "Name": "sonic-boom",
+          "Identifier": {
+            "PURL": "pkg:npm/sonic-boom@4.2.1",
+            "UID": "d7f834ab90dff67b"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/sonic-boom/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "split2@4.2.0",
+          "Name": "split2",
+          "Identifier": {
+            "PURL": "pkg:npm/split2@4.2.0",
+            "UID": "97a75e29c99fc565"
+          },
+          "Version": "4.2.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/split2/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "string-width@4.2.3",
+          "Name": "string-width",
+          "Identifier": {
+            "PURL": "pkg:npm/string-width@4.2.3",
+            "UID": "4143e82dadf730b"
+          },
+          "Version": "4.2.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/string-width/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "strip-ansi@6.0.1",
+          "Name": "strip-ansi",
+          "Identifier": {
+            "PURL": "pkg:npm/strip-ansi@6.0.1",
+            "UID": "c11e51c27108eadc"
+          },
+          "Version": "6.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/strip-ansi/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "thread-stream@4.2.0",
+          "Name": "thread-stream",
+          "Identifier": {
+            "PURL": "pkg:npm/thread-stream@4.2.0",
+            "UID": "a8a510f699ef12dc"
+          },
+          "Version": "4.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/thread-stream/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "tlds@1.261.0",
+          "Name": "tlds",
+          "Identifier": {
+            "PURL": "pkg:npm/tlds@1.261.0",
+            "UID": "4df5bc12f2cbacc2"
+          },
+          "Version": "1.261.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/tlds/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "transport@0.0.1",
+          "Name": "transport",
+          "Identifier": {
+            "PURL": "pkg:npm/transport@0.0.1",
+            "UID": "d2cf3b2b0fcd6db1"
+          },
+          "Version": "0.0.1",
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/pino/test/fixtures/transport/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "tslib@2.8.1",
+          "Name": "tslib",
+          "Identifier": {
+            "PURL": "pkg:npm/tslib@2.8.1",
+            "UID": "5f14f89fd1bb159a"
+          },
+          "Version": "2.8.1",
+          "Licenses": [
+            "0BSD"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/tslib/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "uc.micro@2.1.0",
+          "Name": "uc.micro",
+          "Identifier": {
+            "PURL": "pkg:npm/uc.micro@2.1.0",
+            "UID": "cda2ca45217d384d"
+          },
+          "Version": "2.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/uc.micro/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "which-module@2.0.1",
+          "Name": "which-module",
+          "Identifier": {
+            "PURL": "pkg:npm/which-module@2.0.1",
+            "UID": "61527d45c1d45c9f"
+          },
+          "Version": "2.0.1",
+          "Licenses": [
+            "ISC"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/which-module/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "wrap-ansi@6.2.0",
+          "Name": "wrap-ansi",
+          "Identifier": {
+            "PURL": "pkg:npm/wrap-ansi@6.2.0",
+            "UID": "726e89b81c2b6e11"
+          },
+          "Version": "6.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/qrcode/node_modules/wrap-ansi/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "y18n@4.0.3",
+          "Name": "y18n",
+          "Identifier": {
+            "PURL": "pkg:npm/y18n@4.0.3",
+            "UID": "9542888756a3410d"
+          },
+          "Version": "4.0.3",
+          "Licenses": [
+            "ISC"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/qrcode/node_modules/y18n/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "yargs@15.4.1",
+          "Name": "yargs",
+          "Identifier": {
+            "PURL": "pkg:npm/yargs@15.4.1",
+            "UID": "5858e5e1a35e61d1"
+          },
+          "Version": "15.4.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/qrcode/node_modules/yargs/package.json",
+          "AnalyzedBy": "node-pkg"
+        },
+        {
+          "ID": "yargs-parser@18.1.3",
+          "Name": "yargs-parser",
+          "Identifier": {
+            "PURL": "pkg:npm/yargs-parser@18.1.3",
+            "UID": "a1db91d4a1a85a91"
+          },
+          "Version": "18.1.3",
+          "Licenses": [
+            "ISC"
+          ],
+          "Layer": {
+            "Digest": "sha256:4c7ae872150ee323c8bc385e5ed59ff7282ffce7b299d5b458d7fb12a4e301c4",
+            "DiffID": "sha256:4c6449bf0f40593f4e5c9d6cc6e9e250eaaa011a1ba960e491879ff34dbfc6ba"
+          },
+          "FilePath": "app/node_modules/qrcode/node_modules/yargs-parser/package.json",
+          "AnalyzedBy": "node-pkg"
+        }
+      ]
+    }
+  ]
+}
