@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-05",
+  "scope": "Read-only source audit for a GoHighLevel Prospecting equivalent; no prospecting functionality was added.",
+  "status": "COMPLETE - source inventory only",
+  "classification": "BUILT means an implemented route or module was found; PARTIAL means a bounded foundation exists but not the complete prospecting capability; ABSENT means no dedicated implementation was found; UNTESTED means source evidence exists but no provider-backed functional acceptance was run.",
+  "capabilities": [
+    {
+      "capability": "Business discovery and lead sourcing",
+      "classification": "PARTIAL",
+      "existing": ["Meta Lead Ads instant-form webhook and polling ingestion in server/modules/ads-leads.ts", "Google Ads lead-form webhook and contact upsert in server/modules/ads-google-leads.ts", "Google Places Text Search place lookup in server/modules/google-reviews.ts"],
+      "ui": ["web/src/pages/Ads.tsx", "web/src/pages/GoogleLeads.tsx", "web/src/pages/GoogleReviews.tsx"],
+      "apis": ["/hooks/ads/meta", "/hooks/ads/google-leads/:location", "/api/ads/leads", "/api/ads/google-leads", "/api/google-reviews/settings/find-place"],
+      "mcp": [],
+      "gap": "No complete prospect database, multi-source business search, enrichment pipeline, deduplication workspace or outbound prospecting campaign was found."
+    },
+    {
+      "capability": "Google Maps and Google Business Profile integration",
+      "classification": "PARTIAL",
+      "existing": ["Google Places API Text Search returns place candidates and review metadata", "Google Business Profile OAuth, account/location selection, review sync and local posts", "Stored Maps/review URLs and Google review reply/post actions"],
+      "ui": ["web/src/pages/GoogleReviews.tsx"],
+      "apis": ["/api/google-reviews/settings/find-place", "/api/google-reviews/business", "/api/google-reviews/business/locations", "/api/google-reviews/posts"],
+      "mcp": ["ghl_reply_google_review", "ghl_create_google_post"],
+      "integrations": ["Google Places API", "Google Business Profile API/OAuth"],
+      "gap": "Maps lookup is a place/review search, not a prospecting map or bulk business lead source; no dedicated Maps prospect import or GBP prospect workspace was found."
+    },
+    {
+      "capability": "Website and SEO audits",
+      "classification": "BUILT",
+      "existing": ["Funnel SEO analysis, arbitrary URL audit and structured-data/schema inspection/update"],
+      "ui": ["web/src/pages/SiteSeo.tsx"],
+      "apis": ["/api/seo-audit", "/api/funnels/:id/seo", "/api/funnel-pages/:id/schema"],
+      "mcp": ["ghl_site_seo_check", "ghl_seo_audit_url", "ghl_site_schema_set"],
+      "gap": "The audit is not yet part of a prospect record or combined marketing audit report."
+    },
+    {
+      "capability": "Reputation audit and review operations",
+      "classification": "PARTIAL",
+      "existing": ["Google review lookup, sync, rating/trend storage and reply/post operations", "Multi-source review connections, imports, review requests, public review pages and widgets", "AI-assisted review reply drafting and workflow events"],
+      "ui": ["web/src/pages/Reviews.tsx", "web/src/pages/ReviewSources.tsx", "web/src/pages/ReviewReplies.tsx", "web/src/pages/GoogleReviews.tsx"],
+      "apis": ["/api/reviews", "/r/:token", "/api/review-sources", "/api/review-items", "/api/review-items/:id/suggest-reply"],
+      "mcp": ["ghl_reply_google_review", "ghl_create_google_post"],
+      "gap": "Review operations exist, but no prospect-facing reputation audit that combines external listings, review velocity, sentiment and recommendations was found."
+    },
+    {
+      "capability": "Automated prospect scoring",
+      "classification": "PARTIAL",
+      "existing": ["Rule/model-based contact scoring, property and engagement events, decay, history, thresholds and workflow triggers"],
+      "ui": ["web/src/pages/LeadScoring.tsx"],
+      "apis": ["/api/lead-scoring/meta", "/api/lead-scoring/models", "/api/lead-scoring/recalculate", "/api/lead-scoring/contacts/:id", "/api/lead-scoring/scores"],
+      "mcp": ["ghl_lead_score"],
+      "gap": "Scoring is contact and rule based; no prospect-enrichment score using Maps, website, SEO, reputation and firmographic signals was found."
+    },
+    {
+      "capability": "Marketing audit report generation",
+      "classification": "PARTIAL",
+      "existing": ["SEO audit output and separate reputation, review, funnel and campaign data"],
+      "ui": ["web/src/pages/SiteSeo.tsx", "web/src/pages/GoogleReviews.tsx", "web/src/pages/Reviews.tsx"],
+      "apis": ["/api/seo-audit", "/api/funnels/:id/seo", "/api/review-items/summary"],
+      "mcp": ["ghl_site_seo_check", "ghl_seo_audit_url"],
+      "gap": "No single downloadable or shareable prospect marketing audit combining website, SEO, reputation, ads and recommended next actions was found."
+    },
+    {
+      "capability": "Prospect-to-CRM conversion",
+      "classification": "PARTIAL",
+      "existing": ["Incoming Meta/Google ad leads upsert contacts; normal contact/company APIs and opportunity pipelines provide CRM primitives"],
+      "ui": ["web/src/pages/Ads.tsx", "web/src/pages/GoogleLeads.tsx", "web/src/pages/Contacts.tsx", "web/src/pages/Opportunities.tsx"],
+      "apis": ["/api/ads/leads", "/api/ads/google-leads", "contact/company/opportunity APIs"],
+      "mcp": [],
+      "gap": "No one-click conversion from a Maps or audit result into a deduplicated contact, company, opportunity and attribution record was found."
+    },
+    {
+      "capability": "AI-powered prospecting and outreach",
+      "classification": "PARTIAL",
+      "existing": ["Workflow automation, AI/provider infrastructure, MCP tools, campaign channels and AI-assisted review reply drafting"],
+      "ui": ["web/src/pages/Campaigns.tsx", "web/src/pages/Apps.tsx", "web/src/pages/ReviewReplies.tsx"],
+      "apis": ["campaign/workflow APIs", "/api/review-items/:id/suggest-reply"],
+      "mcp": ["Existing CRM, SEO, lead-score and Google review/post MCP tools"],
+      "gap": "No dedicated prospect researcher, enrichment agent, personalized outbound sequence generator or consent-aware end-to-end prospecting agent was found. Provider-backed outreach acceptance is UNTESTED."
+    }
+  ],
+  "potential_architecture": {
+    "classification": "DESIGN ONLY",
+    "sequence": ["Create a prospect record and source adapters for approved Google Places/GBP and ad lead inputs.", "Run consented, rate-limited website, SEO and reputation collectors into a versioned audit schema.", "Reuse lead-scoring models with a separate prospect score and transparent evidence for every score component.", "Render an audit report that can be previewed, exported and converted into CRM records with deduplication and attribution.", "Use existing workflow, campaign, AI and MCP layers for approved outreach, with opt-out, audit logging and provider limits enforced."],
+    "external_dependencies": ["Google API project, Places API billing/quota and GBP OAuth approval", "Provider terms and lawful basis/consent for discovery, enrichment and outreach", "Email/SMS/provider credentials and an approved AI provider if automated copy is enabled"]
+  },
+  "security_and_scope": {
+    "source_only": true,
+    "provider_calls": false,
+    "customer_data_used": false,
+    "new_functionality_added": false,
+    "production_access": false
+  }
+}

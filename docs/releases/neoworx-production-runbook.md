@@ -103,6 +103,16 @@ Run smoke checks through operator ingress before opening public traffic. Use the
 
 Reopen ingress after the checks pass. Observe strict health, 5xx rates, restarts, login errors, disk and backup freshness for the approved observation window. Record the image ID, source, timestamp, metrics and operator decision. Trigger rollback or withdraw ingress if identity mismatches, strict health stays red, migration or integrity checks fail, permissions or subscription controls regress, or error rates breach the agreed limits.
 
+### 4.1 Final container hardening and digest pinning (prepared, not applied)
+
+Apply this only in a separately approved change window after candidate-compatible staging checks pass. Do not use `latest`, automatic pulls or builds. Preserve the current image, Compose file, data volume and rollback bundle before changing the service.
+
+For `gohigh`, the resolved Compose configuration must contain the approved image digest, `user: "1000:1000"`, `read_only: true`, `cap_drop: [ALL]`, only capabilities demonstrated as required by the candidate, `security_opt: [no-new-privileges:true]`, an explicit `/tmp` tmpfs and explicit writable data mounts. Verify ownership and write paths against a disposable copy before applying `read_only` to production.
+
+For Caddy, pin the separately approved Caddy image by digest, keep ports 80/443 TCP and UDP 443, retain the named `/data` and `/config` volumes, add `cap_drop: [ALL]` and `security_opt: [no-new-privileges:true]`, and use a tmpfs for other writable temporary paths. Do not force a non-root Caddy UID until the pinned image and low-port binding have been verified in staging. Validate the Caddyfile, effective Compose JSON, certificate chain and external HTTPS before reopening ingress.
+
+The acceptance record must include the actual container image IDs, resolved security options, UID/GID, writable mounts, strict health result, HTTPS result, backup freshness and rollback target. A hardening change is not a Node advisory decision and cannot close the Node gate.
+
 ## 5. Roll back or restore
 
 1. Re-enable maintenance mode, stop writes, capture diagnostic timestamps and logs privately, and stop only `gohigh`. Preserve the failed candidate and the data it touched. A first launch ends with ingress withdrawn, the service stopped and its data retained for review.
@@ -139,6 +149,16 @@ Do not mark the release GO until an authorised VPS operator records the followin
 | Monitoring and incident response | Strict health, 5xx, restart, login-error, disk and backup-age alerts, delivery test, named owner and rollback instructions | **OPEN — VPS access required** |
 
 Keep private credentials, environment values, backup keys and customer data out of the shared release evidence. Do not inspect or change n8n or PostgreSQL merely to close this checklist; record only the approved dependency and preservation state.
+
+The VPS access-dependent rows above were verified during the authorised Step 12.27 preflight. The remaining monitoring blocker is external alert destination, credentials and delivery testing, not VPS access.
+
+### 6.1 External backup and alert completion procedure
+
+The VPS-local encrypted restic repository and isolated-volume restore are passing controls, but they are not an off-host recovery copy. The operator must choose one S3-compatible destination, create a bucket with versioning/retention appropriate to the recovery policy, create a scoped key limited to that bucket, and place the restic password in a separate root-only escrow. Then run a new snapshot, `restic check`, list the remote snapshot and restore into a new isolated volume. Do not delete the same-host repository until the remote restore passes.
+
+The lowest-friction candidates identified for this small VPS are Cloudflare R2 (S3-compatible, no internet egress fee and 10 GB-month free on the Standard tier; [official pricing](https://developers.cloudflare.com/r2/pricing/)) and Backblaze B2 (S3-compatible, first 10 GB free and $6.95/TB-month starting storage; [official pricing](https://www.backblaze.com/cloud-storage/pricing)). Storj is a viable encrypted S3-compatible alternative but has a $5 monthly minimum; Wasabi's 1 TB minimum active-storage charge makes it a poor fit for this workload. These are provider prices, not an approval to open an account or incur spend. Restic client-side encryption remains required regardless of provider.
+
+External alerting is similarly pending. Prefer a Healthchecks-style HTTPS ping or an approved webhook for the existing five-minute monitor; SMTP is a fallback. Store only the destination in a root-readable environment file with mode 0600, send a signed/secret URL over HTTPS, test both failure and recovery delivery, and record the timestamp and recipient without recording the URL or credentials. No alert credential is present in this repository or on the reviewed release evidence.
 
 ## 7. Node 22 HIGH release procedure
 

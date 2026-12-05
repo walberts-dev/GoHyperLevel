@@ -1007,14 +1007,35 @@ describe('public pages and the booking API', () => {
     const team = await makeCal('Team Seite', { kind: 'round_robin' }, [{ user_id: ids.anna }]);
     const page = (await t.api.get(`/book/${team.slug}`)).data as string;
     expect(page).toContain('name="viewport"');
-    expect(page).toContain('lang="de"');
+    expect(page).toContain('lang="en"');
     expect(page).toContain('/api/public/team-calendars/');
+    expect(page).toContain('Book appointment');
+    expect(page).not.toContain('Termin wählen');
     expect(page).toContain('<main');
     expect(page).toContain("q.get('ab')");
     expect(page).toContain('prefers'.slice(0, 0) + 'min-height: 52px');
     // a team calendar with default settings (single, nothing special) still uses the plain page
     const quiet = await makeCal('Ruhig', { kind: 'single' });
     expect(((await t.api.get(`/book/${quiet.slug}`)).data as string)).toContain("get('ab')");
+  });
+
+  it('defaults team-calendar pages and validation to English while preserving German', async () => {
+    const cal = await makeCal('Team localisation', { kind: 'round_robin' }, [{ user_id: ids.anna }]);
+    const english = (await t.api.get(`/book/${cal.slug}`)).data as string;
+    expect(english).toContain('<html lang="en">');
+    expect(english).toContain('Choose a time');
+    expect(english).toContain('Loading available times …');
+    expect(english).not.toContain("toLocaleDateString('de-DE'");
+
+    const german = (await t.api.get(`/book/${cal.slug}?lang=de`)).data as string;
+    expect(german).toContain('<html lang="de">');
+    expect(german).toContain('Termin wählen');
+    expect(german).toContain("toLocaleDateString('de-DE'");
+
+    const englishError = await t.api.post(`/api/public/team-calendars/${cal.slug}/book?lang=en`, { start: at('10:00'), first_name: 'A', email: 'invalid', consent: true });
+    expect(englishError.data.error).toBe('Please enter a valid email address');
+    const germanError = await t.api.post(`/api/public/team-calendars/${cal.slug}/book?lang=de`, { start: at('10:00'), first_name: 'A', email: 'invalid', consent: true });
+    expect(germanError.data.error).toBe('Bitte eine gültige E-Mail-Adresse angeben');
   });
 
   it('validates the visitor\'s input and keeps bots out', async () => {

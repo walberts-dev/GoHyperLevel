@@ -134,9 +134,47 @@
       "production_hardening_applied": false
     }
   },
+  "follow_up_12_28": {
+    "team_calendar_localisation": {
+      "status": "SOURCE PATCH APPLIED; CANDIDATE EXECUTION BLOCKED",
+      "default_language": "English",
+      "german_preserved": true,
+      "scope": "Separate team-calendar payment, routing, waitlist, manage, reschedule, cancellation, validation and public error renderer",
+      "files": ["server/services/teamcal-pages.ts", "server/modules/teamcal-public.ts", "tests/teamcal.test.ts"],
+      "regression": "Targeted English-default/German-explicit page and validation regression added; execution requires Node/npm/Vitest or a rebuilt disposable test image.",
+      "candidate": "The preserved r34 image is unchanged and does not contain this source patch; no rebuild was performed."
+    },
+    "targeted_test_gate": {
+      "status": "BLOCKED",
+      "reason": "Windows has no node, npm, npx, pnpm, yarn or local node_modules; the preserved r34 image contains Node v22.23.5 but no source tree or Vitest runner.",
+      "static_checks": ["git diff --check PASS", "read-only existing Docker inventory PASS"],
+      "security_scope": "Existing focused security and local onboarding suites were not repeated; no new runtime security evidence is claimed for the unbuilt source patch."
+    },
+    "offhost_backup_options": {
+      "status": "PENDING EXTERNAL ACCOUNT AND CREDENTIALS",
+      "recommended": "Cloudflare R2 if an existing Cloudflare account is available; Backblaze B2 is the fallback.",
+      "alternatives": ["Storj", "Wasabi not recommended for this small workload because of its 1 TB minimum active-storage charge"],
+      "required_inputs": ["S3-compatible endpoint and bucket", "scoped access key", "separate restic-password escrow", "authorised remote snapshot and isolated restore test"]
+    },
+    "external_monitoring": {
+      "status": "PENDING EXTERNAL ALERT DESTINATION AND CREDENTIALS",
+      "local_monitor": "Existing five-minute health, container, disk and backup-age checks remain passing.",
+      "required_inputs": ["Healthchecks-style HTTPS ping or approved webhook, or SMTP credentials", "alert recipient/owner", "authorised failure and recovery delivery test"]
+    },
+    "hardening": {
+      "status": "PREPARED; NOT APPLIED",
+      "procedure": "Digest-pin the approved app and Caddy images, verify app UID 1000/write paths in staging, use read-only root filesystems with explicit writable mounts/tmpfs, cap-drop=ALL, documented capability additions and no-new-privileges, then record the resolved Compose and rollback evidence.",
+      "production_change": false
+    },
+    "prospecting_audit": {
+      "status": "COMPLETE - READ-ONLY SOURCE AUDIT",
+      "evidence": "evidence/2026-12-04-local/prospecting-feature-audit.json",
+      "summary": "Ad lead ingestion, SEO audits, Google review/GBP operations, rule-based lead scoring and CRM primitives exist. A complete Maps prospect database, combined marketing audit, audit-to-CRM conversion and dedicated AI prospecting agent are not present as a cohesive feature."
+    }
+  },
   "remaining_approval_gates": [
     "Provide and authorise an off-host encrypted backup destination, scoped credentials and secure restic-password escrow, then test recovery from that destination.",
-    "Provide and authorise alert-delivery credentials and perform a controlled alert test.",
+    "Provide and authorise alert-delivery credentials and perform a controlled failure and recovery alert test.",
     "Approve a deployment window for candidate-compatible container hardening and digest-pinned image configuration.",
     "Record the Node 22 HIGH advisory applicability and fixed-version decision.",
     "Separately authorise any future cloud n8n installation."
