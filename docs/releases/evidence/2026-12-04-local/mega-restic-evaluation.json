@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-05",
+  "status": "COMPATIBLE - AUTHENTICATED ACCEPTANCE PENDING",
+  "decision": "Replace the proposed Cloudflare R2 target with the existing MEGA Cloud account through the rclone MEGA backend. Do not create an account or touch existing MEGA files.",
+  "compatibility": {
+    "restic_backend": "rclone:<remote>:<path>",
+    "transport_process": "restic starts rclone serve restic --stdio",
+    "encryption": "Restic encrypts and authenticates the repository; the rclone MEGA backend also supports its own client-side encryption. Keep the two password domains separate.",
+    "known_limits": ["MEGA account/session authentication", "duplicate-file behavior can confuse rclone", "large listings may increase memory use"],
+    "official_sources": [
+      "https://rclone.org/mega/",
+      "https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html?highlight=rclone",
+      "https://rclone.org/docs/"
+    ]
+  },
+  "authentication": {
+    "required": ["existing MEGA email", "existing MEGA password", "current 2FA code if enabled", "MEGA encryption keys initialized by a normal browser login", "separately escrowed rclone config password", "separately escrowed Restic repository password"],
+    "safe_handling": "Enter the MEGA password and 2FA interactively; encrypt the rclone config; keep config, config password and Restic password root-only; never place credentials in shell history, unit files, arguments, repository, PR or evidence.",
+    "live_status": "NOT VERIFIED: no Windows rclone binary, MEGA remote or credentials were present; no MEGA file or account content was accessed."
+  },
+  "quota_and_retention": {
+    "quota_status": "PENDING AUTHENTICATED VERIFICATION",
+    "verification": "Confirm free space in the MEGA web storage view and with rclone about mega: where supported; otherwise use rclone size on the newly authorised dedicated path.",
+    "proposed_retention": "48 hourly, 14 daily and 6 monthly snapshots, applied only after the first remote snapshot and integrity check pass.",
+    "headroom": "Record quota, repository size, snapshot count and retention estimate in the private operator record; do not put account details in shared evidence."
+  },
+  "integrity_and_recovery": {
+    "required_sequence": ["create a new dedicated remote path", "restic init", "one controlled backup", "restic snapshots", "restic check --read-data-subset=1/20", "restore latest snapshot to a new isolated volume or directory", "run SQLite PRAGMA integrity_check and compare approved record/hash evidence", "repeat after the first scheduled backup"],
+    "production_safety": "Never bind the recovery volume to production; keep the existing local Restic repository and timer unchanged until remote recovery passes.",
+    "live_status": "PENDING: requires authorised VPS authentication, MEGA authentication, quota confirmation, first remote write and isolated restore."
+  },
+  "preservation": {
+    "local_restic": "PRESERVED",
+    "existing_mega_files": "NOT ACCESSED, MOVED, PRUNED, DELETED OR OVERWRITTEN",
+    "new_cloud_accounts": "NONE"
+  }
+}

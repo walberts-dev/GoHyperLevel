@@ -190,7 +190,6 @@ const ENGLISH_TEAMCAL_COPY: readonly [string, string][] = [
   ['Gäste (optional)', 'Guests (optional)'],
   ['E-Mail-Adressen, eine pro Zeile', 'Email addresses, one per line'],
   ['Weitere Anmerkungen (optional)', 'Additional notes (optional)'],
-  ['Worum geht es?', 'What is this about?'],
   ['Webseite', 'Website'],
   ['Platz frei', 'Spot available'],
   ['Den Platz zu buchen', 'book the spot'],
@@ -271,7 +270,7 @@ export function bookingPage(app: App, cal: CalendarRow, cfg: TeamCalConfig, o: {
       ${s.ask_phone !== false ? '<label for="f-phone">Telefon</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">' : ''}
       <div id="questions"></div>
       ${guestsAllowed(cfg) ? `<label for="f-guests">Gäste (optional)</label><textarea id="f-guests" name="guests" rows="2" inputmode="email" placeholder="E-Mail-Adressen, eine pro Zeile"></textarea><p class="help">Bis zu ${guestsAllowed(cfg)} ${guestsAllowed(cfg) === 1 ? 'Person bekommt' : 'Personen bekommen'} eine Einladung mit dem Termin.</p>` : ''}
-      ${s.ask_notes !== false ? `<label for="f-notes">${cfg.questions.length ? 'Weitere Anmerkungen (optional)' : 'Worum geht es?'}</label><textarea id="f-notes" name="notes"></textarea>` : ''}
+      ${s.ask_notes !== false ? `<label for="f-notes">${cfg.questions.length ? 'Weitere Anmerkungen (optional)' : locale === 'de' ? 'Worum geht es?' : 'What is this about?'}</label><textarea id="f-notes" name="notes"></textarea>` : ''}
       <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="f-hp">Webseite</label><input id="f-hp" name="website" tabindex="-1" autocomplete="off"></div>
       <label class="check" for="f-consent"><input id="f-consent" type="checkbox" required> <span>${escapeHtml(cfg.consent_text)}</span></label>
       <div class="nav"><button type="submit" id="submit">${escapeHtml(submitLabel)}</button></div>

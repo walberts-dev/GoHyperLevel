@@ -151,10 +151,11 @@
       "security_scope": "Existing focused security and local onboarding suites were not repeated; no new runtime security evidence is claimed for the unbuilt source patch."
     },
     "offhost_backup_options": {
-      "status": "PENDING EXTERNAL ACCOUNT AND CREDENTIALS",
-      "recommended": "Cloudflare R2 if an existing Cloudflare account is available; Backblaze B2 is the fallback.",
-      "alternatives": ["Storj", "Wasabi not recommended for this small workload because of its 1 TB minimum active-storage charge"],
-      "required_inputs": ["S3-compatible endpoint and bucket", "scoped access key", "separate restic-password escrow", "authorised remote snapshot and isolated restore test"]
+      "status": "PENDING EXISTING MEGA AUTHENTICATION AND CREDENTIAL ESCROW",
+      "recommended": "Existing MEGA Cloud account through the rclone MEGA backend and restic rclone transport.",
+      "compatibility": "Supported by restic rclone: rclone serve restic --stdio passes the rclone remote:path to the MEGA backend; mandatory acceptance is a remote init, snapshot, check and isolated restore.",
+      "required_inputs": ["existing MEGA account with browser-initialised encryption keys", "interactive MEGA password and optional current 2FA code", "encrypted root-only rclone config and separate RCLONE_CONFIG_PASS escrow", "separate RESTIC_PASSWORD_FILE escrow", "authorised new dedicated MEGA repository path", "quota verification and isolated restore test"],
+      "preservation": "Existing local restic repository remains the primary local copy; no existing MEGA files are accessed, moved, deleted or overwritten by this review."
     },
     "external_monitoring": {
       "status": "PENDING EXTERNAL ALERT DESTINATION AND CREDENTIALS",
@@ -173,7 +174,7 @@
     }
   },
   "remaining_approval_gates": [
-    "Provide and authorise an off-host encrypted backup destination, scoped credentials and secure restic-password escrow, then test recovery from that destination.",
+    "Authorise a new dedicated MEGA repository path, complete interactive rclone authentication, escrow the encrypted rclone config password and separate restic repository password, then test remote recovery from that destination.",
     "Provide and authorise alert-delivery credentials and perform a controlled failure and recovery alert test.",
     "Approve a deployment window for candidate-compatible container hardening and digest-pinned image configuration.",
     "Record the Node 22 HIGH advisory applicability and fixed-version decision.",

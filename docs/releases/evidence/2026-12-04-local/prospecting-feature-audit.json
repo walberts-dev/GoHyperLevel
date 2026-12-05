@@ -2,6 +2,16 @@
   "date": "2026-12-05",
   "scope": "Read-only source audit for a GoHighLevel Prospecting equivalent; no prospecting functionality was added.",
   "status": "COMPLETE - source inventory only",
+  "product_registration": {
+    "name": "NeoWorx AI Prospecting Agent",
+    "status": "PLANNED",
+    "basis": "This source audit is complete; implementation is intentionally deferred until product, provider, privacy and outreach approvals are recorded.",
+    "reusable_hyperlevel_opportunities": [
+      "Reuse contact, company, opportunity and attribution primitives for prospect-to-CRM conversion.",
+      "Reuse SEO, Google Places/Business Profile, review, campaign, workflow, AI and MCP layers as bounded adapters.",
+      "Reuse lead-scoring models with separate prospect evidence and consent-aware outreach controls."
+    ]
+  },
   "classification": "BUILT means an implemented route or module was found; PARTIAL means a bounded foundation exists but not the complete prospecting capability; ABSENT means no dedicated implementation was found; UNTESTED means source evidence exists but no provider-backed functional acceptance was run.",
   "capabilities": [
     {
