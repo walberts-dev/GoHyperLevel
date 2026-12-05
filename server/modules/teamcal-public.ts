@@ -108,14 +108,13 @@ export const teamCalPublicModule: Module = {
       const meta: Record<string, string> = {};
       if (typeof b._ab === 'string' && /^[A-Za-z0-9]{8,40}$/.test(b._ab)) meta.ab = b._ab;
       for (const k of ['_attr', '_page', '_utm_source', '_utm_medium', '_utm_campaign', '_utm_term', '_utm_content', '_gclid', '_fbclid', '_ref']) if (typeof b[k] === 'string' && b[k]) meta[k] = b[k].slice(0, 400);
-      let r: BookResult;
       try {
-        r = await bookTeam(app, cal, { start: String(b.start ?? ''), first_name: b.first_name, last_name: b.last_name, email: b.email, phone: b.phone, notes: b.notes, answers: b.answers, consent: b.consent === true, meta, via: typeof b.via === 'string' ? b.via : undefined, waitlist: b.waitlist === true, guests: b.guests }, {});
+        const r = await bookTeam(app, cal, { start: String(b.start ?? ''), first_name: b.first_name, last_name: b.last_name, email: b.email, phone: b.phone, notes: b.notes, answers: b.answers, consent: b.consent === true, meta, via: typeof b.via === 'string' ? b.via : undefined, waitlist: b.waitlist === true, guests: b.guests }, {});
+        if (r.status === 'confirmed') app.services.attribution?.capture(ctx, cal.location_id, r.appointment.contact_id, 'booking', { attr: meta._attr, page: meta._page, params: meta });
+        return publicResult(r);
       } catch (error) {
         localizedError(locale, error);
       }
-      if (r.status === 'confirmed') app.services.attribution?.capture(ctx, cal.location_id, r.appointment.contact_id, 'booking', { attr: meta._attr, page: meta._page, params: meta });
-      return publicResult(r);
     });
 
     // --- paying -----------------------------------------------------------------------------------------------------
