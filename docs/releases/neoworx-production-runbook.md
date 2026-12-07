@@ -222,4 +222,39 @@ The independent cloud n8n service is deployed at `https://aios.neoworx.ai` using
 
 The n8n container retains a read-only root filesystem, dropped capabilities, `no-new-privileges`, bounded CPU/memory and a private internal database network. n8n `3.4.5` also requires a bounded writable cache at `/home/node/.cache`; this is supplied as a `128 MiB` `noexec,nosuid` tmpfs. Preserve the rollback copy before any future compose change. Do not reset either named volume.
 
-Before backup configuration or commercial workflow activation, the operator must privately complete the initial owner registration at the setup page. Then perform authenticated login, a fictional workflow execution, a webhook request, persistence and restart recovery. Store the n8n encryption key and database password only in the root-only environment file and the separately approved password escrow; never record them in shared evidence. The HyperLevel Node 22 security gate remains independent and unchanged.
+Before commercial workflow activation, the operator must privately complete the initial owner registration at the setup page. That gate is complete. Native MCP OAuth is connected, 23 official tools are callable, six audited NTOS workflows are imported inactive, and the synthetic recruitment workflow passed manual execution using pinned fictional data. A live staging webhook/persistence check remains gated on the existing Baserow token/table mapping, Tally webhook configuration and HyperLevel API credential. Store the n8n encryption key and database password only in the root-only environment file and the separately approved password escrow; never record them in shared evidence. The HyperLevel Node 22 security gate remains independent and unchanged.
+
+### 8.1 Secure Codex control bridge
+
+Use the installed n8n native MCP before considering any third-party connector. n8n `3.4.5` supports the documented native workflow search, workflow-level exposure, testing and create/edit capabilities. Instance-level MCP is enabled and OAuth is complete. The refreshed Codex registry exposes 23 tools, including workflow search, creation, update, validation, manual execution and execution inspection. The exact verified tool names and granted scopes are recorded in `evidence/2026-12-07-local/n8n-control-bridge.json`.
+
+```powershell
+codex mcp add n8n --url "https://aios.neoworx.ai/mcp-server/http"
+codex mcp login n8n
+```
+
+Approve the browser consent privately. Do not paste OAuth tokens, refresh tokens or API keys into chat, source control or workflow JSON. Keep all customer-facing workflows unexposed and inactive until backup/recovery acceptance passes. The native MCP path is preferred because it keeps authentication in the supported Codex client flow.
+
+The repository fallback is `node bridge/n8n-control.mjs`. It supports `templates`, `audit`, `list`, `get`, `import`, `update`, `test` and `activate`; imports and updates force `active: false`, `test` requires `--confirm-test`, and `activate` requires `--confirm-activation`. Set `N8N_BASE_URL` if the endpoint changes and set `N8N_API_KEY_FILE` to a file readable only by the operator or root. Grant only workflow list/read/create/update and execution read/list scopes for the fictional acceptance phase. Add credential, community-package, delete or activation scopes only after a separately approved operation. Record the key's owner, expiry, scopes, storage path and revocation steps in KeePassXC, but never the key in this repository.
+
+Every imported template must pass the bridge audit and a human review of nodes, credentials, request destinations, expressions, webhooks, community packages and permissions. Reject code/command/file/SSH nodes, embedded secrets, private or non-HTTPS targets and unapproved dynamic destinations. Keep new workflows inactive. Require human confirmation for destructive actions, production activation and sensitive transfers; use synthetic fixtures for test execution.
+
+### 8.2 n8n backup and isolated recovery acceptance
+
+This gate is separate from the existing HyperLevel backup acceptance. After explicit approval for the n8n data payload, extend the existing encrypted Restic workflow without changing its repository password, rclone encryption password, MEGA path or current HyperLevel jobs:
+
+1. Dump PostgreSQL from the running `n8n-postgres-1` container with `pg_dump --format=custom --no-owner --no-privileges` into a root-only temporary directory. Do not print the dump or any environment values.
+2. Snapshot the existing `aios_n8n_data` and `aios_n8n_postgres_data` volumes plus the dump and a non-secret manifest into the existing local Restic repository, tagged `n8n`.
+3. Copy only the `n8n`-tagged snapshot to `rclone:mega:WALBERTS VENTURES/INFRASTRUCTURE/BACKUPS/HyperLevel`; apply n8n-specific retention without pruning other tags or unrelated MEGA paths.
+4. Run `restic check --read-data-subset=5%` against both local and MEGA repositories, record only timestamps, snapshot IDs, hashes and result status, and send failure state through the existing monitoring path.
+5. Restore the latest MEGA snapshot into a disposable directory/volumes and start an isolated PostgreSQL plus n8n pair with no public ports. Verify the dump restores, the n8n data volume is readable, the existing encryption key decrypts stored credentials, the fictional workflow runs, and restart recovery succeeds. Remove only the disposable restore resources after evidence is captured.
+
+The owner explicitly approved the n8n/PostgreSQL application-data transfer on 8 December 2026. Acceptance passed: dedicated repository `477f3a6903` at the requested path received local snapshot `7e6a4984` and MEGA snapshot `8fef9318`; local and MEGA `restic check --read-data-subset=5%` passed; the custom PostgreSQL dump restored 405 tables in a disposable PostgreSQL container; the restored n8n data volume started the pinned image and passed `/healthz` on an internal-only network; and all disposable containers, volumes, networks and restore directories were removed. The HyperLevel repository, HyperLevel tags and existing backup jobs were not pruned or modified. No production data is processed before human workflow activation approval. KeePassXC must contain recovery notes for the n8n encryption key, database credential, Restic password, rclone config password and MEGA recovery material; values remain outside source control and chat transcripts.
+
+### 8.4 NTOS acceptance result
+
+The six audited templates are present in n8n and inactive. The synthetic recruitment workflow `oGEizJRVRBDPmeO6` uses a webhook-shaped Tally intake, immediately persists raw applicant data through the core Baserow node, then calculates a deterministic screening score. Validation passed for three nodes; pinned manual execution `1` passed with `candidate_score=80`, `candidate_status=screening` and `synthetic_test=true`. The Baserow node was pinned, so no live record was created. The installed instance has no Tally node; the existing Tally form must continue to deliver to the webhook boundary or a separately approved community-package decision is required. The missing private configuration is limited to the Baserow token/table mapping, Tally webhook/signature settings and HyperLevel API credential/base URL. All workflows remain inactive until human approval.
+
+### 8.3 ChatGPT Plus boundary
+
+Do not install a third-party ChatGPT Desktop plugin as part of this release. OpenAI's public documentation describes local MCP apps in Desktop-only plugins, but does not establish Plus support for a private full write-capable custom MCP connection. Treat that path as an optional future investigation, not as a control-plane dependency; use native Codex OAuth first.
