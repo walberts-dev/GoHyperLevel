@@ -1,6 +1,6 @@
 {
   "date": "2026-12-07",
-  "status": "PASS - encrypted off-host backup and isolated recovery; external alert delivery pending; production remains NO-GO",
+  "status": "PASS - encrypted off-host backup, isolated recovery and Healthchecks delivery; UptimeRobot deferred; production remains NO-GO",
   "scope": "Authorised root-only RackZar VPS changes for the existing MEGA Cloud account; no application deployment or image change",
   "rclone": {
     "version": "v1.76.0",
@@ -73,7 +73,7 @@
     ]
   },
   "remaining_gates": [
-    "Provide a private Healthchecks.io ping URL and named email destination; test failure and recovery delivery.",
+    "UptimeRobot or equivalent external HTTPS availability monitoring is deferred as nonessential.",
     "Close the announced Node 22 HIGH advisory decision using official Node.js publication data.",
     "Approve production container hardening and digest-pinned candidate deployment window.",
     "Complete production-specific recovery and rollback acceptance for the exact approved image."
