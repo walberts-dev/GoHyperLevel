@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-07",
+  "scope": "secure n8n control bridge and recovery gate",
+  "endpoint": "https://aios.neoworx.ai",
+  "installed_n8n": "3.4.5",
+  "image_digest": "sha256:099941b764c43f6f3acd2683714fe32abb3a7eb3a2f3cb9ace1c7ad9bd0d668d",
+  "owner_registration": "PASS_OPERATOR_CONFIRMED",
+  "official_api_probe": {
+    "path": "/api/v1/workflows",
+    "status": 401,
+    "interpretation": "Authentication is required; no credential was sent or recorded."
+  },
+  "native_mcp_probe": {
+    "path": "/mcp-server/http",
+    "status": "ENABLED_AND_CALLABLE",
+    "interpretation": "Native MCP is enabled and the refreshed Codex registry exposes 23 official n8n tools. OAuth is active; no token values were recorded."
+  },
+  "oauth_storage": {
+    "codex_config_entry": "PRESENT_URL_ONLY",
+    "token_values_recorded": false,
+    "callback_restriction": "NOT_INDEPENDENTLY_VERIFIABLE_FROM_THIS_RUNTIME",
+    "status": "CONFIGURED_OPERATOR_CONFIRMED"
+  },
+  "bridge": {
+    "path": "bridge/n8n-control.mjs",
+    "auth": "official API key from N8N_API_KEY_FILE or native MCP OAuth",
+    "default_new_workflow_state": "inactive",
+    "destructive_delete_command": false,
+    "explicit_test_and_activation_flags": true,
+    "template_audit": [
+      "core-node allowlist",
+      "code/command/file/SSH node block",
+      "embedded secret detection",
+      "HTTPS/private-target checks",
+      "dynamic and external-host review",
+      "credential-data rejection"
+    ]
+  },
+  "mcp_tool_registry": {
+    "current_codex_runtime": "REGISTERED_23_TOOLS",
+    "tools": [
+      "archive_workflow",
+      "create_workflow_from_code",
+      "execute_workflow",
+      "get_node_types",
+      "get_workflow_best_practices",
+      "get_workflow_details",
+      "get_workflow_execution",
+      "get_workflow_history",
+      "get_workflow_sdk_reference",
+      "get_workflow_version",
+      "get_workflow_versions_diff",
+      "list_workflow_tags",
+      "prepare_workflow_pin_data",
+      "publish_workflow",
+      "restore_workflow_version",
+      "search_nodes",
+      "search_workflow_executions",
+      "search_workflows",
+      "test_workflow",
+      "unpublish_workflow",
+      "update_workflow",
+      "validate_node_config",
+      "validate_workflow"
+    ],
+    "workflow_discovery_creation_edit_validation_execution": "PASS",
+    "activation": "AVAILABLE_BUT_NOT_USED",
+    "granted_scopes": [
+      "execution:delete",
+      "execution:list",
+      "execution:read",
+      "execution:reveal",
+      "workflow:create",
+      "workflow:delete",
+      "workflow:disableRedaction",
+      "workflow:enableRedaction",
+      "workflow:execute",
+      "workflow:execute-chat",
+      "workflow:export",
+      "workflow:import",
+      "workflow:list",
+      "workflow:move",
+      "workflow:publish",
+      "workflow:read",
+      "workflow:share",
+      "workflow:unpublish",
+      "workflow:unshare",
+      "workflow:update"
+    ],
+    "scope_note": "The owner OAuth grant is broader than the minimum acceptance policy. No publish, activate, share, delete or production execution operation was used."
+  },
+  "ntos_templates": {
+    "count": 6,
+    "status": "IMPORTED_INACTIVE",
+    "active": false,
+    "node_policy": "core manual/webhook/http-request only",
+    "credentials_embedded": false,
+    "workflow_ids": [
+      "qcEnNybRVBFRdm6X",
+      "PMmOpRF8afscTX2p",
+      "WXY8idmk1e725n6A",
+      "d3Pe3mc61csZmQdP",
+      "M5fWkRKq1wzHiOXo",
+      "MgjBhrGgK8AgzTrN"
+    ],
+    "import_evidence": "All six appear in n8n search with active=false; HTTP Request credentials remain unassigned and require private setup.",
+    "production_activation": "requires human approval"
+  },
+  "recruitment_pipeline": {
+    "workflow_id": "oGEizJRVRBDPmeO6",
+    "workflow_name": "NTOS: Synthetic applicant to Baserow",
+    "status": "PASS_SYNTHETIC_MANUAL_EXECUTION",
+    "active": false,
+    "validation": "PASS_3_NODES",
+    "execution_id": "1",
+    "execution_status": "success",
+    "fixture": "Synthetic Applicant / applicant@example.test / four years experience",
+    "result": "candidate_score=80; candidate_status=screening; synthetic_test=true",
+    "live_writes": "NONE_BASEROW_NODE_PINNED",
+    "tally": "No installed Tally node; webhook-shaped intake preserves the existing Tally integration boundary.",
+    "baserow": "Core Baserow row-create node configured with placeholders and a private credential reference; no real table was written."
+  },
+  "staging_webhook_check": {
+    "execution_id": "2",
+    "status": "BLOCKED_BEFORE_WRITE",
+    "trigger": "POST /webhook/ntos-tally-applicant",
+    "fixture": "Synthetic StagingApplicant / staging-applicant@example.test",
+    "failure_node": "Store raw applicant",
+    "failure_reason": "Node does not have any credentials set",
+    "persistence_result": "NO_BASEROW_WRITE_CONFIRMED",
+    "required_before_retry": [
+      "Assign an existing least-privilege baserowTokenApi credential",
+      "Replace the table placeholder with the existing NTOS applicants table ID",
+      "Confirm field mapping and duplicate key policy"
+    ]
+  },
+  "operational_safety_checks": {
+    "duplicate_applicant_prevention": "BLOCKED_ABSENT",
+    "duplicate_finding": "Current workflow creates a row without an email lookup, idempotency key or unique-field enforcement.",
+    "error_handling": "BLOCKED_ABSENT",
+    "error_finding": "No Error Trigger, shared error workflow, retry policy or failure branch is configured.",
+    "founder_notifications": "BLOCKED_ABSENT",
+    "notification_finding": "No founder notification node or delivery credential is configured for failures or new applicants."
+  },
+  "essential_missing_configuration": [
+    "NTOS Baserow token credential, existing applicants table ID and field mapping",
+    "Existing Tally form webhook destination and any required signing-secret verification",
+    "HyperLevel API credential and approved base URL for the six imported customer-facing templates"
+  ],
+  "backup_recovery_gate": {
+    "existing_hyperlevel_local_restic": "PRESERVED",
+    "existing_hyperlevel_mega_restic": "PRESERVED",
+    "n8n_mega_repository": "477f3a6903",
+    "n8n_mega_path": "WALBERTS VENTURES/INFRASTRUCTURE/BACKUPS/n8n",
+    "local_snapshot": "7e6a4984",
+    "mega_snapshot": "8fef9318",
+    "retention": "7 latest, 14 daily, 8 weekly, 6 monthly, n8n tag only",
+    "integrity_check": "PASS_LOCAL_AND_MEGA_READ_DATA_SUBSET_5_PERCENT",
+    "postgres_dump_restore": "PASS_405_TABLES",
+    "isolated_n8n_startup": "PASS_PINNED_IMAGE_HEALTHZ",
+    "isolated_resources": "REMOVED",
+    "real_applicant_or_client_data": "PROHIBITED_UNTIL_HUMAN_ACTIVATION_APPROVAL"
+  },
+  "chatgpt_plus_private_plugin": "NOT_ESTABLISHED_AND_NOT_INSTALLED",
+  "ntos_activation": "NO_GO_PENDING_BASEROW_TALLY_CONFIG_DUPLICATE_GUARD_ERROR_ROUTING_FOUNDER_ALERTS_AND_HUMAN_APPROVAL",
+  "secrets_recorded": false
+}

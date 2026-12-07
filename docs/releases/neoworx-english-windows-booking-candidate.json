@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-04",
+  "status": "Verified locally for public booking localisation. Production NO-GO pending Node 22 HIGH advisory decision and authorised VPS acceptance.",
+  "candidate_id": "booking-localisation-r34",
+  "tag": "neoworx-hyperlevel:english-be7c868-booking-r34",
+  "source": "be7c868520ebc34ed0b74901c91745088d869ad3",
+  "previous_verified_candidate": {
+    "manifest": "sha256:cd210195c5bc8c8bd4f71b83f20d4e96ef8fd78ecb9160929fba0ef8cf192613",
+    "tag": "neoworx-hyperlevel:english-e6a7bca-alpine-r32-zlib",
+    "retained": true
+  },
+  "build": {
+    "recipe": "docs/releases/evidence/2026-12-04-local/booking-candidate.Dockerfile",
+    "recipe_sha256": "6e4ae76205186c6213374af64e7e4d01d1d609b78e44ddc260885bc2ffedd1ff",
+    "base_image": "neoworx-hyperlevel:english-e6a7bca-alpine-r32-zlib",
+    "base_manifest": "sha256:cd210195c5bc8c8bd4f71b83f20d4e96ef8fd78ecb9160929fba0ef8cf192613",
+    "platform": "linux/amd64",
+    "registry_digest": null
+  },
+  "image": {
+    "manifest_digest": "sha256:6b0f980271e4257e69a7974527bdf53158d4dd707eae667db04cb07737af40cf",
+    "tag_index_digest": "sha256:4e30f43c7aea1c4c200559d88838d7ce8c7628cbfb91a7b30dd03e309bae2a41",
+    "oci_config_digest": "sha256:b923232fec8bfa3d8b7be299e654eb6121985bd3bf0802830951bb61c4782ab1",
+    "docker_archive_config_digest": "sha256:c19d9a1111b2ce675e0794c623202c8fd2d10761ff6283a8341ce02c60cac0c3",
+    "docker_archive_sha256": "1e9ac5e97d598566761e9f0aa86bad74bb4d1220f3cd435bf1147196d55f63d9",
+    "oci_archive_sha256": "fd5db87f1abcc596805d12442af0049c7b44c9c50d896502eaafdf37e04db70c",
+    "source_commit": "be7c868520ebc34ed0b74901c91745088d869ad3"
+  },
+  "node": {
+    "node": "v22.23.5",
+    "openssl": "3.5.9",
+    "sharedOpenSSL": false,
+    "quic": false,
+    "runtime_probe": "evidence/2026-12-04-local/node-openssl-runtime.json",
+    "node_22_high_advisory": "undetermined; official announcement remains unpublished beyond HIGH severity and affected release lines"
+  },
+  "security": {
+    "scanner": "Trivy 0.77.0",
+    "scanner_image_digest": "sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+    "scan_target": "preserved extracted OCI layout",
+    "database": {
+      "Version": 2,
+      "NextUpdate": "2026-12-05T13:10:37.24787724Z",
+      "UpdatedAt": "2026-12-04T13:10:37.247877461Z",
+      "DownloadedAt": "2026-12-04T15:22:44.736978195Z"
+    },
+    "counts": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "UNKNOWN": 0
+    },
+    "packages_scanned": {
+      "alpine": 19,
+      "node-pkg": 93
+    },
+    "report_sha256": "aa9bd42658bef7e85314cd67a4adc6edbf19553cc1a98c81a90ba7de935f92bb",
+    "docker_archive_scan": "BLOCKED: Trivy rejected the preserved Docker-save transport with invalid tar/index errors; the same candidate was scanned from its extracted OCI layout.",
+    "r33_disposition": "REJECTED: the intermediate generic-base build exposed 3 HIGH and 11 MEDIUM findings; it is retained outside the approved candidate.",
+    "sbom": {
+      "cyclonedx_sha256": "5c71ee5b12badafdca51dc4d1baa78886685d92c663db0e93f6aaf64e820ac6a",
+      "spdx_sha256": "6e05349cb40b0281959cb34fe7400d1abf39df97181844e66662c28f7fab58f8"
+    }
+  },
+  "functional_acceptance": {
+    "evidence": "evidence/2026-12-04-local/public-booking-localisation.json",
+    "status": "PASS",
+    "checks": [
+      "Public booking without lang defaults to English",
+      "Explicit lang=de preserves German booking copy",
+      "English and German validation messages are localized",
+      "Fictional booking and customer data are preserved",
+      "German manage page renders localized status and actions",
+      "English manage page renders localized status and actions",
+      "English cancellation state and new-booking link pass"
+    ],
+    "runtime_container": "hyperlevel-booking-be7c868-r34",
+    "network": "hyperlevel-booking-be7c868-r34-net",
+    "security_opt": "no-new-privileges:true",
+    "health": "healthy"
+  },
+  "preservation": {
+    "n8n": "not modified",
+    "postgresql": "not modified",
+    "previous_candidate": "retained",
+    "archives": "retained outside version control",
+    "production": "not accessed",
+    "publication": "not performed",
+    "merge": "not performed"
+  },
+  "artifact_root": "hyperlevel-local-release/booking-localisation-r34"
+}

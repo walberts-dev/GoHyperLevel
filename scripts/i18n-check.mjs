@@ -222,6 +222,8 @@ export function scanSource(rel, src, { catalogKeys = new Set(), scan = true, onl
     }
     const s = textOf(n);
     if (s !== undefined) literals.add(s);
+    // Runtime-composed server messages use the same numbered placeholders as their catalogues.
+    if (ts.isTemplateExpression(n)) literals.add(n.head.text + n.templateSpans.map((span, i) => `{v${i}}${span.literal.text}`).join(''));
     n.forEachChild(visit);
   };
   visit(sf);

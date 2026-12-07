@@ -3,6 +3,7 @@ import { jsonForScript, noscriptNotice, publicPage } from '../core/page.js';
 import { escapeHtml } from '../core/template.js';
 import { centsToMoney } from '../core/util.js';
 import { formatInTz } from '../core/time.js';
+import type { UiLocale } from '../modules/language.js';
 import type { CalendarRow } from '../modules/calendars.js';
 import { durationChoices, guestsAllowed, mayChange, multiAllowed, VIDEO_LABEL, type TeamCalConfig } from './teamcal-model.js';
 
@@ -97,8 +98,132 @@ const money = (c: number, cur: string) => centsToMoney(c, cur);
 
 const nl = (s: string) => escapeHtml(s).replace(/\n/g, '<br>');
 
+const ENGLISH_TEAMCAL_COPY: readonly [string, string][] = [
+  ['Die freien Zeiten konnten nicht geladen werden.', 'Available times could not be loaded.'],
+  ['Wird ein Platz frei, bekommst du eine E-Mail mit einem Link, der ihn 24 Stunden für dich reserviert.', 'If a spot opens, you will receive an email with a link that reserves it for 24 hours.'],
+  ['Zahlung erhalten – dein Termin ist bestätigt! ✅ Die Bestätigung kommt per E-Mail.', 'Payment received – your appointment is confirmed! ✅ A confirmation will be sent by email.'],
+  ['Die Zahlung wurde abgebrochen. Deine Zeit ist noch bis ', 'Payment was cancelled. Your time is reserved until '],
+  ['Die Bestätigung dauert länger als gewöhnlich. Du bekommst eine E-Mail, sobald die Zahlung angekommen ist.', 'Confirmation is taking longer than usual. You will receive an email when the payment arrives.'],
+  ['Online absagen oder verschieben geht bis ', 'Online cancellation or rescheduling is available until '],
+  ['Online verschieben geht bis ', 'Online rescheduling is available until '],
+  ['Online absagen geht bis ', 'Online cancellation is available until '],
+  ['Dieser Termin kann online nicht verschoben werden.', 'This appointment cannot be rescheduled online.'],
+  ['Dieser Termin kann online nicht abgesagt werden.', 'This appointment cannot be cancelled online.'],
+  ['Bitte melde dich direkt, wenn etwas dazwischenkommt.', 'Please contact us directly if something comes up.'],
+  ['Über eine Erstattung entscheiden wir nach den oben genannten Regeln.', 'We will decide on a refund according to the policy above.'],
+  ['Absage- und Erstattungsregeln', 'Cancellation and refund policy'],
+  ['Die Erstattung wird geprüft – wir melden uns.', 'The refund is being reviewed – we will contact you.'],
+  ['Die Zahlung wurde erstattet.', 'The payment was refunded.'],
+  ['Termin wirklich absagen?', 'Cancel this appointment?'],
+  ['Termin gebucht!', 'Appointment booked!'],
+  ['Du stehst auf der Warteliste.', 'You are on the waitlist.'],
+  ['Eine Bestätigung kommt per E-Mail.', 'A confirmation will be sent by email.'],
+  ['Keine Verbindung – bitte noch einmal versuchen.', 'No connection – please try again.'],
+  ['Keine freien Zeiten an diesem Tag.', 'No available times on this day.'],
+  ['Keine freien Zeiten an diesem Tag', 'No available times on this day'],
+  ['Lade freie Zeiten …', 'Loading available times …'],
+  ['ausgebucht – Warteliste', 'Full – waitlist'],
+  ['Bitte JavaScript einschalten, um einen Termin zu buchen.', 'Please enable JavaScript to book an appointment.'],
+  ['Bitte JavaScript einschalten, um den Termin zu verschieben oder abzusagen.', 'Please enable JavaScript to reschedule or cancel the appointment.'],
+  ['Bitte JavaScript einschalten, um den Platz zu buchen.', 'Please enable JavaScript to book the spot.'],
+  ['Das hat nicht geklappt.', 'Something went wrong.'],
+  ['Das hat nicht geklappt – bitte noch einmal versuchen', 'Something went wrong – please try again'],
+  ['Bitte den Vornamen angeben.', 'Please enter your first name.'],
+  ['Bitte den Vornamen angeben', 'Please enter your first name'],
+  ['Bitte eine gültige E-Mail-Adresse angeben.', 'Please enter a valid email address.'],
+  ['Bitte eine gültige E-Mail-Adresse angeben', 'Please enter a valid email address'],
+  ['Bitte stimme der Speicherung deiner Angaben zu.', 'Please consent to storing your information.'],
+  ['Bitte der Speicherung deiner Angaben zustimmen', 'Please consent to storing your information'],
+  ['Ungültige Startzeit', 'Invalid start time'],
+  ['Dieser Termin ist leider nicht mehr frei', 'This appointment is no longer available'],
+  ['Zu viele Buchungsversuche – bitte in ein paar Minuten noch einmal', 'Too many booking attempts – please try again in a few minutes'],
+  ['Zu viele Versuche – bitte in ein paar Minuten noch einmal', 'Too many attempts – please try again in a few minutes'],
+  ['Diese Dauer gibt es bei diesem Termin nicht', 'That duration is not available for this appointment'],
+  ['Bitte eine Antwort wählen.', 'Please choose an answer.'],
+  ['Weiter zu Stripe …', 'Continue to Stripe …'],
+  ['Auf die Warteliste setzen', 'Join the waitlist'],
+  ['Termin verwalten', 'Manage appointment'],
+  ['Termin verschieben', 'Reschedule appointment'],
+  ['Termin absagen', 'Cancel appointment'],
+  ['Neuen Termin buchen', 'Book a new appointment'],
+  ['In Kalender eintragen', 'Add to calendar'],
+  ['Zum Video-Gespräch', 'Join video call'],
+  ['Ticket (QR-Code)', 'Ticket (QR code)'],
+  ['Grund (optional)', 'Reason (optional)'],
+  ['Ja, absagen', 'Yes, cancel'],
+  ['Doch nicht', 'Keep appointment'],
+  ['Neue Zeit wählen', 'Choose a new time'],
+  ['Zahlung erhalten', 'Payment received'],
+  ['Jetzt bezahlen', 'Pay now'],
+  ['Andere Zeit wählen', 'Choose another time'],
+  ['Die Zahlung wurde abgebrochen.', 'Payment was cancelled.'],
+  ['Wir bestätigen deine Zahlung …', 'We are confirming your payment …'],
+  ['Die Reservierung ist abgelaufen. Bitte wähle eine neue Zeit.', 'The reservation expired. Please choose a new time.'],
+  ['Der Termin war inzwischen vergeben – deine Zahlung wird erstattet.', 'The appointment was taken in the meantime – your payment will be refunded.'],
+  ['weiterzugehen', 'continue'],
+  ['Weiter', 'Continue'],
+  ['Ein Platz ist frei geworden. Wer zuerst bucht, bekommt ihn.', 'A spot has opened. It goes to the first person to book.'],
+  ['Platz jetzt buchen', 'Book the spot now'],
+  ['Du hast den Platz gebucht – die Bestätigung kommt per E-Mail.', 'You booked the spot – confirmation will be sent by email.'],
+  ['Das Angebot ist abgelaufen oder wurde schon benutzt.', 'This offer has expired or was already used.'],
+  ['Gebucht! Die Bestätigung kommt per E-Mail.', 'Booked! Confirmation will be sent by email.'],
+  ['Der Platz ist leider nicht mehr frei.', 'Unfortunately, the spot is no longer available.'],
+  ['Anzahlung', 'Deposit'],
+  ['Preis', 'Price'],
+  ['du bezahlst direkt bei der Buchung', 'you pay at booking'],
+  ['und der Termin gilt nach der Zahlung.', 'and the appointment is confirmed after payment.'],
+  ['Der Gesamtpreis beträgt', 'The total price is'],
+  ['den Rest bezahlst du vor Ort.', 'the remaining amount is paid on site.'],
+  ['Wir reservieren deine Zeit', 'We hold your time for'],
+  ['Termin buchen', 'Book appointment'],
+  ['Weiter zur Zahlung', 'Continue to payment'],
+  ['Termin wählen', 'Choose a time'],
+  ['einen Termin zu buchen', 'book an appointment'],
+  ['Freie Zeiten', 'Available times'],
+  ['Zeiten in deiner Zeitzone:', 'Times in your time zone:'],
+  ['Deine Angaben', 'Your details'],
+  ['Zeit ändern', 'Change time'],
+  ['Weitere Zeit hinzufügen', 'Add another time'],
+  ['Vorname', 'First name'],
+  ['Nachname', 'Last name'],
+  ['Telefon', 'Phone'],
+  ['Gäste (optional)', 'Guests (optional)'],
+  ['E-Mail-Adressen, eine pro Zeile', 'Email addresses, one per line'],
+  ['Weitere Anmerkungen (optional)', 'Additional notes (optional)'],
+  ['Webseite', 'Website'],
+  ['Platz frei', 'Spot available'],
+  ['Den Platz zu buchen', 'book the spot'],
+  ['Früher', 'Earlier'],
+  ['Später', 'Later'],
+  ['Abbrechen', 'Cancel'],
+  ['Absagen ging nicht.', 'Cancellation failed.'],
+  ['Verschieben ging nicht.', 'Rescheduling failed.'],
+];
+
+export function localizeTeamCalText(body: string, locale: UiLocale): string {
+  if (locale === 'de') return body;
+  let localized = body.replaceAll('de-DE', 'en-US');
+  for (const [from, to] of ENGLISH_TEAMCAL_COPY) localized = localized.replaceAll(from, to);
+  return localized
+    .replace(/(\d+) Minuten/g, '$1 minutes')
+    .replace(/(\d+) Stunden/g, '$1 hours')
+    .replace(/(\d+) Plätze/g, '$1 seats')
+    .replace(/(\d+) freie Zeiten/g, '$1 available times')
+    .replace(/(\d+) freie Zeiten am /g, '$1 available times on ')
+    .replace(/Platz frei/g, 'spot available')
+    .replace(/Plätze frei/g, 'spots available')
+    .replace(/freie Zeiten/g, 'available times')
+    .replace(/keine freien Zeiten/g, 'no available times')
+    .replace(/ausgebucht, Warteliste/g, 'full, waitlist')
+    .replace(/ Uhr reserviert\./g, ' reserved.')
+    .replace(/ Uhr/g, '');
+}
+
+const localizeTeamCalBody = localizeTeamCalText;
+
 /** The booking page of a team calendar. */
-export function bookingPage(app: App, cal: CalendarRow, cfg: TeamCalConfig, o: { embed: boolean }): string {
+export function bookingPage(app: App, cal: CalendarRow, cfg: TeamCalConfig, o: { embed: boolean; locale?: UiLocale }): string {
+  const locale = o.locale ?? 'en';
   const loc = app.location(cal.location_id)!;
   const s = cal.settings;
   const pay = cfg.payment;
@@ -145,7 +270,7 @@ export function bookingPage(app: App, cal: CalendarRow, cfg: TeamCalConfig, o: {
       ${s.ask_phone !== false ? '<label for="f-phone">Telefon</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">' : ''}
       <div id="questions"></div>
       ${guestsAllowed(cfg) ? `<label for="f-guests">Gäste (optional)</label><textarea id="f-guests" name="guests" rows="2" inputmode="email" placeholder="E-Mail-Adressen, eine pro Zeile"></textarea><p class="help">Bis zu ${guestsAllowed(cfg)} ${guestsAllowed(cfg) === 1 ? 'Person bekommt' : 'Personen bekommen'} eine Einladung mit dem Termin.</p>` : ''}
-      ${s.ask_notes !== false ? `<label for="f-notes">${cfg.questions.length ? 'Weitere Anmerkungen (optional)' : 'Worum geht es?'}</label><textarea id="f-notes" name="notes"></textarea>` : ''}
+      ${s.ask_notes !== false ? `<label for="f-notes">${cfg.questions.length ? 'Weitere Anmerkungen (optional)' : locale === 'de' ? 'Worum geht es?' : 'What is this about?'}</label><textarea id="f-notes" name="notes"></textarea>` : ''}
       <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="f-hp">Webseite</label><input id="f-hp" name="website" tabindex="-1" autocomplete="off"></div>
       <label class="check" for="f-consent"><input id="f-consent" type="checkbox" required> <span>${escapeHtml(cfg.consent_text)}</span></label>
       <div class="nav"><button type="submit" id="submit">${escapeHtml(submitLabel)}</button></div>
@@ -269,11 +394,11 @@ $('step2').onsubmit = function (e) {
 picker.load();
 })();
 </script>`;
-  return publicPage({ title: `${cal.name} – ${loc.name}`, body, color: cal.color, embed: o.embed });
+  return publicPage({ title: `${cal.name} – ${loc.name}`, body: localizeTeamCalBody(body, locale), color: cal.color, embed: o.embed, locale });
 }
 
 /** The page of a booked appointment: details, link, add to calendar, reschedule, cancel (with the calendar's rules). */
-export function managePage(app: App, appt: any, cal: CalendarRow, cfg: TeamCalConfig, hosts: string[]): string {
+export function managePage(app: App, appt: any, cal: CalendarRow, cfg: TeamCalConfig, hosts: string[], locale: UiLocale = 'en'): string {
   const cancelled = appt.status === 'cancelled';
   const started = Date.parse(appt.start_at) <= Date.now();
   const canCancel = !cancelled && !started && cfg.allow_cancel && mayChange(cfg.cancel_cutoff_hours, appt.start_at);
@@ -334,11 +459,11 @@ if ($('move')) {
 }
 })();
 </script>`;
-  return publicPage({ title: 'Termin verwalten', body, color: cal.color });
+  return publicPage({ title: locale === 'de' ? 'Termin verwalten' : 'Manage appointment', body: localizeTeamCalBody(body, locale), color: cal.color, locale });
 }
 
 /** After Stripe: waits for the payment to be confirmed, then shows the booked appointment. */
-export function paidPage(app: App, hold: { token: string; start_at: string }, cal: CalendarRow, cancelled: boolean, sessionId: string): string {
+export function paidPage(app: App, hold: { token: string; start_at: string }, cal: CalendarRow, cancelled: boolean, sessionId: string, locale: UiLocale = 'en'): string {
   const body = `
 <main class="wrap tc" id="main"><div class="card">
   <h1 id="title" tabindex="-1">${escapeHtml(cal.name)}</h1>
@@ -369,11 +494,11 @@ function poll() {
 poll();
 })();
 </script>`;
-  return publicPage({ title: 'Zahlung', body, color: cal.color });
+  return publicPage({ title: locale === 'de' ? 'Zahlung' : 'Payment', body: localizeTeamCalBody(body, locale), color: cal.color, locale });
 }
 
 /** A routing form: one question, each answer leads to a calendar. */
-export function routingPage(r: { slug: string; name: string; question: string; intro: string; color: string; options: { id: string; label: string; calendar_id: string }[] }, slugs: Record<string, string>, embed: boolean): string {
+export function routingPage(r: { slug: string; name: string; question: string; intro: string; color: string; options: { id: string; label: string; calendar_id: string }[] }, slugs: Record<string, string>, embed: boolean, locale: UiLocale = 'en'): string {
   const body = `
 <main class="wrap tc" id="main"><div class="card">
   <h1 id="title" tabindex="-1">${escapeHtml(r.name)}</h1>
@@ -394,11 +519,11 @@ document.getElementById('f').onsubmit = function (e) {
   location.href = '/book/' + c.dataset.cal + '?' + out.toString();
 };
 </script>`;
-  return publicPage({ title: r.name, body, color: r.color, embed });
+  return publicPage({ title: r.name, body: localizeTeamCalBody(body, locale), color: r.color, embed, locale });
 }
 
 /** The offer of a freed seat: a button that books it. */
-export function waitlistPage(app: App, w: { token: string; start_at: string; status: string }, cal: CalendarRow, state: 'offer' | 'expired' | 'booked'): string {
+export function waitlistPage(app: App, w: { token: string; start_at: string; status: string }, cal: CalendarRow, state: 'offer' | 'expired' | 'booked', locale: UiLocale = 'en'): string {
   const body = `
 <main class="wrap tc" id="main"><div class="card">
   <h1 id="title" tabindex="-1">${escapeHtml(cal.name)}</h1>
@@ -410,5 +535,5 @@ export function waitlistPage(app: App, w: { token: string; start_at: string; sta
 var b = document.getElementById('book');
 if (b) b.onclick = function () { b.disabled = true; fetch('/api/public/team-calendars/waitlist/' + ${jsonForScript(w.token)} + '/book', { method: 'POST' }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (x) { var m = document.getElementById('msg'); if (x.ok && x.j.checkout_url) { m.textContent = 'Weiter zur Zahlung …'; location.href = x.j.checkout_url; } else if (x.ok) { m.textContent = 'Gebucht! Die Bestätigung kommt per E-Mail.'; if (x.j.manageUrl) { var a = document.createElement('a'); a.href = x.j.manageUrl; a.className = 'btn secondary'; a.textContent = 'Termin verwalten'; m.appendChild(document.createElement('br')); m.appendChild(a); } } else { b.disabled = false; m.textContent = x.j.error || 'Der Platz ist leider nicht mehr frei.'; m.style.color = '#b91c1c'; } }); };
 </script>`;
-  return publicPage({ title: 'Platz frei', body, color: cal.color });
+  return publicPage({ title: locale === 'de' ? 'Platz frei' : 'Spot available', body: localizeTeamCalBody(body, locale), color: cal.color, locale });
 }

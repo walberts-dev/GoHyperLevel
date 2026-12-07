@@ -21,7 +21,7 @@ import { CalendarConnections } from './OAuthConnect';
 import { SignInMethods } from './SignInMethods';
 import { Badge, Check, CodeBox, Empty, Field, Input, Link, Modal, PageHead, Select, Spinner, Textarea, act, confirmAsk, navigate, toast, useLoad } from '../ui';
 import { LearnLink } from '../tour/learn';
-import { SubscriptionSettings } from './SaasBilling';
+import { SubscriptionSettings } from './SubscriptionSettings';
 import { InvoiceSettings } from './InvoiceSettings';
 import { useAppInfo } from '../demo';
 import { HelpdeskSettings } from './HelpdeskSettings';

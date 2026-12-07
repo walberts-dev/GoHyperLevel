@@ -1,0 +1,23 @@
+{
+  "gzip_bytes": 163147,
+  "budget_bytes": 163840,
+  "previous_gzip_bytes": 164696,
+  "assets": [
+    {
+      "asset": "assets/app-DyrRlXl5.js",
+      "gzip_bytes": 56338
+    },
+    {
+      "asset": "assets/icons-DHM6PEa4.js",
+      "gzip_bytes": 26515
+    },
+    {
+      "asset": "assets/index-C_9XkMOe.js",
+      "gzip_bytes": 11274
+    },
+    {
+      "asset": "assets/react-D8SuotAj.js",
+      "gzip_bytes": 69020
+    }
+  ]
+}

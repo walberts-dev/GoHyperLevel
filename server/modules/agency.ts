@@ -1,3 +1,4 @@
+import { DEFAULT_UI_LOCALE } from './language.js';
 import { timingSafeEqual } from 'node:crypto';
 import type { App, Module } from '../core/app.js';
 import { domainAlias, normalizeDomain } from '../core/domains.js';
@@ -252,7 +253,7 @@ export const agencyModule: Module = {
       let user;
       if (login) {
         user = { id: id(), email: String(login.email).trim().toLowerCase(), name: str(login.name, 'Name') || name, role: 'member', locations: [loc.id], permissions: cleanPermissions(login.permissions), created_at: now() };
-        db.insert('users', { ...user, password_hash: hashPassword(String(login.password)) });
+        db.insert('users', { lang: DEFAULT_UI_LOCALE, ...user, password_hash: hashPassword(String(login.password)) });
       }
       return { location: loc, created, user };
     });

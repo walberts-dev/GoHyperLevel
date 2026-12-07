@@ -1,0 +1,10 @@
+{
+  "manifest_digest": "sha256:76f432b48cb1795fe624913b736337df3f79dac41e43780073466ff1cdcafdf2",
+  "image_config_digest": "sha256:d7a268b3f679dfd7d07b92a12b4f564b8fac599dd2bb5ac837c25d0a4b404402",
+  "archive_sha256": "82591b5010b8dcee4f05c4625f7eed41547a7f69f86b1bb8b1660c7b1216572f",
+  "all_blob_digests_verified": true,
+  "rootfs_diff_ids_verified": true,
+  "source_archive": "candidate.docker.tar",
+  "oci_archive": "candidate.oci.tar",
+  "source_revision": "e6a7bcadc6b2b33958400e712ddcd041246b02d1"
+}

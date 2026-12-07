@@ -1,3 +1,4 @@
+import { DEFAULT_UI_LOCALE } from './modules/language.js';
 import type { App } from './core/app.js';
 import { createLocation } from './modules/core.js';
 import { hashPassword, id, now } from './core/util.js';
@@ -14,7 +15,7 @@ export function bootstrapAdmin(app: App, env: NodeJS.ProcessEnv) {
     console.warn('PGHL_ADMIN_PASSWORD braucht mindestens 8 Zeichen – übersprungen');
     return;
   }
-  app.db.insert('users', { id: id(), email, name: env.PGHL_ADMIN_NAME || email, password_hash: hashPassword(password), role: 'admin', locations: [], created_at: now() });
+  app.db.insert('users', { lang: DEFAULT_UI_LOCALE, id: id(), email, name: env.PGHL_ADMIN_NAME || email, password_hash: hashPassword(password), role: 'admin', locations: [], created_at: now() });
   createLocation(app.db, env.PGHL_COMPANY_NAME || 'Meine Firma', env.PGHL_TIMEZONE || 'Europe/Berlin');
   console.log(`Admin ${email} angelegt.`);
 }

@@ -1,4 +1,5 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { pinClock, unpinClock } from './helpers.js';
 import { nextWeighted } from '../server/modules/wfx-crm.js';
 import { contactOf, newApp, readRun, results, runWorkflow, type T } from './wfx-helpers.js';
 
@@ -11,6 +12,7 @@ beforeAll(async () => {
   loc = t.api.location;
 });
 afterAll(() => t.close());
+afterEach(unpinClock);
 const set = (name: string, value: string) => ({ type: 'set_variable', rows: [{ name, value }] });
 
 describe('deal, task, appointment', () => {
@@ -55,6 +57,7 @@ describe('deal, task, appointment', () => {
   });
 
   it('books, reschedules and cancels appointments', async () => {
+    pinClock('2026-11-30T10:00:00Z');
     const cal = (await t.api.post('/api/calendars', { name: 'Erstgespräch', duration: 30 })).data;
     const status: string[] = [];
     t.app.events.on('appointment.status_changed', (e) => void status.push(e.data.status));

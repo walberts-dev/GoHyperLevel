@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-07",
+  "status": "PASS - externally accessible n8n owner setup page; browser-tool limitation recorded",
+  "scope": "Authorised Step 13 n8n deployment accessibility remediation only; no HyperLevel change, backup configuration, owner registration or production data access",
+  "endpoint": "https://aios.neoworx.ai",
+  "dns": {
+    "a": "102.201.50.122",
+    "aaaa": "none observed"
+  },
+  "tls": {
+    "subject": "CN = aios.neoworx.ai",
+    "issuer": "Let's Encrypt YE2",
+    "not_before": "2026-12-07T18:12:06Z",
+    "not_after": "2027-03-07T18:12:05Z",
+    "subject_alt_name": "DNS:aios.neoworx.ai"
+  },
+  "caddy": {
+    "route": "aios.neoworx.ai -> reverse_proxy n8n:5678",
+    "https_routes": {
+      "/": 200,
+      "/setup": 200,
+      "/healthz": 200
+    },
+    "upstream_check": "PASS - Caddy reached n8n on the private proxy network"
+  },
+  "containers": {
+    "n8n": {
+      "name": "n8n-n8n-1",
+      "image": "n8nio/n8n:3.4.5",
+      "digest": "sha256:099941b764c43f6f3acd2683714fe32abb3a7eb3a2f3cb9ace1c7ad9bd0d668d",
+      "health": "healthy",
+      "restart_count_at_verification": 0,
+      "host_ports": "none",
+      "persistence": "aios_n8n_data"
+    },
+    "postgres": {
+      "name": "n8n-postgres-1",
+      "image": "postgres:16-alpine",
+      "digest": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "health": "healthy",
+      "persistence": "aios_n8n_postgres_data"
+    },
+    "preservation": "HyperLevel and Caddy remained running; existing local Windows n8n/PostgreSQL, archives and backups were not modified"
+  },
+  "root_cause_and_fix": {
+    "failure": "n8n exited cleanly in a restart loop because its read-only root filesystem blocked creation of /home/node/.cache during startup",
+    "fix": "Preserved the compose file and added a bounded 128 MiB noexec,nosuid writable tmpfs at /home/node/.cache; recreated n8n only",
+    "rollback_copy": "/root/step-13-n8n-rollback-20261207T211500Z",
+    "database_or_data_reset": false
+  },
+  "external_verification": {
+    "authorized_vps_curl": "PASS - HTTPS 200 and setup markers present",
+    "windows_curl_ipv4": "PASS - HTTP/1.1 200 OK, 2703-byte HTML, n8n/setup/login markers",
+    "chatgpt_web_fetch": "BLOCKED - tool returned Internal Error despite endpoint passing independent external HTTPS checks",
+    "chrome_computer_use": "BLOCKED - browser access host URL-allowlist check prevented navigation; no tab mutation",
+    "page_content": "n8n setup shell served; owner registration has not been submitted"
+  },
+  "next_gates": [
+    "Operator must privately create the initial n8n owner account on the now-accessible setup page",
+    "Run login, workflow, webhook, persistence and restart-recovery acceptance after owner registration",
+    "Configure essential backups only after registration-page accessibility acceptance; no backup configuration was added in this remediation",
+    "Keep HyperLevel's independent Node 22 security gate unchanged"
+  ],
+  "secrets": "No credentials, encryption keys, ping URLs or private environment values are recorded"
+}

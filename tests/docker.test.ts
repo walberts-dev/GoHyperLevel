@@ -20,9 +20,13 @@ describe('Docker packaging', () => {
   it('Dockerfile: multi-stage, unprivileged runtime, health check, docs and licenses included', () => {
     const df = readFileSync(join(ROOT, 'Dockerfile'), 'utf8');
     expect(df).toMatch(/FROM --platform=\$BUILDPLATFORM node:\$\{NODE_VERSION\}-bookworm-slim AS build/);
-    expect(df).toMatch(/FROM node:\$\{NODE_VERSION\}-alpine AS runtime/);
+    expect(df).toMatch(/FROM node:\$\{NODE_VERSION\}-alpine AS runtime-base/);
+    expect(df).toContain('FROM scratch AS runtime');
+    expect(df).toContain('COPY --from=runtime-base / /');
+    expect(df).toContain('rm -rf /usr/local/lib/node_modules');
     expect(df).toContain('HEALTHCHECK');
-    expect(df).toContain('COPY --from=build /app/docs ./docs');
+    expect(df).toContain('COPY --from=build /runtime-app/ ./');
+    expect(df).toMatch(/cp -a .*dist-web docs README.md/);
     expect(df).toMatch(/LICENSE.*NOTICE/);
     expect(df).toContain('docker-start.mjs');
     const start = readFileSync(join(ROOT, 'scripts/docker-start.mjs'), 'utf8');

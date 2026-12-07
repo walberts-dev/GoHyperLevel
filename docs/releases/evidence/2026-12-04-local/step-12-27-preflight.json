@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-04",
+  "step": "12.27",
+  "scope": "read-only team-calendar renderer audit plus authorised RackZar VPS remediation and verification",
+  "production_changes": "controlled remediation only: restic and sqlite3 packages plus root-only backup, restore-test and monitoring units; no application image, Node runtime, Caddyfile, firewall, SSH, n8n or PostgreSQL change",
+  "team_calendar_renderer_audit": {
+    "status": "FAIL - customer-facing localisation defects recorded",
+    "default_language": "German",
+    "affected_files": [
+      "server/services/teamcal-pages.ts",
+      "server/modules/teamcal-public.ts",
+      "server/modules/calendars.ts"
+    ],
+    "defects": [
+      {
+        "area": "Booking picker and validation",
+        "evidence": "teamcal-pages.ts:59-89, 114-165, 235-267",
+        "finding": "Hardcoded German labels, de-DE date/time formatting, German empty-state/loading text, German email validation and German confirmation text; no locale argument is accepted."
+      },
+      {
+        "area": "Manage, reschedule and cancellation",
+        "evidence": "teamcal-pages.ts:276-337",
+        "finding": "Status, payment, policy, reschedule, cancel, confirmation and error strings are hardcoded German; manage output calls publicPage without an explicit locale."
+      },
+      {
+        "area": "Payment return, routing and waitlist",
+        "evidence": "teamcal-pages.ts:341-413",
+        "finding": "Payment state, routing and waitlist confirmations/actions are hardcoded German and date/time formatting remains de-DE."
+      },
+      {
+        "area": "Public API and error pages",
+        "evidence": "teamcal-public.ts:57, 99, 111-113, 175-199",
+        "finding": "Duration, throttling and not-found errors are hardcoded German; public error pages do not select a request locale."
+      },
+      {
+        "area": "Locale propagation",
+        "evidence": "calendars.ts:662, 718; teamcal-public.ts:40, 147",
+        "finding": "The generic booking router has request locale context, but the team-calendar callbacks ignore the context and render the separate German-only renderer."
+      }
+    ],
+    "disposition": "No feature work or production change performed. A future narrowly scoped localisation candidate is required before claiming English readiness for team-calendar payment/routing journeys."
+  },
+  "vps_preflight": {
+    "target": "vps01.neoworx.ai",
+    "ssh_config": "OpenSSH connects as root with the existing id_ed25519 identity through the unlocked local SSH agent; strict host verification remains enabled.",
+    "ssh_result": "PASS: root authentication succeeded and the read-only preflight ran without a remote write operation.",
+    "ssh_diagnostics": {
+      "local_private_key_files": ["id_ed25519"],
+      "offered_public_key_fingerprint": "SHA256:V4kgJdrBCDO6oXTXmLR9b0TAvX1E206prs2f9G8ImdM",
+      "ssh_agent": "available; the existing id_ed25519 identity was loaded and used",
+      "attempts": [
+        "walberts@vps01.neoworx.ai: key offered and rejected before signature exchange",
+        "codexsandboxoffline@vps01.neoworx.ai: key offered and rejected before signature exchange",
+        "root@vps01.neoworx.ai: authenticated successfully with the same existing key"
+      ],
+      "diagnosis": "The existing key is authorised for root, not for the previously tested non-root accounts. The unlocked agent supplied the key without exposing its passphrase.",
+      "next_action": "Use the authorised root identity only for approved read-only preflight; do not regenerate keys or weaken host verification."
+    },
+    "dns": {
+      "status": "PASS",
+      "a_records": ["102.201.50.122"]
+    },
+    "tcp_reachability": {
+      "22": "PASS",
+      "80": "PASS",
+      "443": "PASS"
+    },
+    "https_headers": "SUPERSEDED: the initial TLS alert was recovered before remediation verification; the current endpoint returns HTTPS HTTP 200 with a valid Let's Encrypt chain and application security headers.",
+    "remote_checks": {
+      "host_resources": "PASS - 2 vCPU, 3.8 GiB RAM, 3.2 GiB available memory, 2 GiB swap, 52 GiB free on root filesystem",
+      "docker_compose": "PASS - Docker 29.10.1, Compose v5.8.1, gohigh project and two running containers; HyperLevel health is healthy",
+      "dns_https_caddy_ingress": "PASS - app.neoworx.ai resolves to 102.201.50.122, HTTP redirects with 308, Caddy 2.11.9 validates, the Let's Encrypt YE1 chain verifies and external HTTPS returns HTTP 200",
+      "runtime_security": "PARTIAL - app and Caddy execute as uid 0; HyperLevel drops all capabilities and sets no-new-privileges, but both containers are not read-only root filesystems",
+      "image_data_dependencies": "PARTIAL - image digest and three persistent Docker volumes verified; no PostgreSQL or n8n service/resource was present on this VPS",
+      "backup_recovery": "PASS local / PARTIAL overall - encrypted restic backup, retention, integrity verification and isolated-volume restore test pass; off-host copy and password escrow remain pending",
+      "monitoring": "PASS local / PARTIAL overall - five-minute health, container, disk and backup-age checks pass; external alert delivery remains pending",
+      "cloud_n8n_capacity": "PASS for capacity only - 2 vCPU, 3.2 GiB available RAM, 52 GiB free disk and ports 5678/5679/8080/8443 unbound; installation remains unauthorised"
+    },
+    "preflight_results": {
+      "image": "ghcr.io/baisesystems/hyperlevel:latest at sha256:b908950d00d30f2362654c6eaf157463a35cf59d40039c00738d8fe441bbef6a; container reports Node v22.23.5",
+      "containers": "gohigh-gohigh-1 healthy on loopback port 4700; gohigh-caddy-1 running on TCP/UDP 443 and TCP 80",
+      "firewall": "UFW active with default deny incoming and explicit allow rules for TCP 22, 80 and 443 on IPv4 and IPv6",
+      "caddy": "systemd caddy unit absent/inactive; Compose Caddy container v2.11.9 validates /etc/caddy/Caddyfile successfully",
+      "persistent_volumes": ["gohigh_caddy-config", "gohigh_caddy-data", "gohigh_gohigh-data"],
+      "backup_metadata": "restic 0.16.4 encrypted repository at /var/lib/hyperlevel-backup/repo; daily timer, 48-hourly/14-daily/6-monthly retention, SQLite integrity_check, restic read-data-subset 1/20 and isolated Docker-volume restore passed; password file is root-only",
+      "monitoring_metadata": "hyperlevel-monitor.service and five-minute timer check strict public health, container health, root disk under 80% and backup age under 26 hours; results are in the system journal and no external alert credentials are configured",
+      "n8n_postgresql": "No n8n or PostgreSQL containers or named volumes found; existing local resources remain untouched"
+    },
+    "remote_commands_executed": true,
+    "secrets_exposed": false
+  },
+  "remediation": {
+    "rollback_bundle": "/root/hyperlevel-step-12-27-rollback-20261205T105143Z",
+    "rollback_bundle_contents": ["/opt/gohigh/deploy/caddy/Caddyfile", "/opt/gohigh/docker-compose.yml", "container, volume and network metadata"],
+    "rollback_hashes": {
+      "Caddyfile": "a905fdb7d09fe5ecb46f634ae77c322b8ff683301e24b41c87d9cf39077e0e2b",
+      "docker-compose.yml": "f8b7931e9429edfb562967eb9904ebc04301d5c8f96105c3828f410ab8614445"
+    },
+    "tls": {
+      "status": "PASS",
+      "dns": "app.neoworx.ai -> 102.201.50.122",
+      "certificate_subject": "app.neoworx.ai",
+      "certificate_issuer": "Let's Encrypt YE1",
+      "certificate_valid_until": "2027-03-02T14:54:16Z",
+      "chain_verification": "PASS; OpenSSL verify return code 0",
+      "external_https": "PASS; local Windows curl received HTTP 200",
+      "config_change": "none; automatic ACME state had recovered, so Caddy was not restarted"
+    },
+    "encrypted_backup": {
+      "status": "PASS local / PARTIAL overall",
+      "tool": "restic 0.16.4",
+      "repository": "/var/lib/hyperlevel-backup/repo",
+      "password_file": "/var/lib/hyperlevel-backup/restic-password",
+      "latest_snapshot": "b0e9babb at 2026-12-05T13:02:17+02:00",
+      "database_sha256": "865e68a6e6e26ce5e46eb81d4959b14affb13ab243e4b37be838dbafc213cf2d",
+      "schedule": "daily around 02:15 SAST",
+      "retention": "48 hourly, 14 daily, 6 monthly",
+      "integrity": "SQLite PRAGMA integrity_check plus restic read-data-subset 1/20",
+      "restore_test": "PASS at 2026-12-05T13:02:19+02:00 on disposable Docker volume; integrity=ok and database hash matched",
+      "offsite_dependency": "S3-compatible endpoint, bucket, scoped credentials and secure escrow of the root-only restic password are still required"
+    },
+    "monitoring": {
+      "status": "PASS local / PARTIAL overall",
+      "schedule": "every 5 minutes",
+      "checks": ["strict public health endpoint", "Docker container health", "root filesystem below 80%", "backup age below 26 hours"],
+      "latest_result": "PASS; backup, restore-test and monitor oneshot services exited with Result=success and ExecMainStatus=0",
+      "alert_dependency": "external webhook, Healthchecks-style URL or SMTP credentials are still required for delivery outside the VPS"
+    },
+    "hardening_assessment": {
+      "status": "PARTIAL; assessment only",
+      "verified_candidate_baseline": "UID 1000, cap-drop=ALL with only required additions, no-new-privileges, strict health and isolated internal network",
+      "current_production_gap": "app and Caddy run as uid 0; both root filesystems are writable; Caddy lacks the candidate's capability and no-new-privileges settings; image is referenced by latest tag",
+      "required_final_deployment_changes": ["pin the approved image by digest", "run the app as UID 1000 after staging ownership/write-path verification", "apply cap-drop=ALL and only documented required capabilities", "apply no-new-privileges to Caddy as well as the app", "use read-only root filesystems with explicit tmpfs and least-privilege writable mounts", "retain loopback app binding, health checks and restart policy"],
+      "production_hardening_applied": false
+    }
+  },
+  "follow_up_12_28": {
+    "team_calendar_localisation": {
+      "status": "SOURCE PATCH APPLIED; CANDIDATE EXECUTION BLOCKED",
+      "default_language": "English",
+      "german_preserved": true,
+      "scope": "Separate team-calendar payment, routing, waitlist, manage, reschedule, cancellation, validation and public error renderer",
+      "files": ["server/services/teamcal-pages.ts", "server/modules/teamcal-public.ts", "tests/teamcal.test.ts"],
+      "regression": "Targeted English-default/German-explicit page and validation regression added; execution requires Node/npm/Vitest or a rebuilt disposable test image.",
+      "candidate": "The preserved r34 image is unchanged and does not contain this source patch; no rebuild was performed."
+    },
+    "targeted_test_gate": {
+      "status": "BLOCKED",
+      "reason": "Windows has no node, npm, npx, pnpm, yarn or local node_modules; the preserved r34 image contains Node v22.23.5 but no source tree or Vitest runner.",
+      "static_checks": ["git diff --check PASS", "read-only existing Docker inventory PASS"],
+      "security_scope": "Existing focused security and local onboarding suites were not repeated; no new runtime security evidence is claimed for the unbuilt source patch."
+    },
+    "offhost_backup_options": {
+      "status": "PENDING EXISTING MEGA AUTHENTICATION AND CREDENTIAL ESCROW",
+      "recommended": "Existing MEGA Cloud account through the rclone MEGA backend and restic rclone transport.",
+      "compatibility": "Supported by restic rclone: rclone serve restic --stdio passes the rclone remote:path to the MEGA backend; mandatory acceptance is a remote init, snapshot, check and isolated restore.",
+      "required_inputs": ["existing MEGA account with browser-initialised encryption keys", "interactive MEGA password and optional current 2FA code", "encrypted root-only rclone config and separate RCLONE_CONFIG_PASS escrow", "separate RESTIC_PASSWORD_FILE escrow", "authorised new dedicated MEGA repository path", "quota verification and isolated restore test"],
+      "preservation": "Existing local restic repository remains the primary local copy; no existing MEGA files are accessed, moved, deleted or overwritten by this review."
+    },
+    "external_monitoring": {
+      "status": "PENDING EXTERNAL ALERT DESTINATION AND CREDENTIALS",
+      "local_monitor": "Existing five-minute health, container, disk and backup-age checks remain passing.",
+      "required_inputs": ["Healthchecks-style HTTPS ping or approved webhook, or SMTP credentials", "alert recipient/owner", "authorised failure and recovery delivery test"]
+    },
+    "hardening": {
+      "status": "PREPARED; NOT APPLIED",
+      "procedure": "Digest-pin the approved app and Caddy images, verify app UID 1000/write paths in staging, use read-only root filesystems with explicit writable mounts/tmpfs, cap-drop=ALL, documented capability additions and no-new-privileges, then record the resolved Compose and rollback evidence.",
+      "production_change": false
+    },
+    "prospecting_audit": {
+      "status": "COMPLETE - READ-ONLY SOURCE AUDIT",
+      "evidence": "evidence/2026-12-04-local/prospecting-feature-audit.json",
+      "summary": "Ad lead ingestion, SEO audits, Google review/GBP operations, rule-based lead scoring and CRM primitives exist. A complete Maps prospect database, combined marketing audit, audit-to-CRM conversion and dedicated AI prospecting agent are not present as a cohesive feature."
+    }
+  },
+  "remaining_approval_gates": [
+    "Authorise a new dedicated MEGA repository path, complete interactive rclone authentication, escrow the encrypted rclone config password and separate restic repository password, then test remote recovery from that destination.",
+    "Provide and authorise alert-delivery credentials and perform a controlled failure and recovery alert test.",
+    "Approve a deployment window for candidate-compatible container hardening and digest-pinned image configuration.",
+    "Record the Node 22 HIGH advisory applicability and fixed-version decision.",
+    "Separately authorise any future cloud n8n installation."
+  ],
+  "preservation": {
+    "candidate": "unchanged",
+    "archives": "unchanged",
+    "n8n": "not accessed or modified",
+    "postgresql": "not accessed or modified",
+    "production_services": "not restarted, redeployed or replaced; controlled package and backup/monitoring unit changes only"
+  }
+}

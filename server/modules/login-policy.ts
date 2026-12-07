@@ -1,3 +1,4 @@
+import { DEFAULT_UI_LOCALE } from './language.js';
 import { SESSION_COOKIE, type App, type Module } from '../core/app.js';
 import { normalizeDomain } from '../core/domains.js';
 import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
@@ -220,7 +221,7 @@ export const loginPolicyModule: Module = {
     function createUser(o: { email: string; name: string; role: 'admin' | 'member'; locations: string[]; permissions: string[] | null; via: string }) {
       const known = new Set(db.all('SELECT id FROM locations').map((l) => l.id));
       const u = { id: id(), email: o.email, name: o.name || o.email, password_hash: hashPassword(token(24)), role: o.role, locations: o.locations.filter((l) => known.has(l)), permissions: o.role === 'admin' ? null : o.permissions, created_at: now(), password_set: 0 };
-      db.insert('users', u);
+      db.insert('users', { lang: DEFAULT_UI_LOCALE, ...u });
       app.services.audit?.({ action: 'user.provisioned', summary: `${o.email} (${o.via})`, userId: u.id, actor: 'Anmeldung' });
       return userRow(u.id);
     }

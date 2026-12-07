@@ -150,6 +150,9 @@ const crmCount = () => t.app.db.get<{ n: number }>('SELECT (SELECT COUNT(*) FROM
 beforeAll(async () => {
   t = await startTestApp();
   await t.setup();
+  // Assert the new default, then explicitly select German for the existing German-copy fixtures.
+  expect((await t.api.get('/api/me')).data.user.lang).toBe('en');
+  expect((await t.api.put('/api/me/language', { lang: 'de' })).status).toBe(200);
   A = t.api.location;
   me = t.app.db.get<{ id: string }>("SELECT id FROM users WHERE email = 'chef@example.com'")!.id;
   B = (await t.api.post('/api/locations', { name: 'Zweite Firma' })).data.id;
@@ -196,6 +199,20 @@ beforeEach(() => {
 });
 
 describe('settings per person and sub-account', () => {
+  it('uses English for a new profile, honours an explicit German choice and retains customer names across language changes', async () => {
+    await t.api.post('/api/users', { email: 'companion-language@example.com', name: 'Language fixture', password: 'test-password-12345', role: 'member', locations: [A], permissions: null });
+    const person = client(t.base, { 'x-pghl': '1', 'x-location-id': A });
+    expect((await person('POST', '/api/auth/login', { email: 'companion-language@example.com', password: 'test-password-12345' })).status).toBe(200);
+    expect((await person('GET', '/api/me')).data.user.lang).toBe('en');
+    expect((await person('GET', '/api/companion/prefs')).data).toMatchObject({ name: 'Assistant', default_name: 'Assistant', wake_phrase: 'Hey Assistant' });
+    expect((await person('PUT', '/api/me/language', { lang: 'de' })).status).toBe(200);
+    expect((await person('GET', '/api/companion/prefs')).data.name).toBe('Assistent');
+    const own = 'Mein vorhandener Assistent';
+    expect((await person('PUT', '/api/companion/prefs', { name: own })).status).toBe(200);
+    expect((await person('PUT', '/api/me/language', { lang: 'en' })).status).toBe(200);
+    expect((await person('GET', '/api/companion/prefs')).data.name).toBe(own);
+  });
+
   it('starts as the neutral "Assistent" with the HyperLevel Agent, saves choices and refuses foreign agents', async () => {
     const r = await t.api.get('/api/companion/prefs');
     expect(r.status).toBe(200);

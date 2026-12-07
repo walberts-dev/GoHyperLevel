@@ -1,0 +1,8 @@
+{
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "source_commit": "1db8a4ecae3d8944aece2ad109baaf53ca7f3a24",
+  "scope": "Native opt-in Chromium form suite. The subsequent candidate commit changes only third-party attribution in NOTICE.",
+  "native_json_sha256": "a563c03698461f296bd2cb611e0a25b87e68766dab6ac62ceb2497c2de8df9d2"
+}

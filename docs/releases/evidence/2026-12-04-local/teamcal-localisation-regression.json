@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-05",
+  "status": "PASS",
+  "scope": "Targeted team-calendar English/German public-page, validation, payment, routing, waitlist, booking, rescheduling and cancellation regression.",
+  "runtime": {
+    "image": "node:22.23.5-bookworm-slim",
+    "container": "disposable hyperlevel-teamcal-test-20261205f",
+    "windows_tools_installed": false,
+    "fictional_data_only": true,
+    "existing_resources_preserved": true
+  },
+  "result": {
+    "test_file": "tests/teamcal.test.ts",
+    "test_files_passed": 1,
+    "tests_passed": 51,
+    "tests_failed": 0,
+    "exit_code": 0,
+    "reporter": "vitest dot"
+  },
+  "coverage": [
+    "English default public pages and validation",
+    "Explicit German public pages and validation",
+    "Payment and deposit booking",
+    "Routing and waitlist journeys",
+    "Booking, rescheduling and cancellation rules",
+    "Team-calendar scheduling, providers and fictional fixtures"
+  ],
+  "release_boundary": "This is local functional evidence only. A separately versioned candidate, current security scan, SBOM, staged image smoke test and recovery acceptance remain required before any deployment decision."
+}

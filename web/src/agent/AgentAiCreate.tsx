@@ -23,6 +23,7 @@ interface Result {
 
 export function AgentAiCreate({ onClose, onCreated }: { onClose(): void; onCreated(agent: any): void }) {
   const t = useT('siteai');
+  const metadata = useT('agentmetadata');
   const status = useLoad(() => api.get<{ ready: boolean; reason: string | null; provider: { label: string; model: string }; examples: string[] }>('/api/agent-ai/status'), []);
   const [prompt, setPrompt] = useState('');
   const [busy, setBusy] = useState('');
@@ -70,7 +71,7 @@ export function AgentAiCreate({ onClose, onCreated }: { onClose(): void; onCreat
         <Bubble>
           <p>{t('Die KI ist für diesen Sub-Account noch nicht bereit:')}</p>
           <p>
-            <b>{status.data.reason}</b>
+            <b>{t(status.data.reason ?? "")}</b>
           </p>
         </Bubble>
       ) : !res ? (
@@ -78,7 +79,7 @@ export function AgentAiCreate({ onClose, onCreated }: { onClose(): void; onCreat
           <Bubble>
             <p>{t('Beschreib mir deinen KI-Mitarbeiter: Was soll er tun, wann und was darf er? Ich wähle die passenden Werkzeuge aus dem Katalog und schlage Anweisungen, Sicherheitsmodus und einen Zeitplan vor.')}</p>
           </Bubble>
-          <Chips label={t('Vorschläge')} items={status.data.examples.map((e, i) => [String(i), e])} onPick={(i) => setPrompt(status.data!.examples[Number(i)])} />
+          <Chips label={t('Vorschläge')} items={status.data.examples.map((e, i) => [String(i), t(e)])} onPick={(i) => setPrompt(t(status.data!.examples[Number(i)]))} />
           <Textarea value={prompt} onChange={setPrompt} rows={4} autoFocus aria-label={t('Beschreibung des Agenten')} />
           <div className="ai-cost">
             <span>
@@ -112,7 +113,7 @@ export function AgentAiCreate({ onClose, onCreated }: { onClose(): void; onCreat
           <div className="ai-chips">
             {res.tools.map((x) => (
               <span key={x.name} className="ai-chip" title={x.name}>
-                {x.title} <Badge tone={x.klass === 'read' ? 'gray' : x.klass === 'sensitive' ? 'red' : 'purple'}>{x.klass === 'read' ? t('liest') : x.klass === 'sensitive' ? t('versendet/löscht') : t('ändert')}</Badge>
+                {metadata(x.title)} <Badge tone={x.klass === 'read' ? 'gray' : x.klass === 'sensitive' ? 'red' : 'purple'}>{x.klass === 'read' ? t('liest') : x.klass === 'sensitive' ? t('versendet/löscht') : t('ändert')}</Badge>
               </span>
             ))}
           </div>

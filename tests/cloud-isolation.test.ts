@@ -1,3 +1,4 @@
+import { installOutboundGuard, uninstallOutboundGuard } from '../server/services/outbound-guard.js';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Route } from '../server/core/http.js';
 import { startTestApp } from './helpers.js';
@@ -36,6 +37,8 @@ const count = (loc: string) => {
 };
 
 beforeAll(async () => {
+  // Cover native HTTP/DNS as well as fetch: fixtures must never contact external services.
+  installOutboundGuard();
   stripe.install();
   // No outbound network except our own server and the fake Stripe.
   globalThis.fetch = (async (input: any, init?: any) => {
@@ -86,7 +89,7 @@ beforeAll(async () => {
 afterAll(async () => {
   globalThis.fetch = realFetch;
   stripe.uninstall();
-  await t?.close();
+  try { await t?.close(); } finally { uninstallOutboundGuard(); }
 });
 
 describe('cloud customers are isolated', () => {

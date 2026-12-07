@@ -38,7 +38,8 @@ const { PmProfit } = lazyPages(() => import('./pages/PmProfit'), 'PmProfit');
 const { PmTopbar } = lazyPages(() => import('./pages/PmGlobal'), 'PmTopbar');
 const { Settings } = lazyPages(() => import('./pages/Settings'), 'Settings');
 const { Agency } = lazyPages(() => import('./pages/Agency'), 'Agency');
-import { PlanLocked, SaasBanner, loadSaasAccount } from './pages/SaasBilling';
+import { loadSaasAccount, type SaasAccount } from './saas-account';
+import { PlanLocked, SaasBanner } from './pages/SaasBilling';
 const { Attribution } = lazyPages(() => import('./pages/Attribution'), 'Attribution');
 const { AdsManager } = lazyPages(() => import('./pages/AdsManager'), 'AdsManager');
 const { Affiliates } = lazyPages(() => import('./pages/Affiliates'), 'Affiliates');
@@ -492,7 +493,7 @@ function Shell({ session, children }: { session: Session; children: ReactNode })
           </Deferred>
         </div>
         <div className="content" key={session.locationId}>
-          <SaasBanner account={session.saas as any} onChange={session.reload} />
+          <SaasBanner account={session.saas as SaasAccount | null} onChange={session.reload} />
           <Deferred>
             <SandboxBanner />
             <Slot name="shell.banner" />

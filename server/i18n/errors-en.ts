@@ -8,6 +8,27 @@ import { makeTranslator } from './translate.js';
  * the server's bad(), notFound(), HttpError and field-name calls; a message without an entry stays German.
  */
 export const ERRORS_EN: Record<string, string> = {
+  "Die ChatGPT-Anmeldung ist gerade nicht erreichbar (OpenAI-Konfiguration nicht überprüfbar). Bitte später erneut versuchen.": "ChatGPT sign-in is unavailable because the OpenAI configuration could not be verified. Try again later.",
+  "Bitte die Adresse einfügen, auf der der Browser nach der Anmeldung gelandet ist.": "Paste the address that your browser opened after sign-in.",
+  "Das ist nicht die Adresse nach der Anmeldung. Sie beginnt mit http://127.0.0.1:1455/auth/callback?code=…": "This is not the sign-in callback address. It begins with http://127.0.0.1:1455/auth/callback?code=…",
+  "Diese Adresse gehört nicht zu der gestarteten Anmeldung (Code „state“ passt nicht). Bitte die Anmeldung neu starten und die Adresse aus dem neuen Browser-Tab einfügen.": "This address does not match the pending sign-in (state mismatch). Restart sign-in and paste the address from the new browser tab.",
+  "Du hast die Freigabe in ChatGPT abgelehnt. Ohne Freigabe kann HyperLevel dein Abo nicht nutzen – du kannst die Anmeldung jederzeit neu starten.": "You declined permission in ChatGPT. HyperLevel can use your plan only if you grant permission. You can restart sign-in at any time.",
+  "In der Adresse fehlt der Code („code=…“). Bitte die komplette Adresse aus der Adresszeile kopieren.": "The address is missing the code (“code=…”). Copy the complete address from the address bar.",
+  "ChatGPT hat die Registrierung nicht abgeschlossen (die Adresse enthält keine gültige client_id). Bitte die Anmeldung neu starten.": "ChatGPT did not complete registration. The address has no valid client_id. Restart sign-in.",
+  "OpenAI ist gerade nicht erreichbar. Bitte gleich noch einmal versuchen.": "OpenAI is currently unavailable. Try again shortly.",
+  "Deine ChatGPT-Anmeldung ist abgelaufen oder wurde widerrufen. Bitte melde dich neu an.": "Your ChatGPT sign-in expired or was revoked. Sign in again.",
+  "OpenAI kennt diese Registrierung nicht mehr. Bitte trenne die Verbindung und melde dich neu an.": "OpenAI no longer recognises this registration. Disconnect the account and sign in again.",
+  "OpenAI hat eine ungültige Antwort geschickt. Bitte erneut anmelden.": "OpenAI returned an invalid response. Sign in again.",
+  "Die Identität konnte gerade nicht geprüft werden (OpenAI-Schlüssel nicht erreichbar). Bitte später erneut versuchen.": "Identity verification is unavailable because the OpenAI verification keys could not be loaded. Try again later.",
+  "Die ChatGPT-Identität konnte nicht bestätigt werden. Bitte erneut anmelden.": "The ChatGPT identity could not be verified. Sign in again.",
+  "ChatGPT ist gerade nicht erreichbar.": "ChatGPT is currently unavailable.",
+  "Die ChatGPT-Anmeldung wurde nicht akzeptiert – bitte neu anmelden.": "ChatGPT did not accept the sign-in. Sign in again.",
+  "ChatGPT hat eine unerwartete Modell-Liste geschickt.": "ChatGPT returned an unexpected model list.",
+  "Dein ChatGPT-Abo ist nicht verbunden. Bitte unter Einstellungen → KI-Anbieter anmelden.": "Your ChatGPT plan is disconnected. Sign in under Settings → AI Providers.",
+  "Die erneuerte Anmeldung gehört zu einem anderen ChatGPT-Konto. Bitte neu anmelden.": "The refreshed sign-in belongs to a different ChatGPT account. Sign in again.",
+  "ChatGPT hat keine überprüfbare Identität geschickt. Bitte erneut anmelden.": "ChatGPT did not return a verifiable identity. Sign in again.",
+  "Diese Anmeldung gehört zu einem anderen ChatGPT-Konto als die bisherige. Bitte zuerst trennen.": "This is a different ChatGPT account. Disconnect the existing account first.",
+  "Du hast dich angemeldet, aber die Nutzung deines ChatGPT-Abos in HyperLevel nicht erlaubt. Starte die Anmeldung neu und erlaube sie bei der Frage nach den Berechtigungen.": "You signed in without granting HyperLevel permission to use your ChatGPT plan. Restart sign-in and allow plan usage when asked.",
   // AI readiness notices
   "Die KI wird pro Sub-Account freigeschaltet: Einstellungen → KI-Assistent einschalten und unter „KI-Anbieter“ eine Verbindung hinterlegen (Anthropic, OpenAI oder jeder OpenAI-kompatible Dienst wie OpenRouter) – oder die Agentur hinterlegt eine Verbindung für alle.": "AI is enabled per sub-account: switch on Settings → AI assistant and add a connection under “AI providers” (Anthropic, OpenAI or any OpenAI-compatible service such as OpenRouter), or the agency adds a connection for everyone.",
   "Der KI-Assistent ist aus.": "The AI assistant is off.",

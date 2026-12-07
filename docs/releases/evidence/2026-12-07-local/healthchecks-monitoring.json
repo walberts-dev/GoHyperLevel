@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-07",
+  "status": "PASS - Healthchecks integration and controlled fail/recovery endpoint tests; UptimeRobot deferred",
+  "scope": "Authorised additive VPS monitoring only; no application deployment, n8n installation or existing service replacement",
+  "provider": {
+    "service": "Healthchecks.io",
+    "plan": "Hobbyist/free",
+    "account_registration": "Completed privately by the operator",
+    "email_integration": "Verified privately by the operator",
+    "ping_credentials": "Stored in KeePassXC and root-only VPS files; values intentionally excluded"
+  },
+  "checks": [
+    {
+      "name": "hyperlevel-local-backup",
+      "purpose": "Local encrypted Restic backup freshness",
+      "credential_file": "/etc/hyperlevel/healthchecks-local-backup-url",
+      "credential_file_mode": "0600 root:root",
+      "integration": "Additive daily systemd notifier at 02:45 VPS time; checks /var/lib/hyperlevel-backup/last-success without changing the existing backup timer",
+      "failure_test": "PASS - Healthchecks fail endpoint accepted",
+      "recovery_test": "PASS - Healthchecks recovery ping accepted"
+    },
+    {
+      "name": "hyperlevel-mega-backup",
+      "purpose": "MEGA off-host Restic backup completion",
+      "credential_file": "/etc/hyperlevel/healthchecks-mega-url",
+      "credential_file_mode": "0600 root:root",
+      "integration": "Existing MEGA backup success and failure hooks use the private URL file",
+      "failure_test": "PASS - Healthchecks fail endpoint accepted",
+      "recovery_test": "PASS - Healthchecks recovery ping accepted"
+    },
+    {
+      "name": "hyperlevel-mega-integrity",
+      "purpose": "MEGA Restic integrity-check completion",
+      "credential_file": "/etc/hyperlevel/healthchecks-mega-check-url",
+      "credential_file_mode": "0600 root:root",
+      "integration": "Existing MEGA integrity-check hook uses the private URL file",
+      "failure_test": "PASS - Healthchecks fail endpoint accepted",
+      "recovery_test": "PASS - Healthchecks recovery ping accepted"
+    },
+    {
+      "name": "hyperlevel-vps-heartbeat",
+      "purpose": "VPS timer, disk and operational dependency heartbeat",
+      "credential_file": "/etc/hyperlevel/healthchecks-vps-heartbeat-url",
+      "credential_file_mode": "0600 root:root",
+      "integration": "Additive five-minute systemd heartbeat checks existing HyperLevel timers and root disk usage",
+      "failure_test": "PASS - Healthchecks fail endpoint accepted",
+      "recovery_test": "PASS - Healthchecks recovery ping accepted"
+    }
+  ],
+  "vps_changes": {
+    "new_scripts": [
+      "/usr/local/sbin/hyperlevel-healthchecks-ping",
+      "/usr/local/sbin/hyperlevel-healthchecks-local-backup",
+      "/usr/local/sbin/hyperlevel-healthchecks-heartbeat"
+    ],
+    "new_units": [
+      "hyperlevel-healthchecks-local-backup.service",
+      "hyperlevel-healthchecks-local-backup.timer",
+      "hyperlevel-healthchecks-heartbeat.service",
+      "hyperlevel-healthchecks-heartbeat.timer"
+    ],
+    "rollback_bundle": "/root/hyperlevel-healthchecks-activation-rollback-20261207T204500Z",
+    "existing_timers_verified_active": [
+      "hyperlevel-backup.timer",
+      "hyperlevel-restore-test.timer",
+      "hyperlevel-monitor.timer",
+      "hyperlevel-mega-backup.timer",
+      "hyperlevel-mega-check.timer",
+      "hyperlevel-mega-monitor.timer"
+    ]
+  },
+  "delivery_evidence": {
+    "test_time": "2026-12-07T20:45:57+02:00",
+    "method": "Each private Healthchecks endpoint received /fail, then a recovery ping; no URL was printed or recorded",
+    "http_acceptance": "PASS for all four failure and recovery transitions",
+    "email_integration": "Configured and previously verified privately; mailbox contents are not copied into shared evidence"
+  },
+  "deferred": [
+    "UptimeRobot or equivalent external HTTPS availability monitoring",
+    "Nonessential monitoring enhancements and additional account registrations"
+  ],
+  "preservation": {
+    "candidate": "unchanged",
+    "archives": "unchanged",
+    "n8n": "not installed or modified; separate cloud deployment remains pending its approved window",
+    "postgresql": "not modified",
+    "local_backups": "preserved",
+    "production_application": "not deployed, restarted or upgraded",
+    "node_security_gate": "PENDING; remains a HyperLevel deployment gate"
+  }
+}

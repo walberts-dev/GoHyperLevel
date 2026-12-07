@@ -1,3 +1,4 @@
+import { installOutboundGuard, uninstallOutboundGuard } from '../server/services/outbound-guard.js';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -29,6 +30,8 @@ let erased: any;
 let personFiles: string[] = [];
 
 beforeAll(async () => {
+  // Cover native HTTP/DNS as well as fetch: fixtures must never contact external services.
+  installOutboundGuard();
   t = await startTestApp();
   await t.setup();
   loc = t.api.location;
@@ -89,7 +92,7 @@ beforeAll(async () => {
 }, 300_000);
 afterAll(async () => {
   await t?.app.services.cognee?.idle?.();
-  await t?.close();
+  try { await t?.close(); } finally { uninstallOutboundGuard(); }
 });
 
 const count = (table: string, where = '1 = 1', ...args: unknown[]) => Number(t.app.db.get<{ n: number }>(`SELECT COUNT(*) AS n FROM "${table}" WHERE ${where}`, ...(args as string[]))?.n ?? 0);

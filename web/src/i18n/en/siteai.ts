@@ -201,4 +201,9 @@ export default {
   'Wissen:': 'Knowledge:',
   'Modell:': 'Model:',
   'Zeitplan (gespeichert, aber ausgeschaltet):': 'Schedule (saved, but switched off):',
+  "Ein Vertriebs-Assistent, der neue Leads prüft, fehlende Angaben nachträgt und Nachfass-Aufgaben anlegt.": "A Sales Assistant that reviews new leads, fills in missing details and creates follow-up tasks.",
+  "Jeden Montag um 8 Uhr ein Bericht über offene Deals und überfällige Aufgaben per E-Mail.": "An email report on open deals and overdue tasks every Monday at 08:00.",
+  "Ein Support-Agent, der Tickets beantwortet – nur Entwürfe, nichts versenden.": "A Support Agent that answers tickets using drafts only, without sending anything.",
+  "Der KI-Assistent ist nicht verfügbar.": "The AI Assistant is unavailable.",
+  "Der KI-Agent ist nicht verfügbar.": "The AI Agent is unavailable.",
 } satisfies Catalog;

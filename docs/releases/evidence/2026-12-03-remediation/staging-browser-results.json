@@ -1,0 +1,66 @@
+{
+  "timestamp": "2026-12-03T15:23:02.548774+00:00",
+  "checks": [
+    {
+      "language": "en",
+      "screen": "signin",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "screen": "mcp",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "screen": "partners",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "screen": "saas",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "screen": "templates",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "screen": "portal public and protected route denials",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "screen": "signin",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "screen": "mcp",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "screen": "partners",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "screen": "saas",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "screen": "templates",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "screen": "portal public and protected route denials",
+      "passed": true
+    }
+  ],
+  "page_errors": []
+}
