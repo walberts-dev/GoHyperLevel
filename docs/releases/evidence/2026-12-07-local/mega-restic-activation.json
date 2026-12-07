@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-07",
+  "status": "PASS - encrypted off-host backup and isolated recovery; external alert delivery pending; production remains NO-GO",
+  "scope": "Authorised root-only RackZar VPS changes for the existing MEGA Cloud account; no application deployment or image change",
+  "rclone": {
+    "version": "v1.76.0",
+    "installer": "https://rclone.org/install/",
+    "installer_sha256": "b0559bafefe496f29b8a3de47d5779d708ed8b6092d2a5cf7631b8788dac31c2",
+    "config_path": "/root/.config/rclone/rclone.conf",
+    "config_mode": "0600 root:root",
+    "remote": "mega",
+    "authentication": "PASS; encrypted rclone config and private interactive MEGA authentication",
+    "transport": "MEGA HTTPS transfer option enabled"
+  },
+  "mega_path": {
+    "proposed_path": "WALBERTS VENTURES/INFRASTRUCTURE/BACKUPS/HyperLevel",
+    "pre_existing_structure": "The exact proposed chain was absent; root and proposed-parent listings returned MEGA directory-not-found responses.",
+    "change": "Only the approved directory chain was created; no unrelated MEGA files were listed, changed, moved, pruned or deleted.",
+    "target_before_repository": "empty and readable"
+  },
+  "quota": {
+    "total": "30 GiB",
+    "used": "64.172 MiB",
+    "free": "29.937 GiB",
+    "transfer_quota": "Not separately exposed by the verified rclone about output; no transfer-limit claim made."
+  },
+  "repository": {
+    "backend": "rclone:mega:WALBERTS VENTURES/INFRASTRUCTURE/BACKUPS/HyperLevel",
+    "restic_version": "0.16.4",
+    "repository_id": "6ffc790c2c",
+    "password_file": "/etc/hyperlevel/restic-mega-password",
+    "password_file_mode": "0600 root:root",
+    "source": "/var/lib/docker/volumes/gohigh_gohigh-data/_data",
+    "source_size_at_first_backup": "60 MiB",
+    "snapshot_id": "8b5c522d",
+    "first_backup": "PASS; 9.178 MiB added, 9.176 MiB processed",
+    "retention": "keep-last 7, keep-daily 14, keep-weekly 8, keep-monthly 6"
+  },
+  "integrity_and_recovery": {
+    "restic_check": "PASS; read-data-subset=1/20; no errors were found",
+    "restore": "PASS; latest snapshot restored to a disposable root-owned directory and removed after verification",
+    "restored_files": 1,
+    "sqlite_integrity": "ok",
+    "restored_db_sha256": "fccfe1e07681e46ba4929a61ff2d60d25a646f73be21f4a54e1ae7ee1b6df1a",
+    "evidence_file": "/var/lib/hyperlevel-backup/last-mega-restore-test"
+  },
+  "automation": {
+    "backup_timer": "hyperlevel-mega-backup.timer; daily 03:15 VPS time with 15-minute jitter",
+    "integrity_timer": "hyperlevel-mega-check.timer; Sundays 04:15 VPS time with 20-minute jitter",
+    "monitor_timer": "hyperlevel-mega-monitor.timer; boot plus every 15 minutes",
+    "monitor_result": "PASS; backup and integrity evidence freshness accepted",
+    "failure_handling": "systemd OnFailure, root-only failure marker and journal entry; optional Healthchecks hook is present but not configured",
+    "local_backup_preservation": "Existing hyperlevel-backup, restore-test and monitor timers remained enabled and active; local retention unchanged."
+  },
+  "escrow": {
+    "required_keepassxc_items": [
+      "MEGA account credential, recovery key and 2FA recovery material",
+      "rclone configuration encryption password",
+      "HyperLevel MEGA Restic repository password",
+      "Healthchecks.io ping URL when provisioned"
+    ],
+    "shared_evidence": "No credentials, passwords, URLs or customer data recorded here."
+  },
+  "preservation": {
+    "candidate": "unchanged",
+    "archives": "unchanged",
+    "n8n": "not modified",
+    "postgresql": "not modified",
+    "production_application": "not redeployed, restarted or upgraded",
+    "rollback_bundles": [
+      "/root/hyperlevel-mega-activation-rollback-20261205T122951Z",
+      "/root/hyperlevel-mega-automation-rollback-20261207T141101Z"
+    ]
+  },
+  "remaining_gates": [
+    "Provide a private Healthchecks.io ping URL and named email destination; test failure and recovery delivery.",
+    "Close the announced Node 22 HIGH advisory decision using official Node.js publication data.",
+    "Approve production container hardening and digest-pinned candidate deployment window.",
+    "Complete production-specific recovery and rollback acceptance for the exact approved image."
+  ]
+}
