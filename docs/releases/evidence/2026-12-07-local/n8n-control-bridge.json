@@ -120,6 +120,28 @@
     "tally": "No installed Tally node; webhook-shaped intake preserves the existing Tally integration boundary.",
     "baserow": "Core Baserow row-create node configured with placeholders and a private credential reference; no real table was written."
   },
+  "staging_webhook_check": {
+    "execution_id": "2",
+    "status": "BLOCKED_BEFORE_WRITE",
+    "trigger": "POST /webhook/ntos-tally-applicant",
+    "fixture": "Synthetic StagingApplicant / staging-applicant@example.test",
+    "failure_node": "Store raw applicant",
+    "failure_reason": "Node does not have any credentials set",
+    "persistence_result": "NO_BASEROW_WRITE_CONFIRMED",
+    "required_before_retry": [
+      "Assign an existing least-privilege baserowTokenApi credential",
+      "Replace the table placeholder with the existing NTOS applicants table ID",
+      "Confirm field mapping and duplicate key policy"
+    ]
+  },
+  "operational_safety_checks": {
+    "duplicate_applicant_prevention": "BLOCKED_ABSENT",
+    "duplicate_finding": "Current workflow creates a row without an email lookup, idempotency key or unique-field enforcement.",
+    "error_handling": "BLOCKED_ABSENT",
+    "error_finding": "No Error Trigger, shared error workflow, retry policy or failure branch is configured.",
+    "founder_notifications": "BLOCKED_ABSENT",
+    "notification_finding": "No founder notification node or delivery credential is configured for failures or new applicants."
+  },
   "essential_missing_configuration": [
     "NTOS Baserow token credential, existing applicants table ID and field mapping",
     "Existing Tally form webhook destination and any required signing-secret verification",
@@ -140,6 +162,6 @@
     "real_applicant_or_client_data": "PROHIBITED_UNTIL_HUMAN_ACTIVATION_APPROVAL"
   },
   "chatgpt_plus_private_plugin": "NOT_ESTABLISHED_AND_NOT_INSTALLED",
-  "ntos_activation": "BLOCKED_PENDING_PRIVATE_CREDENTIALS_AND_HUMAN_APPROVAL",
+  "ntos_activation": "NO_GO_PENDING_BASEROW_TALLY_CONFIG_DUPLICATE_GUARD_ERROR_ROUTING_FOUNDER_ALERTS_AND_HUMAN_APPROVAL",
   "secrets_recorded": false
 }

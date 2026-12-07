@@ -255,6 +255,21 @@ The owner explicitly approved the n8n/PostgreSQL application-data transfer on 8 
 
 The six audited templates are present in n8n and inactive. The synthetic recruitment workflow `oGEizJRVRBDPmeO6` uses a webhook-shaped Tally intake, immediately persists raw applicant data through the core Baserow node, then calculates a deterministic screening score. Validation passed for three nodes; pinned manual execution `1` passed with `candidate_score=80`, `candidate_status=screening` and `synthetic_test=true`. The Baserow node was pinned, so no live record was created. The installed instance has no Tally node; the existing Tally form must continue to deliver to the webhook boundary or a separately approved community-package decision is required. The missing private configuration is limited to the Baserow token/table mapping, Tally webhook/signature settings and HyperLevel API credential/base URL. All workflows remain inactive until human approval.
 
+The new manual staging webhook check used execution `2` and the synthetic applicant `staging-applicant@example.test`. It reached `Store raw applicant` and failed before persistence with `Node does not have any credentials set`; no Baserow write occurred. The workflow currently has no duplicate lookup/idempotency guard, no Error Trigger or failure branch, and no founder notification path. These are mandatory pre-activation gates, not optional enhancements.
+
+### 8.5 Final NTOS production activation checklist
+
+- [ ] Assign the existing least-privilege Baserow token credential and replace the applicants table placeholder.
+- [ ] Confirm Tally form ID, POST field mapping, webhook URL, signature verification and invalid-signature rejection.
+- [ ] Add and test duplicate prevention using normalized email plus an approved idempotency/unique-key policy.
+- [ ] Add and test retry/error routing with a shared Error Trigger or approved error workflow.
+- [ ] Configure and privately test founder failure and recovery notifications.
+- [ ] Run one synthetic staging submission and verify exactly one Baserow record, score, audit fields and notification.
+- [ ] Record rotation/revocation evidence in the six KeePassXC entries.
+- [ ] Obtain explicit human approval, publish only the reviewed version, then activate the intake workflow.
+
+Until every box is complete, technical-partner recruitment must not submit real applicant data to this workflow; all six NTOS workflows remain inactive.
+
 ### 8.3 ChatGPT Plus boundary
 
 Do not install a third-party ChatGPT Desktop plugin as part of this release. OpenAI's public documentation describes local MCP apps in Desktop-only plugins, but does not establish Plus support for a private full write-capable custom MCP connection. Treat that path as an optional future investigation, not as a control-plane dependency; use native Codex OAuth first.
