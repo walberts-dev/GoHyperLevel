@@ -8,7 +8,7 @@ This implementation adds a deterministic, provider-independent intake boundary w
 
 - `server/services/client-acquisition.ts` normalizes the client enquiry, creates stable contact and enquiry idempotency keys, qualifies the lead deterministically, and produces no-send communication drafts.
 - `server/services/client-tally.ts` maps the verified `npXRKB` webhook keys and option IDs, preserves every submitted field for the eventual approved sink, and exposes review-only position/country-detail fields without changing NTOS.
-- `server/services/client-persistence.ts` is the guarded persistence boundary for the approved Sheets/HyperLevel adapter. It fails closed when writes are disabled, checks enquiry replay before contact duplication, returns a reconciliation key after an append failure, and never sends communications.
+- `server/services/client-persistence.ts` is the guarded persistence boundary for the approved HyperLevel adapter. It fails closed when writes are disabled, checks enquiry replay before contact duplication, returns a reconciliation key after an append failure, and never sends communications.
 - `tests/client-acquisition.test.ts` covers normalization, duplicate keys, Hot/Warm/Nurture qualification, consent handling and duplicate-send keys.
 - The n8n capture workflow is active only for authenticated metadata capture. The intended inactive write boundary is: Tally HMAC -> form identity -> verified mapping -> normalization -> duplicate lookup -> deterministic qualification -> founder-review record/draft -> optional approved sink.
 - Groq is not called by the deterministic path. Any later enhancement must send only sanitized requirement text, require privacy approval, retain the deterministic result as fallback, and never select, reject or contact a client automatically.
@@ -62,9 +62,9 @@ Use existing HyperLevel structures when the security gate permits writes:
 - Contact: existing `contacts` record, deduplicated by normalized email; company association uses the existing company/domain behavior.
 - Enquiry/opportunity: existing `opportunities` record in a dedicated client-acquisition pipeline using the stages `New Enquiry`, `Qualified Lead`, `Consultation Scheduled`, `Business Assessment`, `Proposal Sent`, `Negotiation`, `Won`, `Client Onboarding`, `Nurture`, `Lost`.
 - Activity/history: existing activities plus a bounded communication-history custom field or activity type; every draft uses a stable idempotency key.
-- Temporary fallback: an owner-approved Google Sheet with the same columns (`submission_id`, `contact_duplicate_key`, `enquiry_duplicate_key`, contact/company fields, service interests, budget, challenge, consent, source, priority, recommendation, next action, pipeline stage, review flags, created/updated timestamps). Do not create it until HyperLevel's write gate is confirmed blocked.
+- Temporary queue only if required: use an n8n Data Table backed by the existing n8n PostgreSQL instance, with stable event/submission/enquiry keys, retry state and resulting HyperLevel IDs. This is not a CRM and must remain inactive until retention and recovery are approved.
 
-The authenticated Google Drive connection was checked read-only. It exposes the existing master portfolio/control register but no dedicated client lead register. The persistence adapter is therefore prepared and tested only against an in-memory synthetic store; no spreadsheet was created or written.
+The authenticated Google Drive connection was checked read-only. It exposes the existing master portfolio/control register but no dedicated client lead register. Google Sheets remains reporting/portfolio oversight only; no client CRM sheet was created or written. The HyperLevel sink is prepared but awaits private authenticated preflight and synthetic write acceptance.
 
 Duplicate rules are: exact `submissionId`/`eventId` replay is a no-op; normalized email reuses the contact; a distinct enquiry key may create a separate opportunity linked to that contact. Consent false never sends acknowledgement, notification, invitation or follow-up.
 
@@ -87,11 +87,12 @@ After a founder-approved Won transition, prepare (but do not activate) the exist
 
 ## Owner gates
 
-Current gate status: the dedicated client HMAC credential is already configured and verified. The remaining owner gates begin with approval of the existing Google Sheets target; the credential-creation wording in the historical checklist below is superseded.
+Current gate status: the dedicated client HMAC credential is configured and verified. HyperLevel is the intended CRM sink; Google Sheets is reporting-only. The inactive HyperLevel read-only preflight awaits its private API credential.
 
 1. Capture mapping acceptance is complete: one synthetic signed `npXRKB` delivery authenticated and was replayed through the corrected capture logic with no side effects.
-2. Create the dedicated client HMAC credential in n8n using the exact name **NeoWorx AI — Tally Client Enquiry HMAC**, with the secret entered privately; store the same secret only in the KeePassXC entry **NeoWorx AI — Tally Client Enquiry HMAC**. Do not allow automatic credential matching to select an NTOS credential.
-3. Approve an existing Google Sheets connection and target spreadsheet for the interim lead register; no new sheet is created automatically.
-4. Confirm the founder notification sender/recipient, existing business email credential, and Google Calendar credential privately. These are required only for later approval-triggered communications and scheduling.
-5. Approve the privacy basis and sanitized payload boundary before enabling Groq enhancement; deterministic qualification remains the operational fallback.
-6. After the one captured submission, run the consolidated no-send acceptance with an `.invalid` email, exact replay, duplicate contact, invalid HMAC, partial sink failure and recovery. Then review the inactive persistence workflow and approve production activation separately.
+2. Provision the location-bound HyperLevel client CRM API key privately under **NeoWorx AIOS — HyperLevel Client CRM API** and assign it to all four HTTP Request nodes in `mokpjYu6UCWfRVQK`.
+3. Run the read-only identity, pipeline, contact, company and opportunity probes; review response shapes and zero synthetic matches.
+4. Authorize one `.invalid` synthetic HyperLevel write/replay/duplicate/partial-failure acceptance window. Keep the write branch inactive until it passes.
+5. If HyperLevel remains blocked, approve the n8n Data Table queue retention and recovery policy; do not create a Google Sheets CRM.
+6. Confirm the founder notification sender/recipient, existing business email credential, and Google Calendar credential privately before any later approval-triggered communications or scheduling.
+7. Approve the privacy basis and sanitized payload boundary before enabling Groq enhancement; deterministic qualification remains the operational fallback.

@@ -1,0 +1,87 @@
+{
+  "recordedAt": "2026-12-13",
+  "scope": "source audit and inactive n8n preparation; no production writes",
+  "decision": "HYPERLEVEL_PRIMARY_CRM; GOOGLE_SHEETS_REPORTING_ONLY",
+  "sourceVerified": {
+    "apiBase": "https://app.neoworx.ai/api",
+    "authentication": "Authorization: Bearer <location-bound API key>",
+    "keyPrefix": "pghl_ (prefix pattern only; no key recorded)",
+    "locationBinding": true,
+    "permissionAreas": ["contacts", "opportunities"],
+    "readOnlyScopeSupported": true,
+    "writeScopeRequiredForPersistence": true,
+    "routes": {
+      "pipelinesRead": "GET /api/pipelines",
+      "contactsRead": "GET /api/contacts",
+      "contactsWrite": "POST /api/contacts",
+      "companiesRead": "GET /api/companies",
+      "companiesWrite": "POST /api/companies",
+      "opportunitiesRead": "GET /api/opportunities",
+      "opportunitiesWrite": "POST /api/opportunities",
+      "opportunitiesUpdate": "PATCH /api/opportunities/:id"
+    },
+    "persistence": "HyperLevel application persistence with audit/event paths; source confirms contact deduplication by normalized email and company deduplication by domain.",
+    "security": [
+      "HTTPS is required by the new adapter.",
+      "Bearer token is held in memory only and never logged.",
+      "Read-only API keys are not accepted for write operations.",
+      "Writes fail closed until writesEnabled=true.",
+      "No credentials are stored in source control or workflow parameters."
+    ]
+  },
+  "n8nPreparation": {
+    "workflowId": "mokpjYu6UCWfRVQK",
+    "workflowName": "NeoWorx Client HyperLevel Read-Only Preflight",
+    "active": false,
+    "publicationStatus": "not_published",
+    "nodes": 6,
+    "credentialsAttached": false,
+    "credentialBinding": {
+      "status": "PREPARED_PENDING_CREDENTIAL_ID",
+      "credentialName": "NeoWorx AIOS — HyperLevel Client CRM API",
+      "credentialKey": "httpBearerAuth",
+      "targetNodes": [
+        "GET HyperLevel Pipelines",
+        "GET HyperLevel Synthetic Contact Lookup",
+        "GET HyperLevel Synthetic Company Lookup",
+        "GET HyperLevel Opportunities"
+      ],
+      "mcpResult": "Binding was refused without a credential ID; no placeholder or duplicate credential was created."
+    },
+    "requests": [
+      "GET /api/pipelines",
+      "GET /api/contacts?q=__n8n_hyperlevel_preflight__&limit=1",
+      "GET /api/companies?q=__n8n_hyperlevel_preflight__&limit=1",
+      "GET /api/opportunities?status=all&limit=1"
+    ],
+    "writes": 0,
+    "communications": 0
+  },
+  "liveVerification": {
+    "apiAvailability": "UNVERIFIED_EXTERNAL_PROBE_TOOL_COULD_NOT_ACCESS_URL",
+    "authentication": "PENDING_PRIVATE_CREDENTIAL_ASSIGNMENT",
+    "permissions": "PENDING_READ_ONLY_AND_WRITE_SCOPE_PROBES",
+    "persistence": "PENDING_SYNTHETIC_WRITE_ACCEPTANCE",
+    "security": "SOURCE_PASS; RUNTIME_AUTH_AND_PERMISSION_CHECK_PENDING"
+  },
+  "temporaryQueue": {
+    "recommendation": "n8n Data Table in existing PostgreSQL-backed n8n, not Google Sheets",
+    "status": "DESIGN_PREPARED_INACTIVE",
+    "purpose": "durable pending intake while HyperLevel credential or write gate is unavailable",
+    "retention": "30 days after committed or rejected outcome, with owner-approved cleanup",
+    "requiredUniqueKeys": ["tally_event_id", "submission_id", "enquiry_duplicate_key"],
+    "states": ["pending", "processing", "retry", "committed", "rejected", "dead_letter"],
+    "recordContract": "minimum normalized consented payload, raw-body SHA256, stable keys, qualification result, lease/retry metadata and resulting HyperLevel IDs; no raw body, secrets or unnecessary attachments",
+    "persistenceContract": "success acknowledgement only after durable insert; unavailable queue store returns non-success for provider retry",
+    "recoveryContract": "existing encrypted n8n/PostgreSQL backup restored only to isolated volumes, with schema, unique-key, count and mock-worker checks",
+    "safety": "HMAC-authenticated capture only; no external communications; no CRM writes until a worker has passed authenticated HyperLevel preflight and owner approval",
+    "acceptance": "PENDING_QUEUE_PROVISIONING_AND_OWNER_RETENTION_RECOVERY_APPROVAL"
+  },
+  "evidenceFiles": [
+    "docs/n8n-client-intake-queue.md",
+    "docs/hyperlevel-client-crm-integration.md",
+    "server/services/hyperlevel-client.ts",
+    "tests/hyperlevel-client.test.ts"
+  ],
+  "productionRecommendation": "NO-GO until private credential assignment, read-only endpoint verification, least-privilege write verification, synthetic persistence/replay acceptance and rollback evidence pass."
+}

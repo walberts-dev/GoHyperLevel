@@ -68,7 +68,7 @@
       "usedForClientLeads": false
     },
     "duplicateCreated": false,
-    "nextGate": "Owner must select or approve an existing dedicated client lead register before any row writes."
+    "nextGate": "No client CRM row writes are planned; select HyperLevel as the sink and retain Sheets for reporting only."
   },
   "persistenceAcceptance": {
     "offlineBoundary": "PASS_IN_MEMORY_SYNTHETIC",
@@ -76,8 +76,18 @@
     "replayProtection": "PASS",
     "duplicateContactProtection": "PASS",
     "partialFailureReconciliation": "PASS_RETRYABLE_KEY",
-    "liveSinkAcceptance": "BLOCKED_NO_APPROVED_CLIENT_LEAD_TARGET",
+    "liveSinkAcceptance": "BLOCKED_PENDING_HYPERLEVEL_AUTHENTICATED_PREFLIGHT",
     "externalCommunications": "NOT_ATTEMPTED"
+  },
+  "hyperlevelCrm": {
+    "decision": "PRIMARY_CLIENT_CRM",
+    "sourceAudit": "PASS",
+    "preflightWorkflowId": "mokpjYu6UCWfRVQK",
+    "preflightStatus": "INACTIVE_NOT_PUBLISHED_NO_CREDENTIAL",
+    "runtimeApiChecks": "PENDING_PRIVATE_CREDENTIAL_ASSIGNMENT",
+    "syntheticPersistence": "PENDING",
+    "googleSheetsRole": "REPORTING_AND_PORTFOLIO_OVERSIGHT_ONLY",
+    "temporaryQueue": "n8n Data Table design-only if HyperLevel remains blocked"
   },
   "tally": {
     "title": "How can we help you?",
@@ -110,13 +120,15 @@
     "deterministic Hot/Warm/Nurture qualification",
     "human review boundary",
     "no-send communication drafts and idempotency keys",
-    "HyperLevel-compatible pipeline and Google Sheets fallback contract",
+    "HyperLevel-compatible pipeline and guarded persistence contract",
     "subsequent onboarding handoff boundary",
     "verified npXRKB field mapper with raw-answer preservation and review-only extra fields",
     "guarded client persistence adapter with deterministic replay, duplicate-contact and partial-failure reconciliation"
   ],
   "currentOwnerActions": [
-    "approve an existing Google Sheets target and credential for the inactive persistence workflow",
+    "provision and privately assign the least-privilege HyperLevel client CRM API key for the inactive read-only preflight workflow",
+    "approve one synthetic HyperLevel persistence, replay, duplicate-contact and partial-failure acceptance window",
+    "approve n8n Data Table queue retention and recovery only if HyperLevel writes remain blocked",
     "approve later founder notification, email and calendar credentials before enabling external communications"
   ],
   "supersededHistoricalInputs": [
@@ -136,6 +148,9 @@
     "docs/releases/evidence/2026-12-13-local-client-tally-webhook-mapping-acceptance-50.json",
     "server/services/client-tally.ts",
     "server/services/client-persistence.ts",
+    "server/services/hyperlevel-client.ts",
+    "docs/hyperlevel-client-crm-integration.md",
+    "docs/releases/evidence/2026-12-13-local-hyperlevel-crm-audit.json",
     "tests/client-acquisition.test.ts"
   ]
 }

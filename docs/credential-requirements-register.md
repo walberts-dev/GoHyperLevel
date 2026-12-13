@@ -9,13 +9,19 @@ This register contains names, scope and recovery locations only. It never contai
 | Tally client webhook signing | Verify the dedicated `npXRKB` webhook signature only | `NeoWorx AI — Tally Client Enquiry HMAC` | n8n credential `vCtpzfGi2zll09mW`; client capture workflow `KNI64MAvT2CG1Zpm` | **Configured and verified**; do not reuse NTOS secret |
 | Tally NTOS webhooks | Verify existing NTOS Stage 1/Stage 2 webhook signatures | `NTOS — Tally HMAC` | Existing NTOS n8n workflows | **Existing and preserved**; do not rotate during client work |
 | Baserow NTOS persistence | Read and Create on Candidates `1135267` and Applications `1340503`; no Update/Delete | Existing private Baserow production entry | NTOS n8n workflows | **Verified previously**; no new token required |
-| Google Sheets interim client CRM | Read/write rows in the founder-approved existing lead register only | `NeoWorx AIOS — Google Sheets Client Lead Register` | Existing HyperLevel Sheets connector or an inactive n8n node | **Owner action:** no dedicated lead register was found. The authenticated connection can read the existing `WALBERTS VENTURES — Master Portfolio & AIOS Control Register` (`17b-mTfTF2FGGoDjJiPHwNeyTlyCp-4aQc2xGx6f-wPw`), whose verified tabs are `START HERE`, `Portfolio`, `Backlog`, `Decisions`, `Dashboard PRD` and `Prompt Catalog`; do not use it for client leads or create a duplicate without owner selection. |
+| Google Sheets reporting and portfolio oversight | Read/write only to existing founder-approved reporting ranges; not a client CRM sink | Existing master portfolio/control register connection | Google Drive/Sheets connector | **Preserved:** authenticated read-only inspection found the master register (`17b-mTfTF2FGGoDjJiPHwNeyTlyCp-4aQc2xGx6f-wPw`) and tabs `START HERE`, `Portfolio`, `Backlog`, `Decisions`, `Dashboard PRD`, `Prompt Catalog`; no client lead sheet was created. |
+| HyperLevel client CRM API | Read for preflight; minimum `contacts` and `opportunities` write scope only after acceptance | `NeoWorx AIOS — HyperLevel Client CRM API` | Inactive n8n preflight/write workflows; `https://app.neoworx.ai/api` | **Owner action:** provision location-bound API key privately, assign it to workflow nodes, then run read-only identity/scope probes. Never reuse NTOS Baserow credentials. |
+| n8n temporary client intake queue | Existing n8n Data Table only if HyperLevel write gate remains blocked | `NeoWorx AIOS — n8n Client Intake Queue` | Existing n8n PostgreSQL/Data Table, inactive | **Design only:** 30-day post-outcome retention, encrypted backups and isolated recovery required before use; not a CRM and not a Google Sheets replacement. |
 | Founder email notifications and approved applicant/client messages | Send only from the existing NeoWorx business sender; no mailbox read required | `NeoWorx AIOS — Business Email Sender` | Existing HyperLevel mail connector / inactive n8n email nodes | **Owner action before enablement:** confirm sender, recipient and send policy |
 | Google Calendar consultation/interview scheduling | Create/update approved events in the designated calendar; no broad mailbox access | `NeoWorx AIOS — Google Calendar Scheduling` | Existing HyperLevel calendar connection / inactive n8n calendar nodes | **Owner action before enablement:** confirm calendar and approval policy |
 | Groq assessment enhancement | Scoped text inference only; sanitized evidence, no identifiers or attachments | `NeoWorx AIOS — GroqCloud NTOS Assessment` | HyperLevel encrypted AI connection registry; `openai/gpt-oss-120b` | **Optional and inactive**; owner must confirm privacy, commercial terms, quota and private key setup |
 | n8n MCP control bridge | Existing OAuth session scoped to workflow management | `NeoWorx AIOS / n8n control bridge` | n8n MCP OAuth / root-only n8n environment notes | **Configured**; rotate/revoke if owner or endpoint changes |
 | n8n/PostgreSQL recovery | Existing encryption key, PostgreSQL password and Restic/rclone material | `NeoWorx AIOS / n8n / Backup recovery` | Root-only VPS files and MEGA repository `WALBERTS VENTURES/INFRASTRUCTURE/BACKUPS/n8n` | **Existing backup/recovery acceptance PASS**; isolated restores only |
 | HyperLevel backup and monitoring | Existing Restic, MEGA/rclone and Healthchecks private files | `HyperLevel / MEGA Restic backup` and `HyperLevel / Healthchecks monitoring` | Root-only VPS files and scheduled services | **Existing and preserved**; UptimeRobot remains deferred |
+
+## Queue design status
+
+The n8n client intake queue contract is now prepared in `docs/n8n-client-intake-queue.md`. It remains inactive and unprovisioned. The existing n8n service identity is the only required queue access; no new external account or Google Sheets CRM is permitted. Before use, approve the unique replay keys, lease/retry/dead-letter states, 30-day terminal retention, encrypted backup and isolated recovery acceptance.
 
 ## Recovery and rotation rules
 
@@ -27,7 +33,9 @@ This register contains names, scope and recovery locations only. It never contai
 
 ## Current owner actions, in order
 
-1. Approve the existing Google Sheets lead register and least-privilege connection for an inactive client-persistence workflow.
-2. If external communications are to be enabled later, confirm the existing NeoWorx sender, founder notification recipient and Google Calendar target privately.
-3. If AI enhancement is desired, confirm Groq privacy/commercial/quota terms and add the key privately under the exact KeePassXC title above; deterministic assessment remains the operational fallback.
-4. Separately authorize the Node `v22.24.0` candidate build and release gates. This is independent of NTOS/client capture and remains the HyperLevel deployment gate.
+1. Provision the least-privilege HyperLevel client CRM API key privately and assign it to the inactive read-only preflight nodes.
+2. Approve the one synthetic HyperLevel persistence/replay acceptance window; do not activate external communications.
+3. If HyperLevel remains blocked, approve the n8n Data Table queue schema, 30-day terminal retention and isolated recovery window; do not create a Google Sheets CRM.
+4. If external communications are to be enabled later, confirm the existing NeoWorx sender, founder notification recipient and Google Calendar target privately.
+5. If AI enhancement is desired, confirm Groq privacy/commercial/quota terms and add the key privately under the exact KeePassXC title above; deterministic assessment remains the operational fallback.
+6. Separately authorize the Node `v22.24.0` candidate build and release gates. This is independent of NTOS/client capture and remains the HyperLevel deployment gate.
