@@ -2,7 +2,7 @@
 
 Status: **capture-only active; CRM persistence and communications inactive** (2026-12-13).
 
-This implementation adds a deterministic, provider-independent intake boundary without changing NTOS. It reuses HyperLevel contacts, companies, opportunities, pipelines, activities, duplicate detection, Google Sheets connectors and workflow controls. No client record, notification or external communication was written by this change.
+This implementation adds a deterministic, provider-independent intake boundary without changing NTOS. It reuses HyperLevel contacts, companies, opportunities, pipelines, activities, duplicate detection, Google Sheets connectors and workflow controls. HyperLevel remains the primary CRM; a private Google Sheets register is a secondary synchronized lead register for redundancy, reporting and emergency access only. No client record, notification or external communication was written by this change.
 
 ## Implemented offline boundary
 
@@ -62,9 +62,9 @@ Use existing HyperLevel structures when the security gate permits writes:
 - Contact: existing `contacts` record, deduplicated by normalized email; company association uses the existing company/domain behavior.
 - Enquiry/opportunity: existing `opportunities` record in a dedicated client-acquisition pipeline using the stages `New Enquiry`, `Qualified Lead`, `Consultation Scheduled`, `Business Assessment`, `Proposal Sent`, `Negotiation`, `Won`, `Client Onboarding`, `Nurture`, `Lost`.
 - Activity/history: existing activities plus a bounded communication-history custom field or activity type; every draft uses a stable idempotency key.
-- Temporary queue only if required: use an n8n Data Table backed by the existing n8n PostgreSQL instance, with stable event/submission/enquiry keys, retry state and resulting HyperLevel IDs. This is not a CRM and must remain inactive until retention and recovery are approved.
+- Durable queue: use an n8n Data Table backed by the existing n8n PostgreSQL instance, with stable event/submission/enquiry keys, independent HyperLevel and Sheets sync state, lease/retry/dead-letter state and resulting external IDs. This is not a CRM and must remain inactive until retention and recovery are approved.
 
-The authenticated Google Drive connection was checked read-only. It exposes the existing master portfolio/control register but no dedicated client lead register. Google Sheets remains reporting/portfolio oversight only; no client CRM sheet was created or written. The HyperLevel sink is prepared but awaits private authenticated preflight and synthetic write acceptance.
+The authenticated Google Drive connection was checked read-only. The existing master portfolio/control register (`17b-mTfTF2FGGoDjJiPHwNeyTlyCp-4aQc2xGx6f-wPw`) has no suitable client lead tab, so the approved dedicated secondary register was created at `1sY9eeUR_UivVJgwvupwlWLReiOMFHNdanrftBLjS-oM`, tab `Leads`. It is owner-only/private, contains stable identifiers and sync state but no raw request body or secrets, and is not a CRM or communications trigger. The HyperLevel sink is prepared but awaits private authenticated preflight and synthetic write acceptance.
 
 Duplicate rules are: exact `submissionId`/`eventId` replay is a no-op; normalized email reuses the contact; a distinct enquiry key may create a separate opportunity linked to that contact. Consent false never sends acknowledgement, notification, invitation or follow-up.
 
@@ -87,12 +87,12 @@ After a founder-approved Won transition, prepare (but do not activate) the exist
 
 ## Owner gates
 
-Current gate status: the dedicated client HMAC credential is configured and verified. HyperLevel is the intended CRM sink; Google Sheets is reporting-only. The inactive HyperLevel read-only preflight awaits its private API credential.
+Current gate status: the dedicated client HMAC credential is configured and verified. HyperLevel is the primary CRM; the private `Leads` sheet is a secondary synchronized register. The inactive HyperLevel read-only preflight and queue/sync workers await their private credentials and acceptance gates.
 
 1. Capture mapping acceptance is complete: one synthetic signed `npXRKB` delivery authenticated and was replayed through the corrected capture logic with no side effects.
 2. Provision the location-bound HyperLevel client CRM API key privately under **NeoWorx AIOS — HyperLevel Client CRM API** and assign it to all four HTTP Request nodes in `mokpjYu6UCWfRVQK`.
 3. Run the read-only identity, pipeline, contact, company and opportunity probes; review response shapes and zero synthetic matches.
 4. Authorize one `.invalid` synthetic HyperLevel write/replay/duplicate/partial-failure acceptance window. Keep the write branch inactive until it passes.
-5. If HyperLevel remains blocked, approve the n8n Data Table queue retention and recovery policy; do not create a Google Sheets CRM.
+5. Approve the n8n Data Table queue retention and recovery policy, then authorize the independent HyperLevel and private Sheets synchronization window.
 6. Confirm the founder notification sender/recipient, existing business email credential, and Google Calendar credential privately before any later approval-triggered communications or scheduling.
 7. Approve the privacy basis and sanitized payload boundary before enabling Groq enhancement; deterministic qualification remains the operational fallback.

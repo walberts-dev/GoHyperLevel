@@ -4,7 +4,7 @@ Reviewed: 2026-12-13
 
 Status: **design prepared; inactive and not provisioned**.
 
-This queue is the durable handoff between the authenticated Tally client enquiry boundary and the HyperLevel CRM. It uses the existing n8n PostgreSQL-backed Data Table capability. It is not a CRM, does not replace HyperLevel, and must not be implemented as a new Google Sheet.
+This queue is the durable handoff between the authenticated Tally client enquiry boundary, the primary HyperLevel CRM and the secondary Google Sheets register. It uses the existing n8n PostgreSQL-backed Data Table capability. It is not a CRM, does not replace HyperLevel, and must not be implemented inside the spreadsheet.
 
 ## Purpose and activation boundary
 
@@ -56,15 +56,21 @@ Unique constraints are required for `tally_event_id`, `submission_id` and `enqui
 6. Return success only after the queue record is durably committed. If the queue store is unavailable, return a non-success response so Tally can retry; never acknowledge an event that was not persisted.
 7. Keep the worker and all external communication branches inactive until their separate approval gates pass.
 
-## HyperLevel synchronisation
+The secondary register is spreadsheet `1sY9eeUR_UivVJgwvupwlWLReiOMFHNdanrftBLjS-oM`, tab `Leads`. It is owner-only/private, contains no raw request body or secrets, and is never used to trigger email, calendar or other customer communication.
 
-The worker claims only `pending` or due `retry` rows with an atomic lease. It uses the one reusable n8n HyperLevel credential binding and the existing source adapter contract:
+## Independent sink synchronization
+
+The worker claims only `pending` or due `retry` rows with an atomic lease. It runs the HyperLevel and Sheets sinks independently. A completed sink is never repeated merely because the other sink failed. Both sink results are persisted in the queue before the row is marked `committed`.
+
+The HyperLevel sink uses the one reusable n8n HyperLevel credential binding and the existing source adapter contract:
 
 1. Read the contact by normalized email; reuse it when found.
 2. Read or create the company using the existing domain behavior, only when the approved write scope permits it.
 3. Read opportunities for the contact and compare the stable enquiry key before creating an opportunity. Because the current HyperLevel opportunity route has no native idempotency header, the queue key and read-before-create check are mandatory.
 4. Persist each resulting HyperLevel ID back to the queue row before marking it `committed`.
 5. Never send an acknowledgement, founder notification, follow-up or calendar invitation from this worker. Those remain founder-approved downstream workflows.
+
+The Sheets sink uses the existing authorized Google connection, upserts on `submission_id` and retains the stable event/enquiry keys and sync status fields. It must never create a CRM opportunity, send a communication or become the source of truth. Its only allowed operations are the normalized lead snapshot, status updates, retry metadata and retention metadata defined by the register schema.
 
 The worker may safely resume after a crash: existing IDs are reused, a leased row becomes eligible after `lease_until`, and the unique keys prevent duplicate contact, submission or enquiry creation. If a provider response is ambiguous, leave the row in `retry` and require reconciliation rather than guessing success.
 
@@ -74,7 +80,11 @@ The worker may safely resume after a crash: existing IDs are reused, a leased ro
 - Validation or consent failure: `rejected`, with a redacted reason code and no CRM or communication side effect.
 - Repeated unresolved failure: `dead_letter`, founder review required; do not delete automatically.
 - Partial CRM success: retain all confirmed IDs, retry only the missing step, and re-run the read-before-create checks.
+- Sheets-only failure: retain a successful HyperLevel state and retry only the Sheets sink after service restoration.
+- HyperLevel-only failure: retain a successful Sheets state and retry only the HyperLevel sink after service restoration.
 - Every processing transition records timestamps and a redacted error code. Logs contain queue IDs and status, not payloads, secrets or provider bodies.
+
+Failure notification is a status event addressed to the existing founder operations channel only after the configured owner-approved notification credential is available. It contains queue ID, failed sink, attempt count and redacted error code; it does not contain email addresses, request bodies or attachments. No notification is sent by the current inactive design.
 
 ## Retention and recovery
 
@@ -85,7 +95,7 @@ The existing n8n PostgreSQL backup and encrypted Restic/MEGA repository remain t
 1. Take a consistent n8n/PostgreSQL backup using the existing procedure.
 2. Restore the backup into an isolated PostgreSQL volume and isolated n8n data volume; never attach restored volumes to production.
 3. Verify table schema version, row counts, unique-key constraints, terminal-state counts and representative hash/key continuity without exposing payloads.
-4. Reconcile one isolated `pending` and one `retry` record against a mock HyperLevel adapter. No production CRM request is allowed during recovery testing.
+4. Reconcile one isolated `pending` and one `retry` record against mock HyperLevel and Sheets adapters. Verify that a restored row with one sink already `synced` calls only the failed sink. No production CRM request or Sheets write is allowed during recovery testing.
 5. Record the recovery result and restore the normal scheduled backup/monitoring state.
 
 The queue is not considered production-ready until backup age, repository integrity and isolated recovery evidence are recorded for the queue data.
@@ -106,3 +116,4 @@ The queue is not considered production-ready until backup age, repository integr
 3. Approve queue creation, 30-day terminal retention and isolated recovery acceptance if CRM writes are not yet available.
 4. Authorize one synthetic `.invalid` queue-to-CRM window covering persistence, exact replay, duplicate contact, partial failure and recovery.
 5. Approve activation of the persistence worker separately from external communications.
+6. Verify restricted spreadsheet access after any owner or connection change; the register must remain owner-only unless a separately approved emergency-access grant is recorded.

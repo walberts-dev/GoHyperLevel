@@ -1,0 +1,34 @@
+{
+  "recordedAt": "2026-12-13",
+  "scope": "local architecture and secondary register preparation; no real client rows, CRM writes or communications",
+  "decision": "HYPERLEVEL_PRIMARY_CRM; GOOGLE_SHEETS_SECONDARY_SYNCHRONIZED_REGISTER",
+  "existingRegisterAudit": {
+    "spreadsheetId": "17b-mTfTF2FGGoDjJiPHwNeyTlyCp-4aQc2xGx6f-wPw",
+    "title": "WALBERTS VENTURES — Master Portfolio & AIOS Control Register",
+    "result": "NO_SUITABLE_CLIENT_LEAD_TAB",
+    "inspectedTabs": ["START HERE", "Portfolio", "Backlog", "Decisions", "Dashboard PRD", "Prompt Catalog"]
+  },
+  "secondaryRegister": {
+    "spreadsheetId": "1sY9eeUR_UivVJgwvupwlWLReiOMFHNdanrftBLjS-oM",
+    "url": "https://docs.google.com/spreadsheets/d/1sY9eeUR_UivVJgwvupwlWLReiOMFHNdanrftBLjS-oM/edit",
+    "tab": "Leads",
+    "status": "CREATED_SCHEMA_VERIFIED_NO_REAL_ROWS",
+    "visibility": "OWNER_ONLY_VERIFIED",
+    "columns": [
+      "submission_id", "tally_event_id", "enquiry_duplicate_key", "received_at", "full_name", "email", "phone", "company_name", "website_domain", "country", "company_size", "service_interests", "budget_signal", "lead_priority", "recommended_service", "next_action", "human_review_required", "consent_to_contact", "hyperlevel_contact_id", "hyperlevel_company_id", "hyperlevel_opportunity_id", "hyperlevel_sync_status", "sheets_sync_status", "last_sync_at", "last_error_code", "retention_until", "source_attribution"
+    ],
+    "communicationsTrigger": false,
+    "personalDataBoundary": "normalized consented minimum only; no raw body, secrets or unnecessary attachments",
+    "retention": "30 days after terminal queue outcome; unresolved rows retained"
+  },
+  "queue": {
+    "implementation": "server/services/client-intake-queue.ts",
+    "store": "existing n8n PostgreSQL-backed Data Table",
+    "uniqueKeys": ["tally_event_id", "submission_id", "enquiry_duplicate_key"],
+    "independentSinks": ["hyperlevel", "sheets"],
+    "states": ["pending", "processing", "retry", "committed", "rejected", "dead_letter"],
+    "reconciliation": "retry only failed sink after service restoration; completed sink status is preserved",
+    "status": "IMPLEMENTED_LOCALLY_NOT_PROVISIONED_IN_N8N"
+  },
+  "productionStatus": "NO-GO_PENDING_QUEUE_PROVISIONING_RECOVERY_ACCEPTANCE_AND_SYNTHETIC_DUAL_SINK_ACCEPTANCE"
+}

@@ -1,7 +1,7 @@
 {
   "recordedAt": "2026-12-13",
   "scope": "source audit and inactive n8n preparation; no production writes",
-  "decision": "HYPERLEVEL_PRIMARY_CRM; GOOGLE_SHEETS_REPORTING_ONLY",
+  "decision": "HYPERLEVEL_PRIMARY_CRM; GOOGLE_SHEETS_SECONDARY_SYNCHRONIZED_REGISTER",
   "sourceVerified": {
     "apiBase": "https://app.neoworx.ai/api",
     "authentication": "Authorization: Bearer <location-bound API key>",
@@ -77,11 +77,22 @@
     "safety": "HMAC-authenticated capture only; no external communications; no CRM writes until a worker has passed authenticated HyperLevel preflight and owner approval",
     "acceptance": "PENDING_QUEUE_PROVISIONING_AND_OWNER_RETENTION_RECOVERY_APPROVAL"
   },
+  "secondaryRegister": {
+    "spreadsheetId": "1sY9eeUR_UivVJgwvupwlWLReiOMFHNdanrftBLjS-oM",
+    "tab": "Leads",
+    "status": "CREATED_SCHEMA_VERIFIED_NO_REAL_ROWS",
+    "visibility": "OWNER_ONLY_VERIFIED",
+    "communicationsTrigger": false,
+    "synchronization": "independent sink with stable submission/event keys and retry status"
+  },
   "evidenceFiles": [
     "docs/n8n-client-intake-queue.md",
     "docs/hyperlevel-client-crm-integration.md",
     "server/services/hyperlevel-client.ts",
     "tests/hyperlevel-client.test.ts"
+    ,"server/services/client-intake-queue.ts"
+    ,"tests/client-intake-queue.test.ts"
+    ,"docs/releases/evidence/2026-12-13-local-client-secondary-sync.json"
   ],
   "productionRecommendation": "NO-GO until private credential assignment, read-only endpoint verification, least-privilege write verification, synthetic persistence/replay acceptance and rollback evidence pass."
 }

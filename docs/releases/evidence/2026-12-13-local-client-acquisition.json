@@ -68,7 +68,7 @@
       "usedForClientLeads": false
     },
     "duplicateCreated": false,
-    "nextGate": "No client CRM row writes are planned; select HyperLevel as the sink and retain Sheets for reporting only."
+    "nextGate": "Dedicated private Leads register created; activate only after queue recovery acceptance and one independent HyperLevel/Sheets synthetic synchronization window."
   },
   "persistenceAcceptance": {
     "offlineBoundary": "PASS_IN_MEMORY_SYNTHETIC",
@@ -86,8 +86,9 @@
     "preflightStatus": "INACTIVE_NOT_PUBLISHED_NO_CREDENTIAL",
     "runtimeApiChecks": "PENDING_PRIVATE_CREDENTIAL_ASSIGNMENT",
     "syntheticPersistence": "PENDING",
-    "googleSheetsRole": "REPORTING_AND_PORTFOLIO_OVERSIGHT_ONLY",
-    "temporaryQueue": "n8n Data Table design-only if HyperLevel remains blocked"
+    "googleSheetsRole": "SECONDARY_SYNCHRONIZED_REGISTER_FOR_REDUNDANCY_REPORTING_AND_EMERGENCY_ACCESS",
+    "googleSheetsRegisterId": "1sY9eeUR_UivVJgwvupwlWLReiOMFHNdanrftBLjS-oM",
+    "temporaryQueue": "PostgreSQL-backed n8n Data Table with independent sink status; design prepared, inactive"
   },
   "tally": {
     "title": "How can we help you?",
@@ -123,18 +124,21 @@
     "HyperLevel-compatible pipeline and guarded persistence contract",
     "subsequent onboarding handoff boundary",
     "verified npXRKB field mapper with raw-answer preservation and review-only extra fields",
-    "guarded client persistence adapter with deterministic replay, duplicate-contact and partial-failure reconciliation"
+    "guarded client persistence adapter with deterministic replay, duplicate-contact and partial-failure reconciliation",
+    "durable PostgreSQL-backed queue contract with independent HyperLevel and Sheets sink state",
+    "automatic retry, dead-letter and restoration reconciliation service",
+    "private secondary Leads register with normalized consented minimum and no communication trigger"
   ],
   "currentOwnerActions": [
     "provision and privately assign the least-privilege HyperLevel client CRM API key for the inactive read-only preflight workflow",
     "approve one synthetic HyperLevel persistence, replay, duplicate-contact and partial-failure acceptance window",
-    "approve n8n Data Table queue retention and recovery only if HyperLevel writes remain blocked",
+    "approve n8n Data Table queue retention and recovery and one independent HyperLevel/Sheets synchronization window",
     "approve later founder notification, email and calendar credentials before enabling external communications"
   ],
   "supersededHistoricalInputs": [
     "one controlled signed client webhook delivery to verify fields[].key, labels and option values",
     "client-specific Tally HMAC credential named NeoWorx AI — Tally Client Enquiry HMAC",
-    "approved existing Google Sheets target and credential, because no client lead register was found locally",
+    "approved existing Google connection; dedicated private Leads register was created after the master register had no suitable lead tab",
     "private founder email and Google Calendar credentials",
     "privacy approval for optional sanitized Groq enhancement",
     "final production activation and outbound communication approval"
@@ -151,6 +155,10 @@
     "server/services/hyperlevel-client.ts",
     "docs/hyperlevel-client-crm-integration.md",
     "docs/releases/evidence/2026-12-13-local-hyperlevel-crm-audit.json",
-    "tests/client-acquisition.test.ts"
+    "tests/client-acquisition.test.ts",
+    "server/services/client-intake-queue.ts",
+    "tests/client-intake-queue.test.ts",
+    "docs/n8n-client-intake-queue.md",
+    "docs/releases/evidence/2026-12-13-local-client-secondary-sync.json"
   ]
 }

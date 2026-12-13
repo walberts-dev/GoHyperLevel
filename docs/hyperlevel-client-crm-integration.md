@@ -2,7 +2,7 @@
 
 Reviewed: 2026-12-13
 
-HyperLevel remains the primary NeoWorx client CRM. Google Sheets is retained for reporting and portfolio oversight only; no client CRM sheet is being created.
+HyperLevel remains the primary NeoWorx client CRM. Google Sheets is a secondary synchronized lead register for redundancy, reporting and emergency access only; it is not a competing CRM and never triggers customer communications.
 
 ## Verified source contract
 
@@ -27,7 +27,13 @@ The approved design is an inactive n8n Data Table backed by the existing n8n Pos
 
 If the HyperLevel write gate remains blocked after capture authentication, use an n8n Data Table backed by the existing n8n PostgreSQL instance as a temporary intake queue—not as a second CRM. Store only the normalized, consented minimum, the raw event hash, stable duplicate keys, processing state, retry metadata and resulting HyperLevel IDs. Keep a 30-day post-outcome retention rule, encrypt through the existing n8n data/backup controls, and keep the queue workflow inactive until the owner approves the retention and recovery test.
 
-Do not use Google Sheets as the queue: it would create a duplicate operational system and complicate migration. Continue using the master portfolio register for reporting and oversight only.
+Do not use Google Sheets as the queue: the durable queue remains PostgreSQL-backed n8n Data Table storage. The dedicated private secondary register is `1sY9eeUR_UivVJgwvupwlWLReiOMFHNdanrftBLjS-oM`, tab `Leads`, and receives synchronized lead snapshots only after queue insertion. The existing master portfolio register remains reserved for portfolio oversight.
+
+## Secondary register synchronization
+
+The dedicated `Leads` sheet has a minimal 27-column schema covering stable submission/event keys, normalized consented lead fields, deterministic qualification, HyperLevel IDs, independent `hyperlevel_sync_status` and `sheets_sync_status`, retry/error timestamps and `retention_until`. It was created through the existing authorized Google connection and verified as owner-only/private. No real client rows were written.
+
+The queue worker treats HyperLevel and Sheets as independent sinks. A successful HyperLevel write does not suppress the Sheets write, and a Sheets outage does not create a second HyperLevel attempt. Each sink is retried independently using the same stable submission and enquiry identifiers. The queue is marked `committed` only after both sinks report success; partial success preserves the completed sink status and retries only the failed sink. No sink node sends email, calendar events or applicant/client communications.
 
 ## Activation gates
 
