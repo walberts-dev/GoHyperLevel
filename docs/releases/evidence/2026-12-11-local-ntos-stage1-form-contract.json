@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage 1 Express Interest",
+  "formId": "rDloJL",
+  "title": "NeoWorx AI — Express Interest",
+  "url": "https://tally.so/r/rDloJL",
+  "controlledTestingOnly": true,
+  "advertisingCommenced": false,
+  "metadataStatus": "PENDING_READ_ONLY_TALLY_EXPORT",
+  "webhookQuestionKeysVerified": false,
+  "fieldContract": [
+    {"order":1,"label":"Full name","type":"INPUT_TEXT","required":true},
+    {"order":2,"label":"Email address","type":"INPUT_EMAIL","required":true},
+    {"order":3,"label":"WhatsApp / mobile number","type":"INPUT_PHONE_NUMBER","required":false},
+    {"order":4,"label":"Current location","type":"INPUT_TEXT","required":true},
+    {"order":5,"label":"Working arrangement","type":"SINGLE_SELECT","required":true},
+    {"order":6,"label":"Opportunity preferences","type":"MULTI_SELECT","required":true},
+    {"order":7,"label":"Areas of expertise","type":"MULTI_SELECT","required":true},
+    {"order":8,"label":"LinkedIn profile URL","type":"INPUT_LINK","required":true},
+    {"order":9,"label":"GitHub, portfolio or project URL","type":"INPUT_LINK","required":true},
+    {"order":10,"label":"Additional supporting material URL","type":"INPUT_LINK","required":false},
+    {"order":11,"label":"Preferred collaboration models","type":"MULTI_SELECT","required":true},
+    {"order":12,"label":"Availability","type":"SINGLE_SELECT","required":true},
+    {"order":13,"label":"Motivation and potential contribution","type":"TEXTAREA","required":true},
+    {"order":14,"label":"Consent to contact","type":"CHECKBOXES","required":true}
+  ],
+  "approvedOpportunityValues": [
+    "Technical Co-Founder / Equity Partner",
+    "Founding Technical Lead",
+    "Full-Stack AI Engineer",
+    "AI Automation & Agent Developer",
+    "AI Business Transformation Consultant",
+    "AI Solutions & Technical Delivery Partner",
+    "Business Development & Sales Partner",
+    "Exploring the right opportunity"
+  ],
+  "privacy": {"popiaLinkPresent": true},
+  "preservedStage2FormId": "RGQv44",
+  "notes": [
+    "Selectable values for arrangement, expertise, collaboration and availability must be read from Tally metadata; no values were inferred.",
+    "Block IDs and webhook question keys are not interchangeable.",
+    "No secret, answer, URL value or personal data was stored."
+  ]
+}

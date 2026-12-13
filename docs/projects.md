@@ -1,5 +1,22 @@
 # Project planning & time tracking
 
+## NeoWorx AI client acquisition register
+
+- **Status:** authenticated capture-only intake and verified mapping PASS; CRM persistence, external communications and production qualification remain inactive.
+- **Scope:** finalized Tally form “How can we help you?”, reusable Tally HMAC/Raw Body boundary, normalized client/contact/company data, duplicate keys, Hot/Warm/Nurture qualification, founder-review drafts, follow-up idempotency and onboarding handoff preparation.
+- **Reuse:** existing contacts, companies, opportunities, pipelines, activities, duplicate detection, Google Sheets connector and project template modules. NTOS remains unchanged.
+- **Verified intake:** form `npXRKB`; endpoint `/webhook/client-enquiry-v1`; dedicated client HMAC credential; 25 actual field keys and option IDs; fail-closed invalid-signature and wrong-form rejection; capture-only workflow `KNI64MAvT2CG1Zpm`.
+- **Blocked gates:** owner approval of an existing Google Sheets target/credential for inactive persistence, and later private email/calendar credentials for approval-triggered communications. No new account or subscription is required.
+- **Safety:** no client CRM writes, outbound messages or Groq calls were performed. The capture workflow is intentionally active only to receive and verify the form delivery; persistence and communications remain disabled. See [client acquisition workflow](client-acquisition-workflow.md) and [evidence](releases/evidence/2026-12-13-local-client-acquisition.json).
+- **Offline acceptance:** deterministic qualification and the guarded persistence boundary pass synthetic in-memory checks for writes-disabled behavior, replay, duplicate contacts and partial-failure reconciliation. No client lead register was found in the authenticated read-only Sheets connection, so no duplicate register was created and no live row write was attempted.
+- **Shared NTOS/client boundary:** assessment, sanitized optional LLM, draft-only email and idempotent calendar components are prepared in [shared integrations](ntos-client-shared-integrations.md); Stage 2 and external communications remain inactive.
+
+## HyperLevel Node runtime release gate
+
+- **Status:** NO-GO for deployment; preserved v22.23.5 candidate remains unchanged.
+- **Current work:** v22.24.0 preparation procedure and blocked local-capability evidence are recorded in [Node 22.24.0 procedure](releases/2026-12-13-node2240-candidate-procedure.md) and [evidence](releases/evidence/2026-12-13-local-node2240-preparation.json).
+- **Reason:** this Windows environment has no reachable Docker engine, Node/npm or alternative container runtime; build, digest, scans, SBOM, runtime, staging and recovery gates are pending. No production access or deployment was performed.
+
 Real project management inside every sub-account – lists, boards, calendar and Gantt over the same tasks, a
 timer with timesheets, and invoices made from the hours. It extends the tasks HyperLevel always had (contacts
 module, Todoist sync, mobile app, MCP) instead of living next to them: **every existing task is a planner task**,

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage 1 Express Interest",
+  "formId": "rDloJL",
+  "executionId": "20",
+  "sourceWorkflowId": "I6b8Gqrsw0Jpwe5e",
+  "signatureStatus": "PASS",
+  "captureStatus": "PASS",
+  "normalizationRuntimeStatus": "PENDING_SAFE_RUNTIME_RETEST_AFTER_PREVIEW_NORMALIZER_UPDATE",
+  "totalWebhookFieldCount": 45,
+  "primarySemanticFieldCount": 14,
+  "derivedCheckboxChildFieldCount": 31,
+  "externalWrites": 0,
+  "notifications": 0,
+  "syntheticFixture": true,
+  "webhookQuestionKeys": [
+    {"canonical":"fullName","key":"question_gYKae1","label":"Full name","type":"INPUT_TEXT"},
+    {"canonical":"email","key":"question_yjVMNp","label":"Email address","type":"INPUT_EMAIL"},
+    {"canonical":"mobile","key":"question_X1ZLrd","label":"WhatsApp / mobile number","type":"INPUT_PHONE_NUMBER"},
+    {"canonical":"currentLocation","key":"question_8A7qzY","label":"Where are you currently based?","type":"INPUT_TEXT"},
+    {"canonical":"workingArrangement","key":"question_01Nd70","label":"Which working arrangement can you realistically commit to?","type":"MULTIPLE_CHOICE","options":[
+      {"id":"2918d4f3-7131-4709-974b-fd82608971c3","text":"Daily in-person collaboration in Brackenfell."},
+      {"id":"f66a9fa0-131d-4c5f-afc6-bd08eae4d49a","text":"Hybrid collaboration with regular in-person meetings in Brackenfell."},
+      {"id":"b796f15d-5db9-4df8-83a3-d2fd62491596","text":"Willing to relocate closer to Brackenfell."},
+      {"id":"a4c7509b-8c67-4d1d-a8da-1be5c4f90abb","text":"Remote collaboration with occasional in-person meetings."},
+      {"id":"11dc8843-21e1-4939-822c-3dcf2e8b0582","text":"Fully remote collaboration only."}
+    ]},
+    {"canonical":"opportunityPreferences","key":"question_z2PjN8","label":"Which opportunities interest you most?","type":"CHECKBOXES","options":[
+      {"id":"befb701c-ee05-491a-871f-606c1b057321","text":"Technical Co-Founder / Equity Partner — Technical vision, strategic leadership and ownership."},
+      {"id":"beac1b68-b8dc-4e84-8262-70c75e1b28a0","text":"Founding Technical Lead — Technical architecture, development leadership and execution."},
+      {"id":"2be70b94-ce7d-4fcb-abd7-242e96c47083","text":"Full-Stack AI Engineer — Building intelligent applications and digital products."},
+      {"id":"0bd3b5d0-6f17-4e1a-87c7-14dd6e1469e9","text":"AI Automation & Agent Developer — AI agents, workflows and business automation."},
+      {"id":"a96d9986-00b0-479e-b9f7-845dbe344e0c","text":"AI Business Transformation Consultant — Client assessments, process audits, consulting and onboarding."},
+      {"id":"fec2a176-40bb-499a-a205-23e2faff6ba3","text":"AI Solutions & Technical Delivery Partner — Solution development, implementation and technical support."},
+      {"id":"4355ddea-0d7f-42ba-ba45-6c462868eb58","text":"Business Development & Sales Partner — Lead generation, sales funnels and customer acquisition."},
+      {"id":"3c257c77-1522-475e-bb72-6ebf215c5c36","text":"Exploring the right opportunity — Open to discovering where I could contribute most."}
+    ]},
+    {"canonical":"areasOfExpertise","key":"question_58Wb4P","label":"What are your strongest areas of expertise?","type":"CHECKBOXES","options":[
+      {"id":"adb66625-b51d-421e-827a-ffd51da38139","text":"AI agents and agentic systems"},
+      {"id":"9af1ae9c-5ed7-4f8b-88b7-82446f226531","text":"AI workflow and business process automation"},
+      {"id":"04318b3c-7fa3-4539-ba9d-8a6ec5d90fbb","text":"Full-stack application development"},
+      {"id":"e0923baf-478e-4bd2-8880-560db365bcf2","text":"Backend development and API integrations"},
+      {"id":"1af1e0d4-3904-4fb7-afc0-b2cc10ee55c8","text":"Frontend development and UI/UX"},
+      {"id":"cc0e007a-3687-412f-899e-17d99e464d7f","text":"Databases and system architecture"},
+      {"id":"3be686e0-7dae-45fe-9762-eaa66b5ea62e","text":"Cloud infrastructure and DevOps"},
+      {"id":"4728faf7-b961-44c9-a0e3-d9512c87121c","text":"Low-code / no-code development"},
+      {"id":"5514f3f4-3b98-4b8d-b28e-362c9cb94bee","text":"Technical leadership and team management"},
+      {"id":"5987ada2-4a76-49e9-a27f-b9542da1f361","text":"Business transformation and process consulting"},
+      {"id":"a0e7d89a-75cb-48d1-92a1-b74a4081e0df","text":"Business assessments and automation audits"},
+      {"id":"b184a233-0473-4bc3-b5fc-5e63325b2c04","text":"Sales and business development"},
+      {"id":"2e5d0b06-6216-4f5f-88cd-35f979612c17","text":"Digital marketing, lead generation and sales funnels"},
+      {"id":"bdb67989-d970-4a07-b8b2-d86e7047b973","text":"Client onboarding and relationship management"},
+      {"id":"257375ee-6929-403f-a284-57e85727e7b1","text":"Project management and solution delivery"},
+      {"id":"1f9a315a-899c-49d6-8174-27301fda2c8d","text":"Other"}
+    ]},
+    {"canonical":"linkedinUrl","key":"question_dKBENy","label":"LinkedIn profile URL","type":"INPUT_LINK"},
+    {"canonical":"portfolioUrl","key":"question_YpNPR6","label":"GitHub, portfolio or project URL","type":"INPUT_LINK"},
+    {"canonical":"supportingUrl","key":"question_DAgBKj","label":"Additional supporting material (optional)","type":"INPUT_LINK"},
+    {"canonical":"collaborationModels","key":"question_lKJBqp","label":"Which collaboration model would you consider?","type":"CHECKBOXES","options":[
+      {"id":"79fd29ad-17d3-48e6-b717-789b76456580","text":"Founding partnership / sweat equity"},
+      {"id":"32c2a4ce-e5db-474c-9ba5-755fadb1185f","text":"Part-time entrepreneurial collaboration"},
+      {"id":"82354769-d600-44e3-a892-9780e58daf74","text":"Project-based paid engagements"},
+      {"id":"f65f1644-1567-467f-a0ef-be05a1405a00","text":"Performance or revenue-sharing arrangements"},
+      {"id":"11754d3c-848f-4ce4-a578-801099218aa7","text":"Salaried employment"},
+      {"id":"944b988f-8e22-44da-b873-7156fcc88a24","text":"Open to discussing different models"}
+    ]},
+    {"canonical":"availability","key":"question_RvExdp","label":"When would you be available to start exploring an opportunity?","type":"MULTIPLE_CHOICE","options":[
+      {"id":"2f68f333-26cb-429f-b478-be93ef0631d1","text":"Immediately"},
+      {"id":"101db976-f767-4831-ad34-455c49e5ed41","text":"Within 2 weeks"},
+      {"id":"3cf92342-a28e-4d9f-b1a3-44e78ee04ebd","text":"Within 30 days"},
+      {"id":"f57fe78c-19ea-4bba-b51a-67ec398a5999","text":"Within 1–3 months"},
+      {"id":"4d961d02-fb85-4dbd-99db-9fc4584a4112","text":"Exploring future opportunities"}
+    ]},
+    {"canonical":"motivation","key":"question_oKXEDX","label":"What excites you about building AI solutions, and what value could you bring to our NeoWorx AI founding team or partner network?","type":"TEXTAREA"},
+    {"canonical":"consentToContact","key":"question_GX86K2","label":"Consent to contact","type":"CHECKBOXES","options":[
+      {"id":"aea3944d-fc7c-4f45-9995-7a3375bf2953","text":"I agree that NeoWorx AI may process the information provided to evaluate my expression of interest and contact me regarding potential technical opportunities or partnerships."}
+    ]}
+  ],
+  "notes": [
+    "The 31 additional fields are Tally-generated option child keys; the 14 primary keys above are the semantic mapping keys.",
+    "Answer values, respondent metadata, submission URLs and signatures were deliberately excluded from this evidence file.",
+    "A safe replay of the original raw event was not performed after the normalizer update because Tally embedded bearer-style access tokens in submission URLs."
+  ]
+}

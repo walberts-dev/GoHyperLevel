@@ -1,5 +1,11 @@
 # Step 12.24 runtime review
 
+## Current Node 22 security disposition (13 December 2026)
+
+The official 9 December security release identifies four HIGH CVEs affecting all users of the 22.x line: `CVE-2026-143941` (HTTP/2 `respondWithFD()` use-after-free / remote crash), `CVE-2026-143942` (TLS client-certificate renegotiation authorization state), `CVE-2026-143943` (bracketed IPv6 literal hostname verification), and `CVE-2026-143948` (encrypted PEM public-key input can block the event loop). The fixed Node 22 release is `v22.24.0`, with llhttp, OpenSSL, undici and zstd dependency updates.
+
+The preserved `v22.23.5` candidate is affected by the published 22.x version range. This review does not rebuild it. The remaining gate is a separately versioned `v22.24.0` candidate with fresh digest, scan, SBOM, runtime, functional, staging and recovery evidence. The prior unpublished-advisory note below is superseded by this disposition. [Official Node.js security release](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases) Â· [Node release index](https://nodejs.org/dist/index.json)
+
 Production decision remains **NO-GO pending Node 22 advisory applicability and production preflight**. The Windows takeover register, original candidate index, booking-localisation candidate manifest, runtime probe and scan evidence are available in the checkout. The sibling `hyperlevel-local-release` directory was located and all 23 SHA-256 records in the original candidate index matched the local archives and evidence files. The raw candidate, rollback and patched archives remain outside version control; r34 was built once as a separately versioned local candidate and was not published.
 
 The prior [manifest](neoworx-english-remediated-candidate.json) identifies the Cloud candidate and its historical results. The retained verified candidate remains manifest `sha256:cd210195c5bc8c8bd4f71b83f20d4e96ef8fd78ecb9160929fba0ef8cf192613`. The new booking-localisation candidate is recorded in [its manifest](neoworx-english-windows-booking-candidate.json) with source `be7c868520ebc34ed0b74901c91745088d869ad3`, OCI manifest `sha256:6b0f980271e4257e69a7974527bdf53158d4dd707eae667db04cb07737af40cf` and Node `v22.23.5`.
@@ -10,7 +16,7 @@ The final candidate probe reports Node 22.23.5 and embedded OpenSSL 3.5.9. Its r
 
 The official Node release index retrieved on 4 December still listed 22.23.5 as the latest Node 22 release, with OpenSSL 3.5.9. No newer Node 22 patch was established by that index. A version string alone cannot establish vendor backports. [Node release index](https://nodejs.org/dist/index.json)
 
-## Pending Node 22 HIGH advisory
+## Node 22 HIGH advisory - resolved upstream, unapplied locally
 
 The official Node.js announcement, last updated 2 December, identifies a HIGH issue in the 22.x, 24.x and 26.x release lines and expects releases on or shortly after 9 December 2026. It publishes no CVE, title, affected 22.x minor range, prerequisites, technical description or fixed Node 22 version. Applicability to the preserved `v22.23.5` runtime is therefore **undetermined**; do not infer exclusion from the embedded OpenSSL review. [Official announcement](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases) · [Current Node 22.23.5 release](https://nodejs.org/en/blog/release/v22.23.5/)
 

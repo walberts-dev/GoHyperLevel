@@ -17,7 +17,7 @@
 | Anthropic (Claude) | `https://api.anthropic.com` (Messages API) | `x-api-key: sk-ant-…` + `anthropic-version` | text, vision | [console.anthropic.com](https://console.anthropic.com/settings/keys) |
 | Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` | Bearer `AIza…` | text, vision, image, embeddings | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
 | OpenRouter | `https://openrouter.ai/api/v1` | Bearer `sk-or-…` | text, vision, image | [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) |
-| Groq | `https://api.groq.com/openai/v1` | Bearer `gsk_…` | text, transcription | [console.groq.com/keys](https://console.groq.com/keys) |
+| GroqCloud | `https://api.groq.com/openai/v1` | Bearer `gsk_…` | text, transcription; default NTOS model `openai/gpt-oss-120b` | [console.groq.com/keys](https://console.groq.com/keys) |
 | Together AI | `https://api.together.xyz/v1` | Bearer | text, vision, image, embeddings | [api.together.ai](https://api.together.ai/settings/api-keys) |
 | Fireworks AI | `https://api.fireworks.ai/inference/v1` | Bearer `fw_…` | text, vision, image, embeddings | [fireworks.ai](https://fireworks.ai/account/api-keys) |
 | DeepSeek | `https://api.deepseek.com/v1` | Bearer `sk-…` | text | [platform.deepseek.com](https://platform.deepseek.com/api_keys) |
@@ -112,6 +112,8 @@ Media connections only store the key, address and default models; the generation
 4. **Erweitert:** auth style and header name (media providers: also the key as URL parameter), extra headers (e.g. `OpenAI-Organization`; values sealed, empty = keep), prices per million tokens (for cost tracking and the monthly limit), the Azure API version; for media providers a **webhook secret** (kie.ai: `webhookHmacKey`) so signed callbacks can be checked, and for *Benutzerdefiniert (HTTP)* an optional request template.
 
 **Local networks.** Addresses on `localhost`, private IPs or `.local`/`.internal` names are refused unless an **agency admin** ticks "Lokales Netz erlauben" on that connection (e.g. Ollama on the same server). Every request to a user-entered address resolves DNS and refuses private targets otherwise (no DNS rebinding), and redirects are not followed. Internet addresses must use `https://`.
+
+For NTOS evidence extraction, the provider-neutral assessment boundary uses this registry rather than a hardcoded OpenAI client. GroqCloud is the current proposed provider for `openai/gpt-oss-120b`; the service remains inactive until the owner confirms the provider's privacy controls, free-plan quota and private credential setup. NTOS always retains a deterministic fallback.
 
 **Who may do what.** People with the *Einstellungen* area manage the sub-account's connections and routing. Agency connections and the agency routing: admins only. Members see agency connections (name, provider, capabilities), never their keys.
 

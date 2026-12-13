@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "workflowId": "I6b8Gqrsw0Jpwe5e",
+  "status": "PASS_SYNTHETIC_STAGE1_NORMALIZATION_AND_WRITE_ACCEPTANCE",
+  "workflowStateAfterAcceptance": {
+    "active": false,
+    "publication": "not_published",
+    "liveWritesEnabled": false,
+    "acceptanceWriteTest": false,
+    "serialExecutionConfirmed": false,
+    "productionWebhookExecuted": false,
+    "notificationsSent": 0,
+    "genuineApplicantRecordsModified": false
+  },
+  "fixture": {
+    "synthetic": true,
+    "formId": "rDloJL",
+    "emailDomain": "example.invalid",
+    "personalDataUsed": false,
+    "verifiedPrimaryFieldCount": 14,
+    "rawAnswersPreserved": true,
+    "founderReviewRequired": true,
+    "reviewFlags": [
+      "geographicAlignmentReview",
+      "workingArrangementReview",
+      "entrepreneurialInterestReview",
+      "availabilityReview",
+      "expertiseReview",
+      "opportunityReview",
+      "consentReview"
+    ]
+  },
+  "checks": {
+    "normalizationAndFounderPacket": {
+      "status": "PASS",
+      "executionId": "23",
+      "applicationKey": "stage1:rDloJL:NTOS-SYNTHETIC-STAGE1-ACCEPT-001",
+      "externalWrites": 0,
+      "notifications": 0
+    },
+    "firstSyntheticApplicantWrite": {
+      "status": "PASS",
+      "executionId": "28",
+      "submissionId": "NTOS-SYNTHETIC-STAGE1-ACCEPT-002",
+      "candidateRow": 38,
+      "applicationRow": 6,
+      "candidateCreated": true,
+      "applicationCreated": true,
+      "fieldIdPayloads": true,
+      "founderReviewPending": true,
+      "notifications": 0
+    },
+    "exactReplayPrevention": {
+      "status": "PASS",
+      "executionId": "29",
+      "submissionId": "NTOS-SYNTHETIC-STAGE1-ACCEPT-002",
+      "applicationRowReused": 6,
+      "newCandidateWrites": 0,
+      "newApplicationWrites": 0
+    },
+    "duplicateCandidateProtection": {
+      "status": "PASS",
+      "executionId": "31",
+      "submissionId": "NTOS-SYNTHETIC-STAGE1-ACCEPT-003",
+      "sameSyntheticEmail": true,
+      "existingCandidateRowReused": 38,
+      "newCandidateWrites": 0,
+      "applicationCreated": true,
+      "applicationRow": 7,
+      "notifications": 0
+    },
+    "partialFailureReconciliation": {
+      "status": "NOT_REPEATED",
+      "reason": "Previously completed Stage 2 acceptance executions 18 and 19 cover candidate-created-before-application-failure reconciliation; no additional failure injection was required for this Stage 1 route."
+    }
+  },
+  "supersededSyntheticDiagnostics": {
+    "candidateRows": [36, 37],
+    "applicationRows": [4, 5],
+    "status": "PENDING_OWNER_CLEANUP",
+    "reason": "Created during field-mapping diagnostics before the corrected field_<id> payload was verified; token delete permission is disabled, so no deletion was attempted."
+  },
+  "acceptedSyntheticRows": {
+    "candidateRows": [38],
+    "applicationRows": [6, 7],
+    "status": "PENDING_OWNER_CLEANUP",
+    "identifyingData": "Synthetic names and example.invalid addresses only",
+    "reason": "Existing token has read/create permission only; update/delete remain disabled."
+  },
+  "concurrency": {
+    "status": "BLOCKED_PENDING_INDEPENDENT_REMEDIATION",
+    "currentControl": "Application-key replay lookup and exact-email candidate lookup precede create operations.",
+    "remainingRisk": "Concurrent requests can pass the lookup before either create completes; no distributed lock or database uniqueness constraint is implemented.",
+    "workflowFlag": "serialExecutionConfirmed=false",
+    "activationRule": "Do not publish or activate until overlap prevention is implemented and independently verified."
+  },
+  "credentialScope": "Existing Baserow credential; read/create verified on Candidates 1135267 and Applications 1340503; update/delete disabled.",
+  "nextGate": "Final human approval after concurrency remediation and review of synthetic cleanup rows."
+}

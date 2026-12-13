@@ -1,0 +1,144 @@
+﻿{
+    "schemaVersion":  1,
+    "retrievedAt":  "2026-12-11T12:50:52.9401495Z",
+    "formId":  "rDloJL",
+    "source":  "Tally API GET /forms/{formId}",
+    "submissionPerformed":  false,
+    "tokenStored":  false,
+    "webhookQuestionKeysVerified":  false,
+    "questions":  [
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_TEXT",
+                          "required":  true,
+                          "options":  [
+
+                                      ],
+                          "formBlockId":  "7698ad23-46dc-4770-b306-133806f74105",
+                          "groupUuid":  "2ab1d8bd-b62d-4920-9642-b50158f6f38b",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_EMAIL",
+                          "required":  true,
+                          "options":  [
+
+                                      ],
+                          "formBlockId":  "9e8c97f6-fab1-4b6b-a1b9-26ae4e416d9c",
+                          "groupUuid":  "3de7d3da-7452-4ead-a8ba-339c471c2f7d",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_PHONE_NUMBER",
+                          "required":  false,
+                          "options":  [
+
+                                      ],
+                          "formBlockId":  "dc0792b5-587f-44f7-b7f8-7064862e62a3",
+                          "groupUuid":  "78f019b1-3db7-4bbd-af94-0ebf20e3d04b",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_TEXT",
+                          "required":  true,
+                          "options":  [
+
+                                      ],
+                          "formBlockId":  "e1dfbf1f-d9e4-4a08-afa7-f0e6805e62bc",
+                          "groupUuid":  "812c7dfd-a400-42b2-85a2-7da2a6b38855",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_LINK",
+                          "required":  true,
+                          "options":  [
+
+                                      ],
+                          "formBlockId":  "ac161fdf-3b93-4158-9425-507cf5533777",
+                          "groupUuid":  "de0e82ab-a764-46a3-8656-1802261359ec",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_LINK",
+                          "required":  true,
+                          "options":  [
+
+                                      ],
+                          "formBlockId":  "2a70b8b7-aacb-4867-a517-9dd257557682",
+                          "groupUuid":  "216e12ad-9452-4652-bad1-20405add7556",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_LINK",
+                          "required":  false,
+                          "options":  [
+
+                                      ],
+                          "formBlockId":  "9719b903-ce1e-4d0c-8d8a-bcf813e0a3c7",
+                          "groupUuid":  "ec2851f4-e7bb-40b7-983b-5151a470d7ab",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "TEXTAREA",
+                          "required":  true,
+                          "options":  [
+
+                                      ],
+                          "formBlockId":  "77b5d63d-b082-459a-b33a-df509dff94e9",
+                          "groupUuid":  "c1c07d00-19a6-4864-9e6e-a12eea39fa7c",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      }
+                  ],
+    "notes":  [
+                  "formBlockId and formQuestionId come from form metadata and are not treated as webhook question keys.",
+                  "webhookQuestionKey remains unverified unless explicitly returned by Tally metadata.",
+                  "Verify webhookQuestionKey values against a controlled signed webhook payload before populating NTOS questionKeys."
+              ]
+}

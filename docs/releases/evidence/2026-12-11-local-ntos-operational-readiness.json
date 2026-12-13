@@ -1,0 +1,92 @@
+{
+  "schema": "ntos-operational-readiness-v1",
+  "asOf": "2026-12-11",
+  "scope": "NTOS end-to-end operational preparation after Stage 1 production acceptance",
+  "liveState": {
+    "stage1WorkflowId": "I6b8Gqrsw0Jpwe5e",
+    "stage1Status": "active_published",
+    "stage2WorkflowId": "E2CgxIuiobOfzY4Z",
+    "stage2Status": "inactive_unpublished",
+    "stage1ProductionAcceptance": "PASS",
+    "stage2Activation": "NOT_PERFORMED",
+    "automatedExternalCommunications": "NOT_ACTIVE"
+  },
+  "dataBoundary": {
+    "databaseId": "523783",
+    "candidatesTableId": "1135267",
+    "applicationsTableId": "1340503",
+    "credentialScope": "read_create_only; update_delete_disabled",
+    "genuineApplicantProcessing": "preserved"
+  },
+  "requirements": [
+    {"name":"synthetic_database_record_cleanup","status":"OWNER_REQUIRED","evidence":"Synthetic identifiers are listed in docs/ntos-recruitment-operational-readiness.md; current token cannot delete."},
+    {"name":"founder_review_dashboard_and_candidate_management","status":"PARTIAL_PREPARED","evidence":"Existing Candidates and Applications tables, Pending human review status, raw answers and Review Packet JSON; saved views remain owner action."},
+    {"name":"applicant_acknowledgement_and_founder_notifications","status":"PARTIAL_PREPARED","evidence":"Technical authenticated 200 exists; no external applicant or founder message is automatically sent."},
+    {"name":"shortlisting_and_personalized_candidate_communications","status":"PARTIAL_PREPARED","evidence":"Founder flags and packet are available; disposition and messages remain human-led."},
+    {"name":"stage2_qualification_workflow","status":"READY_PENDING_APPROVAL","evidence":"Workflow E2CgxIuiobOfzY4Z and form RGQv44 are preserved, inactive and unpublished."},
+    {"name":"interview_scheduling","status":"PARTIAL_PREPARED","evidence":"Existing calendar capability is reusable; no NTOS-specific scheduling trigger or credential is active."},
+    {"name":"candidate_assessment_selection_and_onboarding","status":"PARTIAL_PREPARED","evidence":"Founder packet and assessment status exist; rubric, selection and onboarding remain human-controlled."}
+  ],
+  "syntheticCleanup": {
+    "status": "PENDING_OWNER_CLEANUP",
+    "candidates": ["39", "38", "36", "37", "34", "35"],
+    "applications": ["8", "6", "7", "4", "5", "1", "2", "3"],
+    "fixture": "NTOS-CONCURRENCY-LIVE-7c1296b84b88",
+    "safety": "Do not delete unlisted or genuine records; cleanup does not block Stage 1 advertising."
+  },
+  "ownerActions": [
+    "Authorize synthetic-row cleanup and verify the post-cleanup counts.",
+    "Review live Stage 1 Applications and Candidates using the existing Baserow tables.",
+    "Approve any applicant acknowledgement or founder notification channel and copy before automation.",
+    "Approve the Stage 2 activation gate separately; keep Stage 2 inactive for now.",
+    "Approve calendar, assessment, selection and onboarding operating procedures.",
+    "Approve the role-specific scoring rubric and human-only decision policy.",
+    "Provide private least-privilege Baserow update access or an approved existing communications table.",
+    "Provide or approve existing AI, email and calendar credentials and recovery notes.",
+    "Approve Baserow review views, communication templates and a synthetic no-send acceptance window."
+  ],
+  "mandatoryCompletion": {
+    "status": "NO_GO_FULL_NTOS_COMPLETION_PENDING_OWNER_GATES",
+    "stage1Advertising": "GO",
+    "scoringPlan": "IMPLEMENTED_PROVIDER_NEUTRAL_WITH_DETERMINISTIC_FALLBACK_INACTIVE",
+    "aiProvider": "GROQ_PROPOSED_NOT_CONFIGURED",
+    "emailDelivery": "NOT_CONFIGURED",
+    "calendarWorkflow": "NOT_CONFIGURED",
+    "communicationHistory": "BLOCKED_BY_UPDATEABLE_FIELD_OR_EXISTING_TABLE",
+    "baserowViews": "NOT_VERIFIED_OR_CREATED",
+    "evidence": "docs/ntos-final-completion-plan.md",
+    "scoringRubric": "prepared_for_founder_approval",
+    "communicationTemplates": "prepared_for_founder_approval; no sends enabled",
+    "workflowBlueprint": "inactive_fallback_created_and_verified; provider-backed branch not activated"
+  },
+  "llmAssessmentBoundary": {
+    "implementation": "server/services/ntos-assessment.ts",
+    "providerRegistry": "existing ai-connections / completeText adapter",
+    "proposedProvider": "GroqCloud",
+    "model": "openai/gpt-oss-120b",
+    "credentialConfigured": false,
+    "paidBillingEnabled": false,
+    "externalDataContract": "sanitized evidence only; direct identifiers, emails, phones and URLs removed",
+    "humanDecisionPolicy": "humanReviewRequired=true; selectionDecision=null",
+    "fallback": "deterministicNtosAssessment",
+    "tests": "tests/ntos-assessment.test.ts",
+    "n8nFallbackWorkflow": {
+      "id": "3rGfYnKhIt1qcVoU",
+      "active": false,
+      "published": false,
+      "manualExecution": "48",
+      "result": "PASS; fictional fixture, review-only output, no writes or notifications"
+    },
+    "runtimeValidation": "BLOCKED_LOCAL_DOCKER_DAEMON_UNAVAILABLE; no Windows Node/npm installation attempted"
+  },
+  "existingAssetsAudit": {
+    "stage1Workflow": "I6b8Gqrsw0Jpwe5e active and published; unchanged",
+    "stage2Workflow": "E2CgxIuiobOfzY4Z inactive and unpublished; verified 16-field normalizer and founder packet retained",
+    "legacyScorer": "oGEizJRVRBDPmeO6 inactive and unpublished; placeholder table ID and years_experience rule; not reused",
+    "notificationWorkflows": "No active NTOS email or notification workflow found",
+    "calendarWorkflow": "No active NTOS recruitment-specific calendar workflow found",
+    "baserowViews": "No verified NTOS Baserow view IDs found in repository or n8n assets"
+  },
+  "rollback": "Deactivate or unpublish Stage 1, restore liveWritesEnabled=false, and use n8n workflow history; retain the instance concurrency limit.",
+  "document": "docs/ntos-recruitment-operational-readiness.md"
+}

@@ -1,0 +1,268 @@
+﻿{
+    "schemaVersion":  1,
+    "retrievedAt":  "2026-12-08T12:17:03.3282728Z",
+    "formId":  "RGQv44",
+    "source":  "Tally API GET /forms/{formId}",
+    "submissionPerformed":  false,
+    "tokenStored":  false,
+    "webhookQuestionKeysVerified":  false,
+    "questions":  [
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_TEXT",
+                          "formBlockId":  "deade614-2bab-41f6-a76e-1acc443f5774",
+                          "groupUuid":  "f1a1d70b-a203-459e-9901-240689f15ccc",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_EMAIL",
+                          "formBlockId":  "e1f11400-7b2e-41e8-b460-a32105ef6f4e",
+                          "groupUuid":  "f8534680-2c35-4ee5-b08f-072f6466bd51",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_PHONE_NUMBER",
+                          "formBlockId":  "e0aa2ee3-062a-41ef-b9e4-f42de271551f",
+                          "groupUuid":  "80902959-a015-4da5-b7d6-5510a4082a9e",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_TEXT",
+                          "formBlockId":  "a9a6e740-9961-4e51-939f-8b8114508c14",
+                          "groupUuid":  "c94ac26b-77c2-4c89-baab-175d486a004a",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_TEXT",
+                          "formBlockId":  "6d9f6139-e471-4cf4-bc37-4e6004e006ce",
+                          "groupUuid":  "820874a8-02a6-447f-8709-34ed8eae7037",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_LINK",
+                          "formBlockId":  "183e9aa8-09ef-48a0-937a-6d8145939da3",
+                          "groupUuid":  "5cac9ef0-5358-4dfa-935a-0842bec81a52",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_LINK",
+                          "formBlockId":  "9b02ab0a-5829-4f39-9cf1-b64076994daa",
+                          "groupUuid":  "c3f1b309-323f-4094-946f-238ac7fee69e",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_LINK",
+                          "formBlockId":  "f845e667-9296-40d5-9f29-8faac0b7b76f",
+                          "groupUuid":  "3f1ed443-df22-410e-a5e1-bfb292d6a725",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_TEXT",
+                          "formBlockId":  "03db3c76-0bb1-4c9f-8aa2-4903624ed61b",
+                          "groupUuid":  "26b7fb73-f6e2-4d53-bace-33a4cbb26ebb",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_TEXT",
+                          "formBlockId":  "c91a4d63-86ae-4a1a-bb77-9f4d8c54d580",
+                          "groupUuid":  "b3e00b3c-006b-4b43-b058-61f2a631a491",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "FILE_UPLOAD",
+                          "formBlockId":  "bef1a0fa-b4f4-4e96-9281-9867854550ca",
+                          "groupUuid":  "67bb8860-9ed2-4bbc-ae48-0a39d61c8f7a",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "TEXTAREA",
+                          "formBlockId":  "026f005b-c926-4169-a845-552c465fd61f",
+                          "groupUuid":  "41efe731-1ec4-467b-a078-90df0131ea45",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_TEXT",
+                          "formBlockId":  "d8264283-345e-469d-b160-8b8f3a95decb",
+                          "groupUuid":  "71fd7b81-3025-432a-a307-15bd77e5a3f5",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "TEXTAREA",
+                          "formBlockId":  "910ac98c-4b82-473c-8aa1-d05010128f6d",
+                          "groupUuid":  "14ed8b15-81d7-4f8c-a070-711a020eb4a0",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_TEXT",
+                          "formBlockId":  "e597f24c-b1d8-4f91-bd19-97cbc8159fba",
+                          "groupUuid":  "4358e4ca-65e3-4617-ae3a-a319cb9e7979",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "TEXTAREA",
+                          "formBlockId":  "4c38d21c-8ca1-48fe-9d6a-482ee0c8d742",
+                          "groupUuid":  "769398b1-9629-49a6-a836-f79031dfe031",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "TEXTAREA",
+                          "formBlockId":  "094fae10-988d-4967-aba8-d0f1720557b3",
+                          "groupUuid":  "5c60e13d-8f3a-4ea8-8cf0-7500d78e27d0",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "TEXTAREA",
+                          "formBlockId":  "61929b58-fa9f-4d80-8911-4bf9b77498ac",
+                          "groupUuid":  "f5ddbb37-7338-4b80-9b69-67e1c19200e7",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "INPUT_TEXT",
+                          "formBlockId":  "f03683ef-74c7-446e-a4b7-ae6bbc7fd59b",
+                          "groupUuid":  "d4a3da1b-8b49-4059-a32e-922c9f60dfa3",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "TEXTAREA",
+                          "formBlockId":  "558f9bdf-3825-4893-b215-dd955dba06de",
+                          "groupUuid":  "dfb95945-4a9c-4ed0-ae9f-11359b5f2008",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      },
+                      {
+                          "ntosCanonicalCandidates":  [
+
+                                                      ],
+                          "label":  null,
+                          "fieldType":  "TEXTAREA",
+                          "formBlockId":  "0fa27943-ed16-4026-a43b-da67142c746f",
+                          "groupUuid":  "e8b4a432-0c53-4a0a-adee-61a6cb0c8cce",
+                          "formQuestionId":  null,
+                          "webhookQuestionKey":  null,
+                          "webhookQuestionKeyStatus":  "NOT_RETURNED_BY_FORM_METADATA"
+                      }
+                  ],
+    "notes":  [
+                  "formBlockId and formQuestionId come from form metadata and are not treated as webhook question keys.",
+                  "webhookQuestionKey remains unverified unless explicitly returned by Tally metadata.",
+                  "Verify webhookQuestionKey values against a controlled signed webhook payload before populating NTOS questionKeys."
+              ]
+}

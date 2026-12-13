@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "workflowId": "E2CgxIuiobOfzY4Z",
+  "executionId": "13",
+  "formId": "RGQv44",
+  "replayedDeliveryEventId": "830f052c-a0cd-4591-92ae-6797d2967ce3",
+  "status": "PASS_PREVIEW_ONLY",
+  "deliveryEvidence": {
+    "executionMode": "manual",
+    "webhookNodeExecuted": true,
+    "tallyUserAgentObserved": true,
+    "signatureHeaderPresent": true,
+    "hmacNodeExecuted": true,
+    "signatureValidationTrueBranch": true,
+    "invalidSignatureBranchExecuted": false,
+    "bodyShapeKeys": ["createdAt", "data", "eventId", "eventType"],
+    "normalizationExecuted": true,
+    "normalizedFieldCount": 92,
+    "stableQuestionMappingCount": 16,
+    "stableQuestionMappingMatches": 16,
+    "stableQuestionMappingMode": "stable_key",
+    "syntheticFixtureDetected": true
+  },
+  "founderPacket": {
+    "generated": true,
+    "humanReviewRequired": true,
+    "aiAssessmentPerformed": false,
+    "candidateInstructionsTreatedAsData": true
+  },
+  "databaseSafety": {
+    "liveWritesEnabled": false,
+    "serialExecutionConfirmed": false,
+    "credentialSetupConfirmed": true,
+    "databaseWritesExecuted": 0,
+    "createCandidateExecuted": false,
+    "saveApplicationExecuted": false,
+    "previewNodeExecuted": true,
+    "previewStatus": "PREVIEW ONLY - nothing saved or sent",
+    "allAnswersPreservedInPreview": true
+  },
+  "workflowState": {
+    "active": false,
+    "published": false,
+    "existingMakeAndActivePiecesIntegrationsModified": false,
+    "productionDataProcessed": false
+  },
+  "nextGates": [
+    "Obtain explicit authorization for one separate synthetic Baserow write-acceptance window.",
+    "Execute first-write, exact-replay and duplicate-candidate checks with clearly synthetic .invalid data only.",
+    "Keep the workflow unpublished and inactive until final recruitment activation approval."
+  ],
+  "secretsStored": false,
+  "personalDataStored": false
+}

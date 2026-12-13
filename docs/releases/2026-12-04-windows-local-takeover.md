@@ -1,5 +1,11 @@
 # NeoWorx HyperLevel Windows release register
 
+## NTOS end-to-end operational readiness (11 December 2026)
+
+The post-acceptance review is recorded in [NTOS operational readiness](../ntos-recruitment-operational-readiness.md) and [operational readiness evidence](evidence/2026-12-11-local-ntos-operational-readiness.json). Stage 1 is live for the scheduled Monday 14 December 2026 advertising window. Synthetic cleanup remains owner-controlled because the current Baserow credential cannot delete. Founder review uses the existing Candidates and Applications tables and founder packet; acknowledgement, notifications, shortlisting, personalized communication, Stage 2, interview scheduling, assessment, selection and onboarding remain human-gated. No automated external communication was activated and no new infrastructure or subscription was introduced.
+
+The mandatory AI-assisted scoring and follow-up review is recorded in [NTOS final completion plan](../ntos-final-completion-plan.md). Existing Stage 1 and Stage 2 graphs are preserved; full NTOS completion is **NO-GO pending owner-approved AI/email/calendar credentials, updateable communication history, Baserow review views and human-gated synthetic acceptance**. Stage 1 advertising remains **GO** and no external communication is active.
+
 **Production NO-GO · 4 December 2026.** This register continues the [Alpine remediation record](2026-12-03-alpine-remediation.md). It covers verification on Docker Desktop for Linux/amd64.
 
 The Windows host had 15.3 GiB RAM and approximately 209 GiB free on `C:` at intake. Docker Desktop ran Engine 29.9.3 with 16 logical CPUs, 7.4 GiB RAM and sufficient Linux storage. Git 2.55.0, Docker Buildx, Compose, Python 3.12 and Chrome 158 with matching-build ChromeDriver supported the local work.
@@ -142,6 +148,24 @@ Controlled delivery testing sent one failure signal followed by recovery to each
 
 UptimeRobot external HTTPS availability monitoring, additional monitoring channels and unrelated account registrations are deferred as nonessential. Commercial activation and cloud n8n work remain parallel planning tracks; n8n is not installed, and the HyperLevel production path remains gated independently by the Node 22 security decision, production hardening approval and production-specific recovery acceptance.
 
+### Step 13.2 - Recovered original NTOS migration preparation (8 December 2026)
+
+The original local NTOS implementation was recovered before any production migration. `NTOS-Local-Recruitment-v1.json` remains preserved and inactive at local workflow ID `wFD1llnKVOKDkN0I`; its 27-node, 24-connection graph includes the verified Baserow schema reads, replay protection, exact-email candidate reuse, immutable Applications row and founder-review packet. The local workflow and Baserow data were not modified.
+
+Using the authenticated native n8n MCP connection, an inactive production staging copy was created as `NTOS - Original Recruitment v1 - PRODUCTION STAGING COPY` (`E2CgxIuiobOfzY4Z`). Its original 27-node graph was restored atomically, then one additional staging webhook ingress was added to feed the existing configuration and normalisation path. The copy is confirmed `active=false`, `not_published`, contains no attached credentials, and has not executed against Baserow. The six generic CRM templates remain inactive. HyperLevel, n8n, PostgreSQL, backup and archive resources remain preserved.
+
+The verified field mapping remains database `523783`, Candidates table `1135267` (`Full Name`, `Email Address`) and Applications table `1340503` (`Application Key`, `Candidate Row ID`, `Submitted At`, `Answers JSON`, `Review Packet JSON`, `Assessment Status`). The direct Tally route is staged at `https://aios.neoworx.ai/webhook/ntos-recruitment-v1` for form `RGQv44`, but authentication is not configured and no synthetic submission was sent. Existing Make/ActivePieces delivery remains unchanged until direct delivery is verified.
+
+The remaining NTOS gates are exact: (1) privately attach a cloud least-privilege Baserow credential with read/create access only to the verified database/tables; (2) privately configure Tally webhook signing/authentication; (3) send one synthetic signed submission using `NTOS-SYNTHETIC-PROD-001` and record stable question keys; (4) run first-write, replay, duplicate-candidate, partial-failure/retry and founder-review acceptance against clearly synthetic `.invalid` data; (5) complete KeePassXC recovery, rotation and revocation notes; and (6) obtain explicit approval before publish, activation, founder notification or any real applicant transfer. No secrets were recorded and no production workflow was activated. [Evidence](evidence/2026-12-08-local/ntos-original-migration.json)
+
+### Step 13.3 - Tally HMAC execution-12 review (8 December 2026)
+
+Execution `12` is **BLOCKED before normalization**. It contained a Tally signature header and an n8n-generated Base64 SHA-256 value, but the exact comparison failed. The reject branch returned HTTP 401; normalization, founder packet generation and all Baserow reads/writes were skipped. `liveWritesEnabled=false`, the workflow remains inactive and unpublished, and the 16 captured semantic question keys are preserved but not activation-verified.
+
+The raw-body investigation passed: n8n supplied binary `data`; the 32,767 raw bytes matched the HTTP `Content-Length` and exactly matched UTF-8 `JSON.stringify(body)`. Read-only inspection of the installed n8n source confirms that Raw Body is Base64-encoded into `binary.data` and Crypto v2 decodes it before HMAC. The actual Tally payload contains one non-ASCII code unit, while the previous PowerShell fixture was ASCII-only and self-signed the exact bytes it sent. No user credential error is assumed.
+
+Tally's official API supports read-only webhook listing, event listing and a POST retry endpoint scoped to one webhook delivery. Retry was not invoked because the direct webhook and delivery IDs were not obtained read-only. The next evidence step is to list the form's webhooks and events privately, select the direct n8n webhook, compare only sanitized metadata, and then—if approved—retry that single delivery. After authentication passes, run the already prepared normalization/founder-packet and isolated write-acceptance window. [Sanitized HMAC evidence](evidence/2026-12-08-local/ntos-tally-hmac-execution-12.json)
+
 ## Step 13 — Cloud n8n accessibility remediation
 
 The independently deployed, digest-pinned n8n service is now externally reachable at `https://aios.neoworx.ai`. Public DNS returns A `102.201.50.122` and no AAAA record. The Caddy route is `aios.neoworx.ai -> n8n:5678`; the Let's Encrypt certificate is valid for `aios.neoworx.ai` through 7 March 2027 18:12:05 UTC. VPS and Windows IPv4 HTTPS checks returned `200`; `/`, `/setup` and `/healthz` returned `200`, and the returned HTML contained the n8n setup/login markers.
@@ -163,3 +187,95 @@ The existing HyperLevel local and MEGA Restic repositories, n8n/PostgreSQL volum
 The refreshed Codex registry now exposes 23 official n8n MCP tools. Discovery, creation, editing, validation and manual test execution were verified. The six previously audited NTOS templates were imported inactive; all remain `active=false` and their HTTP credentials are intentionally unassigned. A separate synthetic recruitment workflow using a webhook-shaped Tally fixture, the core Baserow node and deterministic scoring validated successfully with pinned data: execution `1` returned score `80` and status `screening`, with no live Baserow write.
 
 Exact remaining gates are: (1) privately supply the existing Baserow token, applicants table ID/field mapping, Tally webhook destination/signature configuration and HyperLevel API credential/base URL; (2) run one approved staging webhook against those existing integrations, with synthetic data only; (3) complete the private KeePassXC notes and verify credential rotation/revocation; (4) obtain human approval before publishing or activating any workflow; and (5) keep the unchanged HyperLevel Node 22 decision, hardening approval and production recovery gates. The owner OAuth grant includes publish, activation, delete, sharing and redaction-control scopes; none of those actions were used. No HyperLevel deployment, image publication, PR merge, n8n activation or real-data processing occurred.
+
+### Step 13.4 - Tally webhook-specific secret correction (8 December 2026)
+
+The current Tally webhook generated a new signing secret. The earlier synthetic PowerShell PASS used the previous credential and therefore did not prove authentication for the current Tally integration. The remediation is limited to private credential synchronization and one scoped delivery retry; no serialization or workflow rebuild is required unless that retry still fails authentication.
+
+After updating the current secret privately in KeePassXC and n8n, run:
+
+```powershell
+& .\scripts\windows\Get-NTOSTallyWebhookDelivery.ps1 -OutputPath .\docs\releases\evidence\2026-12-08-local\ntos-tally-webhook-delivery.json
+```
+
+The probe uses the Tally API token only in memory, reads webhook metadata and delivery status, and excludes signing secrets, payloads, answers, attachment URLs, and API tokens from the evidence file. Use the selected webhook ID and failed delivery event ID from that sanitized file for a single Tally retry. Keep the NTOS workflow unpublished and inactive with `liveWritesEnabled=false`; acceptance requires authenticated routing, normalization, founder packet generation, and zero Baserow writes.
+
+### Step 13.5 - NTOS signed preview acceptance (11 December 2026)
+
+The failed delivery `830f052c-a0cd-4591-92ae-6797d2967ce3` was retried through the existing test listener after the current Tally webhook secret was synchronized privately. Execution `13` is a signed preview PASS: the Tally user agent and signature header were present, HMAC validation followed the true branch, normalization completed, all 16 stable question keys matched, and the founder evidence packet was generated.
+
+The workflow remained inactive and unpublished with `liveWritesEnabled=false`. Baserow create/save nodes were not executed; the preview explicitly reported `PREVIEW ONLY - nothing saved or sent`. Existing mappings, duplicate protection, Make/ActivePieces integrations, application data, backups and infrastructure were preserved. [Acceptance evidence](evidence/2026-12-08-local/ntos-tally-webhook-acceptance-13.json)
+
+The shortest remaining path is one separately authorized synthetic Baserow write-acceptance window for first write, exact replay and duplicate-candidate protection, followed by explicit approval to publish/activate recruitment intake. No real applicant data has been processed.
+
+### Step 13.6 - Baserow write acceptance PASS (11 December 2026)
+
+After the existing token was corrected to read/create on Candidates `1135267` and Applications `1340503` with update/delete still disabled, the isolated synthetic window passed all four checks: first applicant write (execution `15`), exact replay prevention (execution `16`), duplicate-candidate protection (execution `17`), and partial-failure reconciliation (executions `18` and `19`). All fixtures used `.invalid` addresses; founder review remained pending and no notifications were sent.
+
+The temporary configuration was fully restored: original fixture and synthetic-write guard, `liveWritesEnabled=false`, `serialExecutionConfirmed=false`, inactive workflow and unpublished state. The production webhook was not executed and genuine applicant records were not modified. [Evidence](evidence/2026-12-11-local-ntos-baserow-write-acceptance.json)
+
+The NTOS technical acceptance gate is PASS. Remaining gates are final human approval before publishing/activating recruitment intake and preparation/review of the separate inactive Stage 1 Express Interest form. The existing comprehensive form `RGQv44` remains preserved for Stage 2 qualification.
+
+### Step 13.7 - Founder-approved Stage 1 Express Interest identified (11 December 2026)
+
+The approved Stage 1 form is `NeoWorx AI — Express Interest`, form ID `rDloJL`, at `https://tally.so/r/rDloJL`. Its 14-field contract covers identity, contact, location, working arrangement, opportunity and expertise selections, URLs, collaboration preferences, availability, motivation and POPIA contact consent. The form is published for controlled integration testing only; recruitment advertising has not commenced.
+
+The implementation handoff is recorded in [Stage 1 Express Interest preparation](../ntos-stage1-express-interest-preparation.md). The existing Stage 2 form `RGQv44` and workflow remain unchanged. Stage 1 metadata and actual webhook keys are not inferred from block IDs; a sanitized read-only Tally metadata export and one signed synthetic event remain required before the separate inactive route can be configured. Production concurrency is also pending because the current design documents strict serial operation but has no distributed lock or database uniqueness enforcement. No intake was activated and no applicant communication was sent.
+
+### Step 13.8 - Stage 1 metadata reconciliation and isolated route (11 December 2026)
+
+The sanitized Stage 1 export contains eight typed entries: required text, email, phone, text, link, link, optional link and required textarea. Labels, selectable values and webhook question keys were not returned. Eight order/type alignments are recorded as candidates only; working arrangement, opportunity preferences, areas of expertise, collaboration models, availability and consent remain unreturned and are not inferred. Evidence: [Stage 1 metadata reconciliation](evidence/2026-12-11-local-ntos-stage1-metadata-reconciliation.json).
+
+An isolated six-node n8n mapping-capture workflow was created as `I6b8Gqrsw0Jpwe5e` with the existing Tally HMAC credential, Raw Body enabled, fail-closed 401 routing and zero Baserow/notification nodes. It is inactive and unpublished. One controlled synthetic `rDloJL` submission with an `.invalid` email remains the only required manual acceptance action to capture actual `fields[].key`, labels, types and option metadata. Stage 2 `RGQv44`, workflow `E2CgxIuiobOfzY4Z`, existing integrations and all production safety flags remain unchanged.
+
+### Step 13.9 - Stage 1 signed mapping acceptance (11 December 2026)
+
+The controlled synthetic Tally submission completed successfully in execution `20`. Signature authentication passed; 45 webhook fields were received, including 14 primary semantic fields and 31 Tally-generated checkbox child keys. All 14 primary keys, labels, types and selectable values are recorded without answers, secrets or Tally access URLs in [Stage 1 webhook mapping evidence](evidence/2026-12-11-local-ntos-stage1-tally-webhook-mapping-acceptance-20.json). The route performed zero Baserow writes and sent zero notifications.
+
+The separate route remains inactive and unpublished. Its mapping node was updated with the verified 14-key preview normalizer, raw-answer preservation and founder-review-only flags. Safe runtime retesting after that update is pending because the original Tally payload contains bearer-style submission URLs; replay was rejected rather than re-disclosing or persisting those URLs. No production intake or Stage 2 workflow was changed.
+
+### Step 13.10 - Stage 1 normalization attempt correctly blocked (11 December 2026)
+
+The second synthetic delivery reached the updated route in execution `21`. Webhook receipt, HMAC authentication and 45-field capture passed. Strict normalization correctly rejected the synthetic email because it contained `@` but no dot after the domain separator. The founder packet and geographical alignment flags were not reached; Baserow writes and notifications remained zero. Evidence: [Stage 1 normalization acceptance](evidence/2026-12-11-local-ntos-stage1-normalization-acceptance-21.json).
+
+No validation was weakened and no Baserow integration was started. One corrected synthetic address such as `stage1.synthetic@example.invalid` is the only remaining manual prerequisite before the inactive route can be extended with the previously validated Baserow/replay components.
+
+### Step 13.11 - Stage 1 normalization and Baserow acceptance (11 December 2026)
+
+The corrected sanitized fixture passed the existing normalization in execution `23`: all 14 verified primary keys were accepted, raw answers were preserved, the founder-review packet was generated with `humanReviewRequired=true`, and geographic alignment, working arrangement, entrepreneurial interest, availability, expertise, opportunity and consent flags were all set for human review. No notifications or writes occurred in that preview.
+
+The inactive Stage 1 route was then extended with a separately guarded Baserow acceptance path. Execution `28` created synthetic Candidate row `38` and Application row `6` using the verified `field_<id>` payload keys and `Pending human review` status. Execution `29` replayed the identical application key and returned the existing Application row with zero new writes. Execution `31` used the same synthetic email with a new application key, reused Candidate row `38`, and created only Application row `7`. Earlier implementation diagnostics created superseded synthetic rows `36/37` and Applications `4/5`; all Stage 1 synthetic rows are recorded for owner cleanup because the existing token has delete disabled.
+
+After acceptance, the synthetic write gate was restored to `acceptanceWriteTest=false`; `liveWritesEnabled=false`, `serialExecutionConfirmed=false`, `active=false` and `not_published` were verified. The production webhook was not executed, no genuine applicant data was processed, and Stage 2, Make/ActivePieces, n8n, PostgreSQL and backup resources were not modified.
+
+The technical Stage 1 normalization, founder-packet, first-write, replay and duplicate-candidate gates are PASS. Production activation remains NO-GO until concurrency control and final approval are recorded. Evidence: [Stage 1 Baserow acceptance](evidence/2026-12-11-local-ntos-stage1-baserow-write-acceptance.json).
+
+### Step 13.12 - NTOS production concurrency control (11 December 2026)
+
+The simplest existing-infrastructure control was applied to the RackZar n8n instance: the root-only Compose override `/opt/n8n/.ntos-concurrency.override.yml` sets `N8N_CONCURRENCY_PRODUCTION_LIMIT=1`. A pre-change Compose copy was preserved at `/opt/n8n/docker-compose.yml.pre-ntos-concurrency-20261211T144056Z`; rollback is removal of the override followed by `docker compose -f docker-compose.yml up -d n8n` from `/opt/n8n`. Only `n8n-n8n-1` was recreated; PostgreSQL, HyperLevel, persistent n8n data, Caddy, integrations and backups were preserved.
+
+Independent host verification passed: the effective container environment reports the limit as `1`, n8n and PostgreSQL are healthy, `https://aios.neoworx.ai/healthz` returned HTTP 200, and the existing service remained reachable. The preserved Stage 2 draft now records `serialExecutionConfirmed=true`; Stage 1 inherits the same instance-wide production limit. Both workflows remain inactive and unpublished, with `liveWritesEnabled=false` and/or the Stage 1 acceptance gate disabled. Evidence: [NTOS concurrency acceptance](evidence/2026-12-11-local-ntos-concurrency-acceptance.json).
+
+Direct simultaneous production-webhook overlap testing is intentionally deferred until final publication approval because n8n's concurrency limit applies to production trigger executions and neither intake route may be published without that approval. This is a runtime-activation gate, not an unresolved configuration race. No database writes, notifications, genuine applicant processing or production activation occurred.
+
+The Stage 1 workflow is still a mapping-capture staging route: its webhook response does not yet invoke the accepted Baserow persistence branch because `acceptanceWriteTest=false` remains in place. That route switch, Stage 2 live-write enablement if required, publication and the final owner approval are separate activation actions and were not performed here.
+
+### Step 13.13 - Stage 1 production path prepared (11 December 2026)
+
+The accepted Stage 1 persistence branch is now the prepared production path in workflow `I6b8Gqrsw0Jpwe5e`. The webhook node is named `Stage 1 Tally webhook (production-ready)` and retains POST path `ntos-express-interest-v1`, Raw Body, HMAC verification, fail-closed 401 handling, the verified 14-field normalizer, founder-review packet, replay protection and exact-email candidate reuse. The persistence branch now completes before the JSON 200 response `{"accepted":true,"mode":"production-intake","status":"received"}`.
+
+An explicit live-write guard is present: `liveWritesEnabled=false`, `acceptanceWriteTest=false`, and the verified `serialExecutionConfirmed=true` host control. A production webhook received while live writes remain disabled fails closed before Baserow persistence. The workflow remains inactive and unpublished. Stage 2 `E2CgxIuiobOfzY4Z` remains inactive, unpublished and `liveWritesEnabled=false`. Evidence: [Stage 1 production preparation](evidence/2026-12-11-local-ntos-stage1-production-preparation.json).
+
+The instance-wide `N8N_CONCURRENCY_PRODUCTION_LIMIT=1` is recorded as a temporary AIOS architectural constraint. It protects the current lookup-then-create paths; it must be revisited before parallel production intake workloads or broader AIOS scaling are introduced.
+
+### Step 13.14 - Stage 1 activated under final approval (11 December 2026)
+
+Final approval was received. The Stage 1 live-write guard was enabled and workflow `I6b8Gqrsw0Jpwe5e` was published as version `65a6d752-f6a6-447e-9395-ddf157544d15`. The production trigger activated successfully at `https://aios.neoworx.ai/webhook/ntos-express-interest-v1`; Stage 2 `E2CgxIuiobOfzY4Z` remains inactive and unpublished.
+
+Two simultaneous real HTTPS requests without a Tally signature returned HTTP 401. Executions `34` and `35` reached the fail-closed rejection branch and did not reach Baserow nodes. The masked local harness `scripts/windows/Test-NTOSStage1ProductionConcurrency.ps1` then sent the authorized signed synthetic submission `NTOS-CONCURRENCY-LIVE-7c1296b84b88`; executions `37` and `38` returned HTTP 200, authenticated and normalized the request, but the intentional live synthetic guard stopped both before Baserow. No new Candidate or Application row was created.
+
+The isolated authenticated acceptance scope then permitted only the exact designated submission through the production branch. Execution `44` created Candidate `39` and Application `8`; concurrent execution `46` found Application `8` for the same application key and performed no create. The exact-ID scope and disposable signer were removed immediately afterwards, the signer workflow was archived, and the restored published version `1ddccf13-a6c2-403c-8395-465630c12790` has no designated bypass. Public advertising is now **GO for Stage 1**. Existing synthetic cleanup remains separate: Candidate `39`, Application `8`, Candidate `38`, Applications `6/7`, superseded Candidates `36/37`, Applications `4/5`, and prior Stage 2 Candidates `34/35`, Applications `1/2/3`; the current token cannot delete them. Evidence: [Stage 1 production preparation](evidence/2026-12-11-local-ntos-stage1-production-preparation.json).
+
+### Step 13.15 - Signed production concurrency acceptance PASS (11 December 2026)
+
+The signed concurrency result confirms HMAC authentication, normalization, founder-review packet generation, one Candidate/Application persistence and one exact replay under `N8N_CONCURRENCY_PRODUCTION_LIMIT=1`. The temporary scope was exact-ID and authenticated, then removed; the general synthetic guard and live-write guard were verified intact. Stage 2 remains inactive and unpublished; n8n, PostgreSQL, HyperLevel, backups and existing integrations were preserved. Final NTOS advertising readiness is **GO for Stage 1**. HyperLevel’s separate Node security gate remains unchanged.

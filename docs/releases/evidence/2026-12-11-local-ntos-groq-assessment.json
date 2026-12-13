@@ -1,0 +1,66 @@
+{
+  "schema": "ntos-groq-assessment-boundary-v1",
+  "asOf": "2026-12-11",
+  "scope": "Provider-neutral NTOS evidence assessment and inactive n8n fallback",
+  "providerVerification": {
+    "provider": "GroqCloud",
+    "model": "openai/gpt-oss-120b",
+    "endpoint": "https://api.groq.com/openai/v1",
+    "officialModelStatus": "listed by Groq",
+    "freePlanBaseLimitsShown": {
+      "rpm": 30,
+      "rpd": 1000,
+      "tpm": 8000,
+      "tpd": 200000
+    },
+    "accountLimitsCaveat": "The organisation limits page is authoritative and may differ.",
+    "paidBillingEnabled": false,
+    "officialPrivacyStatus": "Inference customer data is not retained by default; reliability or abuse logs may be retained up to 30 days unless Zero Data Retention is enabled.",
+    "dataLocation": "Groq documentation states customer data is retained in GCP buckets in the United States.",
+    "commercialUseStatus": "OpenAI states gpt-oss uses Apache 2.0 subject to its usage policy; Groq Services Agreement governs the hosted service and customer permissions/notice obligations.",
+    "decision": "Suitable for controlled sanitized evidence only after owner confirms ZDR, POPIA notice/consent, quota and no-paid-billing controls."
+  },
+  "implementation": {
+    "service": "server/services/ntos-assessment.ts",
+    "providerBoundary": "existing ai-connections registry and completeText adapter",
+    "sanitization": ["direct identifiers excluded by contract", "email redaction", "phone redaction", "URL redaction", "no CV or attachment fetching"],
+    "humanControls": ["humanReviewRequired always true", "selectionDecision always null", "geography is a review flag only", "no sends or Baserow writes"],
+    "fallback": "deterministicNtosAssessment",
+    "focusedTests": "tests/ntos-assessment.test.ts"
+  },
+  "n8nAcceptance": {
+    "workflowId": "3rGfYnKhIt1qcVoU",
+    "workflowName": "NTOS Assessment Fallback",
+    "active": false,
+    "published": false,
+    "credentials": [],
+    "executionId": "48",
+    "status": "success",
+    "result": "PASS; fictional synthetic fixture produced deterministic review packet with no external calls, writes or notifications"
+  },
+  "validation": {
+    "gitDiffCheck": "PENDING",
+    "focusedRuntimeTests": "BLOCKED_DOCKER_DAEMON_UNAVAILABLE",
+    "windowsNodeNpm": "NOT_INSTALLED; preserved boundary",
+    "productionChanges": "NONE",
+    "stage1Changed": false,
+    "stage2Activated": false,
+    "paidBillingActivated": false,
+    "vpsChanged": false
+  },
+  "ownerGates": [
+    "Create a least-privilege GroqCloud API key privately and store recovery notes in KeePassXC.",
+    "Enable and record Groq Zero Data Retention before any real applicant evidence is sent.",
+    "Confirm POPIA notice/consent and US cross-border processing position.",
+    "Set an organisation quota/budget policy that cannot activate paid billing.",
+    "Grant only the minimum Baserow update fields required for review and communication history, retaining no delete permission.",
+    "Approve one consolidated synthetic no-send acceptance before enabling any provider-backed, Stage 2 or communication workflow."
+  ],
+  "officialSources": [
+    "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+    "https://console.groq.com/docs/rate-limits",
+    "https://console.groq.com/docs/your-data",
+    "https://console.groq.com/docs/legal/services-agreement",
+    "https://help.openai.com/en/articles/11870455-openai-open-weight-models-gpt-oss"
+  ]
+}

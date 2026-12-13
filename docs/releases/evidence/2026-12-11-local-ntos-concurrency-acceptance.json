@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-11",
+  "scope": "NTOS Stage 1 and Stage 2 production concurrency control",
+  "status": "PASS_HOST_CONTROL; LIVE_OVERLAP_TEST_DEFERRED_PENDING_FINAL_APPROVAL",
+  "control": {
+    "setting": "N8N_CONCURRENCY_PRODUCTION_LIMIT",
+    "effectiveValue": 1,
+    "scope": "Existing production n8n instance; production webhook and trigger executions",
+    "source": "root-only Compose override at /opt/n8n/.ntos-concurrency.override.yml",
+    "rollback": "Remove the override and run docker compose -f docker-compose.yml up -d n8n from /opt/n8n; preserved pre-change file is docker-compose.yml.pre-ntos-concurrency-20261211T144056Z"
+  },
+  "vpsVerification": {
+    "host": "vps01.neoworx.ai",
+    "service": "n8n-n8n-1",
+    "containerHealth": "healthy",
+    "postgresHealth": "healthy",
+    "healthzHttpStatus": 200,
+    "httpsReachability": "PASS",
+    "imageDigest": "sha256:099941b764c43f6f3acd2683714fe32abb3a7eb3a2f3cb9ace1c7ad9bd0d668d"
+  },
+  "workflows": {
+    "stage1": {
+      "id": "I6b8Gqrsw0Jpwe5e",
+      "state": "inactive_unpublished",
+      "writeGate": "acceptanceWriteTest=false; no live writes",
+      "currentWebhookBehavior": "mapping-capture response only; Baserow branch is isolated acceptance path",
+      "coverage": "inherits instance-wide production concurrency limit"
+    },
+    "stage2": {
+      "id": "E2CgxIuiobOfzY4Z",
+      "state": "inactive_unpublished",
+      "writeGate": "liveWritesEnabled=false",
+      "serialExecutionConfirmed": true,
+      "coverage": "inherits instance-wide production concurrency limit"
+    }
+  },
+  "acceptance": {
+    "existingReplayAndDuplicateTests": "preserved; not repeated",
+    "independentVerification": "PASS: effective environment, Compose project, container health and HTTPS health endpoint verified after recreation",
+    "simultaneousProductionWebhookOverlap": "DEFERRED_UNTIL_FINAL_PUBLISH_APPROVAL: direct overlap testing requires a published production trigger and was not performed",
+    "databaseWritesDuringThisChange": 0,
+    "notificationsDuringThisChange": 0,
+    "genuineApplicantData": "not processed"
+  },
+  "safety": {
+    "hyperlevel": "preserved",
+    "postgresql": "preserved; container not recreated",
+    "n8nDataVolume": "preserved",
+    "existingIntegrations": "unchanged",
+    "productionActivation": "not performed"
+  }
+}

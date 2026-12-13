@@ -1,0 +1,141 @@
+{
+  "recordedAt": "2026-12-13",
+  "scope": "local preparation only",
+  "workflow": "NeoWorx AI Client Acquisition & Onboarding",
+  "status": "CAPTURE_AUTHENTICATED; PERSISTENCE_AND_COMMUNICATIONS_INACTIVE",
+  "ntosModified": false,
+  "productionActivated": false,
+  "externalCommunicationsSent": false,
+  "clientRecordsWritten": false,
+  "n8n": {
+    "workflowId": "Z9J1UzODZLRu5Y2R",
+    "workflowName": "NeoWorx Client Acquisition - Deterministic Dry Run",
+    "active": false,
+    "publicationStatus": "not_published",
+    "nodes": 3,
+    "validation": "PASS",
+    "manualExecutionId": "49",
+    "manualExecution": "PASS",
+    "observed": {
+      "priority": "Hot",
+      "matchedServices": ["CRM and sales automation", "AI automation and agents"],
+      "pipelineStage": "New Enquiry",
+      "humanReviewRequired": true,
+      "automatedDecision": null,
+      "allCommunicationDraftsSend": false
+    },
+    "credentialsAttached": false,
+    "externalSideEffects": false
+  },
+  "webhookCapture": {
+    "endpoint": "https://aios.neoworx.ai/webhook/client-enquiry-v1",
+    "design": "Webhook raw body -> Crypto HMAC-SHA256/Base64 -> fail-closed decision -> metadata-only capture -> 200; invalid signature -> 401",
+    "credentialType": "crypto",
+    "credentialName": "NeoWorx AI — Tally Client Enquiry HMAC",
+    "keepassEntryTitle": "NeoWorx AI — Tally Client Enquiry HMAC",
+    "writesEnabled": false,
+    "communicationsEnabled": false,
+    "draftWorkflowIds": ["GDnpUUlJbEG2EO8A", "L6NZR529gW7wP91F"],
+    "draftWorkflowStatus": "ARCHIVED_AFTER_AUTO_ASSIGNMENT_TO_NTOS_CREDENTIAL",
+    "activeCaptureWorkflowId": "KNI64MAvT2CG1Zpm",
+    "activeCaptureVersionId": "d2cbc4b3-69e7-4544-9196-b7a4999845a3",
+    "activeCaptureStatus": "PUBLISHED_AND_TRIGGER_ACTIVATED",
+    "execution": "PASS_AUTHENTICATED_METADATA_CAPTURE_REPLAYED"
+  },
+  "captureAcceptance": {
+    "status": "PASS_AUTHENTICATED_METADATA_CAPTURE",
+    "workflowId": "KNI64MAvT2CG1Zpm",
+    "executionCountObserved": 5,
+    "authenticatedHmac": "PASS_FROM_TALLY_DELIVERY_AND_PIN_REPLAY",
+    "formIdValidation": "PASS_NPXRKB",
+    "webhookQuestionKeys": "VERIFIED_IN_2026-12-13-LOCAL-CLIENT-TALLY-WEBHOOK-MAPPING-ACCEPTANCE-50",
+    "fieldCount": 25,
+    "crmWrites": 0,
+    "externalCommunications": 0,
+    "sourceExecutionId": "50",
+    "verificationExecutionId": "51",
+    "negativeAcceptanceExecutions": ["52", "53", "54"],
+    "reason": "The corrected npXRKB delivery authenticated successfully after the binary raw-body correction. Pin-data replay confirmed the accepted capture path with no CRM or communication side effects."
+  },
+  "googleSheetsVerification": {
+    "status": "PASS_READ_ONLY_NO_CLIENT_LEAD_REGISTER_FOUND",
+    "connection": "authenticated existing least-privilege Google connection",
+    "masterRegister": {
+      "title": "WALBERTS VENTURES — Master Portfolio & AIOS Control Register",
+      "id": "17b-mTfTF2FGGoDjJiPHwNeyTlyCp-4aQc2xGx6f-wPw",
+      "tabs": ["START HERE", "Portfolio", "Backlog", "Decisions", "Dashboard PRD", "Prompt Catalog"],
+      "readOnlyInspected": true,
+      "usedForClientLeads": false
+    },
+    "duplicateCreated": false,
+    "nextGate": "Owner must select or approve an existing dedicated client lead register before any row writes."
+  },
+  "persistenceAcceptance": {
+    "offlineBoundary": "PASS_IN_MEMORY_SYNTHETIC",
+    "writesDisabledGuard": "PASS_ZERO_ROWS",
+    "replayProtection": "PASS",
+    "duplicateContactProtection": "PASS",
+    "partialFailureReconciliation": "PASS_RETRYABLE_KEY",
+    "liveSinkAcceptance": "BLOCKED_NO_APPROVED_CLIENT_LEAD_TARGET",
+    "externalCommunications": "NOT_ATTEMPTED"
+  },
+  "tally": {
+    "title": "How can we help you?",
+    "formId": "npXRKB",
+    "formUrl": "https://tally.so/r/npXRKB",
+    "formIdSource": "SIGNED_TALLY_DELIVERY_AND_PIN_REPLAY",
+    "previousMetadataExport": {
+      "formId": "PdWWX1",
+      "artifact": "docs/releases/evidence/2026-12-13-local-client-tally-mapping.json",
+      "status": "HISTORICAL_SUPERSEDED_EXPORT"
+    },
+    "metadataEntries": 29,
+    "metadataFieldTypeCounts": {
+      "INPUT_EMAIL": 1,
+      "INPUT_LINK": 5,
+      "INPUT_PHONE_NUMBER": 1,
+      "INPUT_TEXT": 15,
+      "TEXTAREA": 7
+    },
+    "labelsAndOptionValues": "VERIFIED_IN_SIGNED_DELIVERY_ARTIFACT",
+    "blockIds": "DISTINCT_FROM_WEBHOOK_KEYS",
+    "questionKeys": "VERIFIED_IN_SIGNED_DELIVERY_ARTIFACT",
+    "optionValues": "VERIFIED_IN_SIGNED_DELIVERY_ARTIFACT",
+    "webhookPath": "/webhook/client-enquiry-v1",
+    "signature": "Tally-Signature HMAC-SHA256/Base64 over raw request body"
+  },
+  "implemented": [
+    "client enquiry normalization",
+    "email and submission duplicate keys",
+    "deterministic Hot/Warm/Nurture qualification",
+    "human review boundary",
+    "no-send communication drafts and idempotency keys",
+    "HyperLevel-compatible pipeline and Google Sheets fallback contract",
+    "subsequent onboarding handoff boundary",
+    "verified npXRKB field mapper with raw-answer preservation and review-only extra fields",
+    "guarded client persistence adapter with deterministic replay, duplicate-contact and partial-failure reconciliation"
+  ],
+  "currentOwnerActions": [
+    "approve an existing Google Sheets target and credential for the inactive persistence workflow",
+    "approve later founder notification, email and calendar credentials before enabling external communications"
+  ],
+  "supersededHistoricalInputs": [
+    "one controlled signed client webhook delivery to verify fields[].key, labels and option values",
+    "client-specific Tally HMAC credential named NeoWorx AI — Tally Client Enquiry HMAC",
+    "approved existing Google Sheets target and credential, because no client lead register was found locally",
+    "private founder email and Google Calendar credentials",
+    "privacy approval for optional sanitized Groq enhancement",
+    "final production activation and outbound communication approval"
+  ],
+  "syntheticAcceptance": "PENDING_OWNER_GATE",
+  "evidenceFiles": [
+    "server/services/client-acquisition.ts",
+    "tests/client-acquisition.test.ts",
+    "docs/client-acquisition-workflow.md",
+    "docs/ntos-client-shared-integrations.md",
+    "docs/releases/evidence/2026-12-13-local-client-tally-webhook-mapping-acceptance-50.json",
+    "server/services/client-tally.ts",
+    "server/services/client-persistence.ts",
+    "tests/client-acquisition.test.ts"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "workflowId": "E2CgxIuiobOfzY4Z",
+  "status": "PREPARED_NOT_EXECUTED",
+  "dataPolicy": {
+    "syntheticOnly": true,
+    "emailDomain": ".invalid",
+    "genuineApplicantRecordsAllowed": false,
+    "externalNotificationsAllowed": false,
+    "liveWritesEnabledDefault": false
+  },
+  "preconditions": [
+    "Correct and re-test Tally HMAC verification with a signed synthetic event.",
+    "Use an isolated Baserow staging target or explicitly tagged synthetic rows.",
+    "Approve one controlled write window and set serialExecutionConfirmed=true only for that window.",
+    "Keep the workflow unpublished and restore liveWritesEnabled=false immediately after testing."
+  ],
+  "cases": [
+    {
+      "id": "first-intake",
+      "fixture": "NTOS-SYNTHETIC-WRITE-001",
+      "expected": "One synthetic Candidate and one immutable Application with Pending human review.",
+      "mustNot": "No genuine records, messages, hiring decision or external integration."
+    },
+    {
+      "id": "exact-replay",
+      "fixture": "Same formId and submissionId as first-intake",
+      "expected": "No second Candidate and no second Application; duplicate branch is observable."
+    },
+    {
+      "id": "same-candidate-new-submission",
+      "fixture": "New synthetic submissionId with same .invalid email",
+      "expected": "Existing synthetic Candidate reused and exactly one new Application created."
+    },
+    {
+      "id": "partial-failure",
+      "fixture": "Synthetic event with controlled downstream failure or timeout",
+      "expected": "No false saved response; Baserow is inspected before retry; retry does not duplicate Candidate."
+    },
+    {
+      "id": "founder-review",
+      "fixture": "Successful synthetic application",
+      "expected": "Complete Answers JSON and founder review packet retained; human review remains required."
+    }
+  ],
+  "acceptanceEvidence": [
+    "n8n execution IDs and node outcomes",
+    "Synthetic Baserow row IDs only",
+    "Before/after counts for the two test tables",
+    "No credential, answer, CV or attachment URL in evidence"
+  ]
+}

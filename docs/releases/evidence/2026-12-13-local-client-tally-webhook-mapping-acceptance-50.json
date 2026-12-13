@@ -1,0 +1,333 @@
+{
+  "recordedAt": "2026-12-13",
+  "scope": "production n8n capture-only acceptance; synthetic payload; no CRM writes or communications",
+  "workflowId": "KNI64MAvT2CG1Zpm",
+  "sourceExecutionId": "50",
+  "verificationExecutionId": "51",
+  "formId": "npXRKB",
+  "formName": "How can we help you?",
+  "status": "PASS_AUTHENTICATED_METADATA_CAPTURE",
+  "hmacAuthentication": "PASS",
+  "formIdValidation": "PASS",
+  "responsePath": "PASS_ACCEPTED_CAPTURE",
+  "fieldCount": 25,
+  "fields": [
+    {
+      "key": "question_2l8L0b_772ca4b3-f465-4a8f-80f5-f9da0a45f629",
+      "label": "service_source",
+      "type": "HIDDEN_FIELDS",
+      "options": []
+    },
+    {
+      "key": "question_KxMvkX",
+      "label": "Full Name",
+      "type": "INPUT_TEXT",
+      "options": []
+    },
+    {
+      "key": "question_gq5YzD",
+      "label": "Your Email",
+      "type": "INPUT_EMAIL",
+      "options": []
+    },
+    {
+      "key": "question_LKdvkl",
+      "label": "Company Name",
+      "type": "INPUT_TEXT",
+      "options": []
+    },
+    {
+      "key": "question_MaAvMk",
+      "label": "Company Website",
+      "type": "INPUT_LINK",
+      "options": []
+    },
+    {
+      "key": "question_14rD61",
+      "label": "Position in Company",
+      "type": "INPUT_TEXT",
+      "options": []
+    },
+    {
+      "key": "question_xRx2K9",
+      "label": "WhatsApp / Phone Number",
+      "type": "INPUT_PHONE_NUMBER",
+      "options": []
+    },
+    {
+      "key": "question_RbKRpv",
+      "label": "Country",
+      "type": "DROPDOWN",
+      "options": [
+        {
+          "id": "46d4b9c3-c2f2-4e08-954b-58b3a9ff6953",
+          "text": "South Africa"
+        },
+        {
+          "id": "1b16b1ed-8758-4146-9973-366cfb41d43b",
+          "text": "United Kingdom"
+        },
+        {
+          "id": "2c078056-0467-4991-b509-9b481e16db92",
+          "text": "United States"
+        },
+        {
+          "id": "bb5832b8-8092-484f-8b6d-282f29b1be71",
+          "text": "Other"
+        }
+      ]
+    },
+    {
+      "key": "question_o56oW5",
+      "label": "Please specify your country",
+      "type": "INPUT_TEXT",
+      "options": []
+    },
+    {
+      "key": "question_GqvLWQ",
+      "label": "Company Size",
+      "type": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "id": "69ea1e24-d92b-4ae8-974f-3816efa6dc42",
+          "text": "Solo entrepreneur"
+        },
+        {
+          "id": "a42b3ce2-cb24-4922-b28c-bd513944371b",
+          "text": "2–10 employees"
+        },
+        {
+          "id": "ccad0841-9441-4aa6-9b5b-2fa1a2822f78",
+          "text": "11–50 employees"
+        },
+        {
+          "id": "f878cf51-0f92-4fff-8f8e-b7f19645617c",
+          "text": "51–200 employees"
+        },
+        {
+          "id": "849e617b-d2ca-4fe9-89c3-e6de1b031488",
+          "text": "201–500 employees"
+        },
+        {
+          "id": "55ff75a1-d908-4d41-b2c7-04255c6680a9",
+          "text": "500+ employees"
+        }
+      ]
+    },
+    {
+      "key": "question_Ob1Lvk",
+      "label": "Which services are you interested in?",
+      "type": "CHECKBOXES",
+      "options": [
+        {
+          "id": "cf3290b0-50f0-423b-abd1-6ef85aae757e",
+          "text": "AI Business Assessment & Strategy"
+        },
+        {
+          "id": "3765394e-e868-4d7e-add2-48f9965df080",
+          "text": "Website Development & Digital Presence"
+        },
+        {
+          "id": "dc70fc54-5b4e-4a38-915f-d78cf79a0e21",
+          "text": "Lead Generation & Sales Automation"
+        },
+        {
+          "id": "6587f6df-1e14-4965-bab5-86a976a0c9de",
+          "text": "Online Reputation & Review Management"
+        },
+        {
+          "id": "ce3f28db-d34b-4cbb-8095-152f937922bb",
+          "text": "AI Receptionist & Appointment Booking"
+        },
+        {
+          "id": "cbe66ff2-4850-4770-bbed-2d14f83507b7",
+          "text": "Business Process & Workflow Automation"
+        },
+        {
+          "id": "e89b2a6d-33b8-4678-8b15-1f3b5d7785e0",
+          "text": "Custom AI Agents & Solutions"
+        },
+        {
+          "id": "74e6e583-eaa5-4936-8cff-d9b18d4da688",
+          "text": "AI Training & Team Enablement"
+        },
+        {
+          "id": "3b1d86b7-6b6f-44a4-bd59-6fbe637dab37",
+          "text": "Enterprise AI Transformation"
+        },
+        {
+          "id": "3fa9c95a-3f41-450d-8bb4-53e14ac3e4fe",
+          "text": "Not sure — I need guidance"
+        }
+      ]
+    },
+    {
+      "key": "question_Ob1Lvk_cf3290b0-50f0-423b-abd1-6ef85aae757e",
+      "label": "Which services are you interested in? (AI Business Assessment & Strategy)",
+      "type": "CHECKBOXES",
+      "options": []
+    },
+    {
+      "key": "question_Ob1Lvk_3765394e-e868-4d7e-add2-48f9965df080",
+      "label": "Which services are you interested in? (Website Development & Digital Presence)",
+      "type": "CHECKBOXES",
+      "options": []
+    },
+    {
+      "key": "question_Ob1Lvk_dc70fc54-5b4e-4a38-915f-d78cf79a0e21",
+      "label": "Which services are you interested in? (Lead Generation & Sales Automation)",
+      "type": "CHECKBOXES",
+      "options": []
+    },
+    {
+      "key": "question_Ob1Lvk_6587f6df-1e14-4965-bab5-86a976a0c9de",
+      "label": "Which services are you interested in? (Online Reputation & Review Management)",
+      "type": "CHECKBOXES",
+      "options": []
+    },
+    {
+      "key": "question_Ob1Lvk_ce3f28db-d34b-4cbb-8095-152f937922bb",
+      "label": "Which services are you interested in? (AI Receptionist & Appointment Booking)",
+      "type": "CHECKBOXES",
+      "options": []
+    },
+    {
+      "key": "question_Ob1Lvk_cbe66ff2-4850-4770-bbed-2d14f83507b7",
+      "label": "Which services are you interested in? (Business Process & Workflow Automation)",
+      "type": "CHECKBOXES",
+      "options": []
+    },
+    {
+      "key": "question_Ob1Lvk_e89b2a6d-33b8-4678-8b15-1f3b5d7785e0",
+      "label": "Which services are you interested in? (Custom AI Agents & Solutions)",
+      "type": "CHECKBOXES",
+      "options": []
+    },
+    {
+      "key": "question_Ob1Lvk_74e6e583-eaa5-4936-8cff-d9b18d4da688",
+      "label": "Which services are you interested in? (AI Training & Team Enablement)",
+      "type": "CHECKBOXES",
+      "options": []
+    },
+    {
+      "key": "question_Ob1Lvk_3b1d86b7-6b6f-44a4-bd59-6fbe637dab37",
+      "label": "Which services are you interested in? (Enterprise AI Transformation)",
+      "type": "CHECKBOXES",
+      "options": []
+    },
+    {
+      "key": "question_Ob1Lvk_3fa9c95a-3f41-450d-8bb4-53e14ac3e4fe",
+      "label": "Which services are you interested in? (Not sure — I need guidance)",
+      "type": "CHECKBOXES",
+      "options": []
+    },
+    {
+      "key": "question_VbEVgN",
+      "label": "Estimated Project Budget (USD)",
+      "type": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "id": "d9f39079-2927-4950-a663-a911ab3e150f",
+          "text": "Under $500"
+        },
+        {
+          "id": "6269050a-f36d-4db9-9cb1-24578f499eb3",
+          "text": "$500–$2,000"
+        },
+        {
+          "id": "9d0a1d47-abcb-4516-93bd-4cf01f53cf8b",
+          "text": "$2,000–$5,000"
+        },
+        {
+          "id": "7e18f388-2f27-4dc3-a4a6-bbf686dc76c4",
+          "text": "$5,000–$10,000"
+        },
+        {
+          "id": "eedb02a7-fded-4c05-b32b-11eb72d2db44",
+          "text": "$10,000–$50,000"
+        },
+        {
+          "id": "ba16c445-9ca0-43b6-9490-5026c179f3b6",
+          "text": "$50,000+"
+        },
+        {
+          "id": "c936e846-c666-4ed1-930f-6696d65862ba",
+          "text": "Not sure — I need guidance"
+        }
+      ]
+    },
+    {
+      "key": "question_PbjlKP",
+      "label": "What business challenge would you like us to help you solve?",
+      "type": "TEXTAREA",
+      "options": []
+    },
+    {
+      "key": "question_EZzL9A",
+      "label": "Privacy Consent",
+      "type": "CHECKBOXES",
+      "options": [
+        {
+          "id": "babaea8e-8f31-4b38-925c-37732452409b",
+          "text": "I agree that NeoWorx AI may process my submitted information and contact me regarding my enquiry. Privacy Policy"
+        }
+      ]
+    },
+    {
+      "key": "question_EZzL9A_babaea8e-8f31-4b38-925c-37732452409b",
+      "label": "Privacy Consent (I agree that NeoWorx AI may process my submitted information and contact me regarding my enquiry. Privacy Policy)",
+      "type": "CHECKBOXES",
+      "options": []
+    }
+  ],
+  "semanticMapping": [
+    {"semantic":"sourceAttribution","keys":["question_2l8L0b_772ca4b3-f465-4a8f-80f5-f9da0a45f629"],"status":"VERIFIED_BY_LABEL","notes":"Hidden field label service_source; preserve when supplied and never treat it as consent."},
+    {"semantic":"fullName","keys":["question_KxMvkX"],"status":"VERIFIED_BY_LABEL"},
+    {"semantic":"email","keys":["question_gq5YzD"],"status":"VERIFIED_BY_LABEL"},
+    {"semantic":"companyName","keys":["question_LKdvkl"],"status":"VERIFIED_BY_LABEL"},
+    {"semantic":"website","keys":["question_MaAvMk"],"status":"VERIFIED_BY_LABEL"},
+    {"semantic":"positionInCompany","keys":["question_14rD61"],"status":"VERIFIED_EXTRA_FIELD","notes":"Preserve as an unmapped review field; no existing persistence contract is changed."},
+    {"semantic":"phone","keys":["question_xRx2K9"],"status":"VERIFIED_BY_LABEL"},
+    {"semantic":"country","keys":["question_RbKRpv"],"status":"VERIFIED_BY_LABEL","optionSource":"field.options"},
+    {"semantic":"countryOtherDetail","keys":["question_o56oW5"],"status":"VERIFIED_CONDITIONAL_FIELD"},
+    {"semantic":"companySize","keys":["question_GqvLWQ"],"status":"VERIFIED_BY_LABEL","optionSource":"field.options"},
+    {"semantic":"serviceInterests","keys":["question_Ob1Lvk"],"status":"VERIFIED_BY_LABEL","optionSource":"field.options","childKeysPrefix":"question_Ob1Lvk_"},
+    {"semantic":"budget","keys":["question_VbEVgN"],"status":"VERIFIED_BY_LABEL","optionSource":"field.options"},
+    {"semantic":"businessChallenges","keys":["question_PbjlKP"],"status":"VERIFIED_BY_LABEL"},
+    {"semantic":"consentToContact","keys":["question_EZzL9A"],"status":"VERIFIED_BY_LABEL","optionSource":"field.options","childKeys":["question_EZzL9A_babaea8e-8f31-4b38-925c-37732452409b"]}
+  ],
+  "submittedValuesStored": false,
+  "personalDataExported": false,
+  "attachmentOrSubmissionUrlsStored": false,
+  "crmWrites": 0,
+  "externalCommunications": 0,
+  "initialFailure": {
+    "executionId": "50",
+    "status": "FAIL_BEFORE_COMPARISON",
+    "rootCause": "Crypto node read $json.rawBody although n8n stored the exact request bytes in binary.data."
+  },
+  "correction": {
+    "cryptoInput": "binary.data",
+    "algorithm": "HMAC-SHA256",
+    "encoding": "Base64",
+    "formIdGuard": "npXRKB",
+    "failClosed": true,
+    "captureOptionsMetadataOnly": true
+  },
+  "verification": {
+    "executionId": "51",
+    "mode": "manual pin-data replay of the captured synthetic delivery",
+    "accepted": true,
+    "hmacMatch": true,
+    "formIdMatches": true,
+    "writesEnabled": false,
+    "communicationsEnabled": false
+  },
+  "negativeAcceptance": {
+    "alteredSignature": {"executionId":"52","status":"PASS_REJECTED","accepted":false,"rejectedBranch":true,"acceptedBranch":false},
+    "missingSignature": {"executionId":"53","status":"PASS_REJECTED","accepted":false,"rejectedBranch":true,"acceptedBranch":false},
+    "wrongFormId": {"executionId":"54","status":"PASS_REJECTED","accepted":false,"rejectedBranch":true,"acceptedBranch":false},
+    "crmWrites": 0,
+    "externalCommunications": 0
+  }
+}

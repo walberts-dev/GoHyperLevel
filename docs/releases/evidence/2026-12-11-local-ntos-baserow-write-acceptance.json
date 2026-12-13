@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "workflowId": "E2CgxIuiobOfzY4Z",
+  "executionIds": ["15", "16", "17", "18", "19"],
+  "status": "PASS_SYNTHETIC_WRITE_ACCEPTANCE",
+  "fixture": {
+    "synthetic": true,
+    "emailDomain": "example.invalid",
+    "personalDataUsed": false,
+    "formId": "RGQv44",
+    "candidateRowsCreated": [34, 35],
+    "applicationRowsCreated": [1, 2, 3]
+  },
+  "checks": {
+    "firstSyntheticApplicantWrite": {
+      "status": "PASS",
+      "executionId": "15",
+      "submissionId": "NTOS-ACCEPTANCE-20261211-002",
+      "candidateCreated": true,
+      "applicationCreated": true,
+      "founderReviewPending": true,
+      "messagesSent": 0
+    },
+    "exactReplayPrevention": {
+      "status": "PASS",
+      "executionId": "16",
+      "submissionId": "NTOS-ACCEPTANCE-20261211-002",
+      "applicationRowReused": 1,
+      "newCandidateWrites": 0,
+      "newApplicationWrites": 0,
+      "result": "Existing application - no writes performed"
+    },
+    "duplicateCandidateProtection": {
+      "status": "PASS",
+      "executionId": "17",
+      "submissionId": "NTOS-ACCEPTANCE-20261211-003",
+      "existingCandidateRowReused": 34,
+      "newCandidateWrites": 0,
+      "applicationCreated": true,
+      "applicationRow": 2
+    },
+    "partialFailureReconciliation": {
+      "status": "PASS",
+      "failureExecutionId": "18",
+      "reconciliationExecutionId": "19",
+      "submissionId": "NTOS-ACCEPTANCE-20261211-004",
+      "forcedFailure": "Application POST returned resource-not-found after candidate creation",
+      "candidateCreatedBeforeFailure": 35,
+      "reconciliationReusedCandidate": 35,
+      "applicationCreatedAfterReconciliation": 3,
+      "duplicateCandidateCreated": false
+    }
+  },
+  "safetyRestoration": {
+    "fixtureRestored": true,
+    "normalSyntheticGuardRestored": true,
+    "liveWritesEnabled": false,
+    "serialExecutionConfirmed": false,
+    "acceptanceWriteTestRemoved": true,
+    "workflowActive": false,
+    "workflowPublished": false,
+    "productionWebhookExecuted": false,
+    "genuineApplicantRecordsModified": false
+  },
+  "syntheticCleanup": {
+    "candidateRows": [34, 35],
+    "applicationRows": [1, 2, 3],
+    "identifyingData": "Synthetic names and example.invalid addresses only",
+    "status": "PENDING_OWNER_DECISION",
+    "reason": "Existing token has delete disabled; no deletion attempted"
+  },
+  "concurrency": {
+    "status": "PENDING_INDEPENDENT_VERIFICATION",
+    "currentControl": "Single writer and strictly serial operation are documented; distributed locking and database uniqueness are not implemented",
+    "workflowFlag": "serialExecutionConfirmed=false",
+    "activationRule": "Do not publish or activate until overlap prevention is verified or formally remediated"
+  },
+  "credentialScope": "Existing Baserow token; read/create verified on Candidates 1135267 and Applications 1340503; update/delete remain disabled.",
+  "nextGate": "Final human approval is required before publishing or activating production intake."
+}

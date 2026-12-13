@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-11",
+  "workflowId": "I6b8Gqrsw0Jpwe5e",
+  "status": "ACTIVATED_SIGNED_CONCURRENCY_ACCEPTANCE_PASS_GUARD_RESTORED",
+  "publication": {
+    "active": true,
+    "publicationStatus": "published",
+    "activeVersionId": "1ddccf13-a6c2-403c-8395-465630c12790",
+    "activatedTrigger": "Stage 1 Tally webhook (production-ready)"
+  },
+  "productionPath": {
+    "webhookNode": "Stage 1 Tally webhook (production-ready)",
+    "path": "ntos-express-interest-v1",
+    "method": "POST",
+    "productionUrl": "https://aios.neoworx.ai/webhook/ntos-express-interest-v1",
+    "rawBody": true,
+    "responseMode": "Respond to Webhook",
+    "responseAfterPersistence": true,
+    "response": {
+      "httpStatus": 200,
+      "body": {
+        "accepted": true,
+        "mode": "production-intake",
+        "status": "received"
+      }
+    }
+  },
+  "security": {
+    "tallySignature": "existing HMAC-SHA256 raw-body verification preserved",
+    "invalidSignature": "existing fail-closed HTTP 401 preserved",
+    "formId": "rDloJL",
+    "normalization": "verified 14-field mapping, raw-answer preservation and review flags preserved",
+    "replayProtection": "application key lookup preserved",
+    "duplicateCandidateProtection": "exact-email candidate lookup preserved",
+    "founderReview": "human review packet and no automated hiring decision preserved"
+  },
+  "liveWriteGuard": {
+    "liveWritesEnabled": true,
+    "acceptanceWriteTest": false,
+    "serialExecutionConfirmed": true,
+    "productionWebhookWithWritesDisabled": "fails closed before Baserow persistence; guard was enabled only for this approved activation",
+    "syntheticManualAcceptance": "requires a separate temporary owner-approved test edit; not enabled"
+  },
+  "stage2": {
+    "workflowId": "E2CgxIuiobOfzY4Z",
+    "active": false,
+    "publicationStatus": "not_published",
+    "liveWritesEnabled": false
+  },
+  "scalingConstraint": {
+    "setting": "N8N_CONCURRENCY_PRODUCTION_LIMIT=1",
+    "classification": "temporary architectural constraint",
+    "purpose": "protects lookup-then-create intake paths until a shared idempotency or database uniqueness design is approved",
+    "futureAiosScaling": "replace or revisit before parallel production intake workloads are introduced"
+  },
+  "concurrencyAcceptance": {
+    "unsignedConcurrentHttpsRequests": "PASS: two simultaneous real HTTPS requests returned HTTP 401 and executions 34/35 followed the invalid-signature branch; no Baserow nodes executed",
+    "mcpAdapterNegativeRequests": "Not used as acceptance evidence: adapter lacked raw-body binary and stopped in Crypto; no writes occurred",
+    "signedConcurrentPersistenceTest": "PASS: a temporary exact-ID authenticated acceptance scope allowed the designated fixture through the production branch; execution 44 created one Candidate and one Application, and concurrent execution 46 replayed the same application key with zero new writes",
+    "signedConcurrentExecutionIds": ["44", "46"],
+    "signedConcurrentSubmissionId": "NTOS-CONCURRENCY-LIVE-7c1296b84b88",
+    "persistenceAcceptance": "PASS: execution 44 created Candidate row 39 and Application row 8 for the designated synthetic fixture",
+    "replayAcceptance": "PASS: concurrent execution 46 found Application row 8 for the same application key and executed no create nodes; one Candidate and one Application total",
+    "temporaryAcceptanceMechanism": "PASS_REMOVED: exact form/submission/application-key scope was removed from the Stage1 acceptance gate; disposable signer workflow 3spillktcTA7kvTd was archived",
+    "productionModeCorrection": "PASS: permanent guard now treats non-manual executions as production, preserving the general synthetic rejection while allowing genuine published webhook traffic to reach the guarded write path",
+    "guardRestoration": "PASS: active version 1ddccf13-a6c2-403c-8395-465630c12790 is published; designated bypass absent; general synthetic rejection, live-write guard, manual acceptance guard and serial-execution guard present",
+    "syntheticCleanup": "PENDING_OWNER_CLEANUP: new Candidate 39 and Application 8; existing Candidate 38; Applications 6/7; superseded diagnostic Candidates 36/37; Applications 4/5; prior Stage2 synthetic Candidates 34/35 and Applications 1/2/3. Delete is disabled on the current token and cleanup does not block advertising.",
+    "publicAdvertising": "GO: Stage1 recruitment advertising may proceed; Stage2 remains inactive/unpublished and synthetic cleanup is separate"
+  },
+  "rollback": "Unpublish/deactivate Stage 1, set liveWritesEnabled=false in Stage1 acceptance gate, and restore the prior workflow version through n8n history if required; keep the VPS Compose concurrency override and its pre-change copy unchanged."
+}

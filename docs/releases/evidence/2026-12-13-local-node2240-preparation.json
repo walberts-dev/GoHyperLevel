@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-13",
+  "status": "BLOCKED_LOCAL_BUILD_RUNTIME",
+  "scope": "HyperLevel Node.js 22.24.0 release-candidate preparation",
+  "targetRuntime": {
+    "node": "22.24.0",
+    "requiredBaseImages": [
+      "node:22.24.0-bookworm-slim",
+      "node:22.24.0-alpine"
+    ]
+  },
+  "preservedCandidate": {
+    "artifactRoot": "..\\hyperlevel-local-release",
+    "patchedFinal": "..\\hyperlevel-local-release\\patched-final",
+    "teamcalR35": "..\\hyperlevel-local-release\\teamcal-localisation-r35",
+    "recordedRuntime": "22.23.5",
+    "preserved": true,
+    "replacementBuilt": false
+  },
+  "localCapabilityEvidence": {
+    "dockerClient": "29.9.3",
+    "dockerEngine": "unavailable",
+    "node": "absent",
+    "npm": "absent",
+    "tsc": "absent",
+    "wsl": "access denied",
+    "podman": "absent",
+    "nerdctl": "absent",
+    "buildah": "absent"
+  },
+  "gates": {
+    "separateNode2240Build": "PENDING",
+    "imageDigestPinning": "PENDING",
+    "securityScans": "PENDING",
+    "sbom": "PENDING",
+    "runtimeVerification": "PENDING",
+    "functionalRegression": "PENDING",
+    "stagingAcceptance": "PENDING",
+    "recoveryAcceptance": "PENDING"
+  },
+  "hashes": {
+    "node2240Candidate": null,
+    "note": "No v22.24.0 artifact or hash is claimed because the local build runtime is unavailable."
+  },
+  "production": {
+    "deployed": false,
+    "accessed": false,
+    "configurationChanged": false
+  },
+  "requiredOwnerAction": "Run the procedure in docs/releases/2026-12-13-node2240-candidate-procedure.md on the existing authorized Docker or CI environment, then return the separate image digests, scan reports, SBOM, runtime evidence, staging evidence and recovery evidence for review."
+}

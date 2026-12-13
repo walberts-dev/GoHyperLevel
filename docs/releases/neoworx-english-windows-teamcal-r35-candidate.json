@@ -33,7 +33,16 @@
     "openssl": "3.5.9",
     "zlib": "1.3.1-e00f703",
     "quic": false,
-    "node_22_high_advisory": "undetermined; official technical scope and fixed Node 22 release remain unpublished"
+    "node_22_high_advisory": {
+      "status": "PUBLISHED; CURRENT CANDIDATE AFFECTED; FIX NOT APPLIED",
+      "publication_date": "2026-12-09",
+      "cves": ["CVE-2026-143941", "CVE-2026-143942", "CVE-2026-143943", "CVE-2026-143948"],
+      "affected_versions": "all Node.js 22.x users",
+      "fixed_version": "v22.24.0",
+      "applicability": "version-range affected; exploitability depends on application paths and configuration",
+      "next_gate": "separately version and validate a v22.24.0 candidate; do not deploy this v22.23.5 candidate",
+      "source": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    }
   },
   "security": {
     "scanner": "Trivy 0.77.0",

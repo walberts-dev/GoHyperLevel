@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage 1 Express Interest",
+  "formId": "rDloJL",
+  "workflowId": "I6b8Gqrsw0Jpwe5e",
+  "executionId": "21",
+  "signatureStatus": "PASS",
+  "fieldCaptureStatus": "PASS",
+  "totalWebhookFieldCount": 45,
+  "primaryFieldCount": 14,
+  "normalizationStatus": "FAIL_SYNTHETIC_FIXTURE",
+  "failureClass": "EMAIL_FORMAT_REJECTED",
+  "failureEvidence": {
+    "namePresent": true,
+    "emailPresent": true,
+    "emailRegexAccepted": false,
+    "emailContainedWhitespace": false,
+    "emailHadAt": true,
+    "emailHadDotAfterAt": false,
+    "emailEndedWithInvalid": true
+  },
+  "founderPacketStatus": "NOT_REACHED",
+  "geographicalAlignmentFlags": "NOT_REACHED",
+  "externalWrites": 0,
+  "notifications": 0,
+  "remediation": "Submit one corrected synthetic address such as stage1.synthetic@example.invalid. Do not weaken email validation."
+}

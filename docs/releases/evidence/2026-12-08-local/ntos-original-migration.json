@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-08",
+  "scope": "Recovered original NTOS recruitment workflow migration preparation",
+  "source": {
+    "project_snapshot": "C:\\Users\\Walberts\\.codex\\.chatgpt-projects\\g-p-6a3d29c1d5bc81919ef87acb6affd03d",
+    "workflow_file": "NTOS-Local-Recruitment-v1.json",
+    "local_workflow_id": "wFD1llnKVOKDkN0I",
+    "local_name": "NTOS - Local Recruitment v1 - PREVIEW DEFAULT",
+    "local_active": false,
+    "local_nodes": 27,
+    "local_main_edges": 24,
+    "preservation": "PASS_LOCAL_WORKFLOW_UNCHANGED"
+  },
+  "production_staging_copy": {
+    "workflow_id": "E2CgxIuiobOfzY4Z",
+    "url": "https://aios.neoworx.ai/workflow/E2CgxIuiobOfzY4Z",
+    "name": "NTOS - Original Recruitment v1 - PRODUCTION STAGING COPY",
+    "nodes": 33,
+    "original_graph_nodes": 27,
+    "original_graph_edges": 24,
+    "additional_nodes": [
+      "Tally direct intake webhook (staging)",
+      "Verify Tally signature (HMAC)",
+      "Tally signature valid?",
+      "Reject invalid Tally signature (401)",
+      "Tally accepted - preview",
+      "Tally accepted - saved"
+    ],
+    "active": false,
+    "publication": "not_published",
+    "credentials_attached": true,
+    "credentials_scope": "Baserow production credential and Tally HMAC credential attached; secrets excluded",
+    "graph_migration": "PASS_ORIGINAL_27_NODE_GRAPH_RESTORED",
+    "activation": "NOT_PERFORMED"
+  },
+  "verified_field_mapping": {
+    "baserow_database_id": 523783,
+    "candidates_table_id": 1135267,
+    "applications_table_id": 1340503,
+    "candidate_fields": {"name": "Full Name", "email": "Email Address"},
+    "application_fields": {
+      "key": "Application Key",
+      "candidate": "Candidate Row ID",
+      "submitted_at": "Submitted At",
+      "answers": "Answers JSON",
+      "packet": "Review Packet JSON",
+      "status": "Assessment Status"
+    },
+    "status": "PASS_VERIFIED_READ_ONLY_MAPPING"
+  },
+  "tally_direct_path": {
+    "form_id": "RGQv44",
+    "webhook_path": "ntos-recruitment-v1",
+    "production_url": "https://aios.neoworx.ai/webhook/ntos-recruitment-v1",
+    "route_status": "STAGED_IN_INACTIVE_WORKFLOW",
+    "authentication": "Native Crypto HMAC-SHA256 Base64 verification before normalization",
+    "stable_question_keys": "NOT_CAPTURED",
+    "synthetic_submission": "SECURITY_ACCEPTANCE_ONLY_NO_DATABASE_WRITES",
+    "existing_make_or_activepieces_path": "PRESERVED_UNCHANGED",
+    "blocker": "Stable form question keys and final activation remain outstanding; production stays unpublished."
+  },
+  "security_acceptance": {
+    "status": "PASS",
+    "execution_ids": ["9", "10", "11"],
+    "cases": [
+      {"case": "valid signature", "expected_http": 200, "observed_http": 200, "route": "preview path"},
+      {"case": "missing signature", "expected_http": 401, "observed_http": 401, "route": "reject path"},
+      {"case": "altered signature", "expected_http": 401, "observed_http": 401, "route": "reject path"}
+    ],
+    "normalization": "Only the valid signature execution reached normalization.",
+    "baserow_writes": 0,
+    "external_integrations_triggered": false,
+    "secrets_recorded": false
+  },
+  "tally_question_key_retrieval": {
+    "api_support": "PASS_WITH_PRIVATE_TOKEN",
+    "read_only_request": "GET https://api.tally.so/forms/RGQv44",
+    "authentication": "Authorization: Bearer <private Tally API token>",
+    "purpose": "Retrieve the form structure and question identifiers without submitting a response.",
+    "current_status": "BLOCKED_PENDING_PRIVATE_TALLY_API_TOKEN",
+    "safe_handling": "Use a private PowerShell session or Tally MCP; never place the token in chat, source control or execution evidence.",
+    "mapping_status": "Do not infer stable webhook keys from labels; reconcile returned form question identifiers with one controlled synthetic webhook payload."
+  },
+  "credential_gate": {
+    "existing_local_credential": "Baserow NTOS — Schema Read",
+    "credential_type": "baserowTokenApi",
+    "credential_id": "7C3lv1PBCJrShIgp",
+    "cloud_copy": "NOT_COPIED_OR_EXPOSED",
+    "required_cloud_action": "Privately create or attach a least-privilege production n8n credential for read/create on database 523783 and tables 1135267/1340503.",
+    "secret_handling": "No token, key or passphrase was recorded in evidence, source control or chat."
+  },
+  "synthetic_write_acceptance": {
+    "fixture": {
+      "submission_id": "NTOS-SYNTHETIC-PROD-001",
+      "email": "synthetic.ntos@example.invalid",
+      "form_id": "RGQv44",
+      "data_policy": "Clearly synthetic only; never use genuine applicant data."
+    },
+    "cases": [
+      {"case": "first intake", "expected": "One tagged Candidate and one immutable Application; founder review pending."},
+      {"case": "exact replay", "expected": "No second Application or Candidate; duplicate path is observable."},
+      {"case": "same candidate, new submission", "expected": "Existing Candidate reused; one new Application created."},
+      {"case": "partial failure", "expected": "No false saved status; retry reconciles without duplicate Candidate."},
+      {"case": "founder review", "expected": "Review packet is persisted; no automatic hiring decision or live notification without approval."}
+    ],
+    "status": "PREPARED_BLOCKED_BY_LIVE_WRITE_GATE",
+    "execution_policy": "Run only in an isolated staging window with liveWritesEnabled temporarily approved and synthetic identifiers; restore false immediately after acceptance."
+  },
+  "generic_templates": {"status": "PRESERVED_INACTIVE", "activation": "NOT_PERFORMED"},
+  "backup_and_resources": {
+    "n8n_backup_gate": "Previously accepted and preserved; not repeated.",
+    "hyperlevel_backups": "Preserved.",
+    "postgresql_resources": "Preserved.",
+    "candidate_images_and_archives": "Preserved."
+  },
+  "overall": "PREPARED_NOT_ACTIVATED",
+  "remaining_gates": [
+    "Use a privately supplied Tally API token to GET form RGQv44 metadata without submitting a form.",
+    "Reconcile actual form question identifiers with one controlled synthetic webhook payload and set stable questionKeys in the inactive staging copy.",
+    "Run the five synthetic write-acceptance cases in an isolated staging window after explicit live-write approval, then restore liveWritesEnabled=false.",
+    "Complete private KeePassXC recovery entries and credential rotation/revocation checks.",
+    "Obtain final human approval before publishing or activating the workflow."
+  ],
+  "secrets_recorded": false
+}

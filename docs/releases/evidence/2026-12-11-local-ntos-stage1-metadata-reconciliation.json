@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "stage": "Stage 1 Express Interest",
+  "formId": "rDloJL",
+  "sourceMappingFile": "docs/releases/evidence/2026-12-11-local-ntos-stage1-tally-form-mapping.json",
+  "metadataEntryCount": 8,
+  "approvedFieldCount": 14,
+  "status": "PARTIAL_METADATA_RECONCILIATION_PENDING_SIGNED_WEBHOOK",
+  "webhookQuestionKeysVerified": false,
+  "metadataLabelsAvailable": false,
+  "metadataSelectableValuesAvailable": false,
+  "orderedTypeAlignmentCandidates": [
+    {"order": 1, "canonical": "fullName", "metadataType": "INPUT_TEXT", "required": true, "semanticStatus": "CANDIDATE_ONLY"},
+    {"order": 2, "canonical": "email", "metadataType": "INPUT_EMAIL", "required": true, "semanticStatus": "CANDIDATE_ONLY"},
+    {"order": 3, "canonical": "mobile", "metadataType": "INPUT_PHONE_NUMBER", "required": false, "semanticStatus": "CANDIDATE_ONLY"},
+    {"order": 4, "canonical": "currentLocation", "metadataType": "INPUT_TEXT", "required": true, "semanticStatus": "CANDIDATE_ONLY"},
+    {"order": 8, "canonical": "linkedinUrl", "metadataType": "INPUT_LINK", "required": true, "semanticStatus": "CANDIDATE_ONLY"},
+    {"order": 9, "canonical": "portfolioUrl", "metadataType": "INPUT_LINK", "required": true, "semanticStatus": "CANDIDATE_ONLY"},
+    {"order": 10, "canonical": "supportingUrl", "metadataType": "INPUT_LINK", "required": false, "semanticStatus": "CANDIDATE_ONLY"},
+    {"order": 13, "canonical": "motivation", "metadataType": "TEXTAREA", "required": true, "semanticStatus": "CANDIDATE_ONLY"}
+  ],
+  "unreturnedApprovedFields": [
+    {"order": 5, "canonical": "workingArrangement", "expectedType": "SINGLE_SELECT"},
+    {"order": 6, "canonical": "opportunityPreferences", "expectedType": "MULTI_SELECT"},
+    {"order": 7, "canonical": "areasOfExpertise", "expectedType": "MULTI_SELECT"},
+    {"order": 11, "canonical": "collaborationModels", "expectedType": "MULTI_SELECT"},
+    {"order": 12, "canonical": "availability", "expectedType": "SINGLE_SELECT"},
+    {"order": 14, "canonical": "consentToContact", "expectedType": "CHECKBOXES"}
+  ],
+  "reconciliationRules": [
+    "The eight entries are aligned by returned order and type only; labels are null, so these are not final semantic mappings.",
+    "Form block IDs are retained as metadata identifiers only and are not used as webhook question keys.",
+    "The signed webhook event is required to verify every fields[].key, label, type and selectable option ID/text.",
+    "No key, label, option or semantic mapping is inferred for the six unreturned fields."
+  ],
+  "inactiveCaptureRoute": {
+    "workflowId": "I6b8Gqrsw0Jpwe5e",
+    "name": "NTOS Stage 1 Express Interest - Mapping Capture",
+    "productionStatus": "inactive_not_published",
+    "testUrl": "https://aios.neoworx.ai/webhook-test/ntos-express-interest-v1",
+    "productionUrl": "https://aios.neoworx.ai/webhook/ntos-express-interest-v1",
+    "writes": 0,
+    "notifications": 0,
+    "credential": "NTOS — Tally HMAC"
+  },
+  "nextAcceptance": "One synthetic rDloJL submission with an .invalid email, submitted while the inactive route is listening on its test URL; inspect only sanitized mapping output, then keep the route inactive."
+}
