@@ -3,6 +3,7 @@ param(
   [string]$HostName = 'vps01.neoworx.ai',
   [string]$User = 'root',
   [string]$IdentityFile,
+  [switch]$AllowInteractive,
   [string]$OutputPath = (Join-Path (Get-Location) 'docs/releases/evidence/2026-12-14-rackzar-read-only-attestation.txt')
 )
 
@@ -112,7 +113,8 @@ emit prohibited_actions 'No apt update/upgrade, reboot, restart, install, write 
 '@
 
 $sshTarget = "$User@$HostName"
-$sshArgs = @('-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'LogLevel=ERROR')
+$sshArgs = @('-o', 'StrictHostKeyChecking=yes', '-o', 'LogLevel=ERROR')
+if (-not $AllowInteractive) { $sshArgs += @('-o', 'BatchMode=yes') }
 if ($IdentityFile) {
   $resolved = [System.IO.Path]::GetFullPath($IdentityFile)
   if (-not (Test-Path -LiteralPath $resolved -PathType Leaf)) { throw "Identity file not found: $resolved" }
