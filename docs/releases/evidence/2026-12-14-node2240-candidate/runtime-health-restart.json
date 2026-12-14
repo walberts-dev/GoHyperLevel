@@ -1,0 +1,12 @@
+[
+    {
+        "phase":  "initial",
+        "status":  200,
+        "body":  "ok"
+    },
+    {
+        "phase":  "after_restart",
+        "status":  200,
+        "body":  "ok"
+    }
+]

@@ -1,5 +1,11 @@
 # Step 12.24 runtime review
 
+## Consolidated 14 December decision
+
+The pre-9-December Node 22 HIGH advisory uncertainty is superseded by the official 9 December security release. It identifies `CVE-2026-143941`, `CVE-2026-143942`, `CVE-2026-143943` and `CVE-2026-143948` as HIGH issues affecting the 22.x line; Node `v22.24.0` is the fixed Node 22 release. The candidate embeds Node `v22.24.0` and OpenSSL `3.5.10`. [Node.js advisory](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases) · [Advisory evidence](evidence/2026-12-14-node-advisory.json)
+
+The final candidate is descended from r35 commit `501e100` and has digest `sha256:0597efac97590a9cba65016d6707f2818815ce6cb813d0bb870366ff35e80589`. Build, scans, SBOMs, hardened disposable runtime, isolated restore, rollback reference and fictional public English/German booking journeys pass. Production remains **NO-GO** only for the remaining host attestation and accepted exact-candidate release-surface/browser gates. Historical text below is retained as superseded evidence, not as the current Node decision. [Final review](evidence/2026-12-14-hyperlevel-final-review.json)
+
 ## Current Node 22 security disposition (13 December 2026)
 
 The official 9 December security release identifies four HIGH CVEs affecting all users of the 22.x line: `CVE-2026-143941` (HTTP/2 `respondWithFD()` use-after-free / remote crash), `CVE-2026-143942` (TLS client-certificate renegotiation authorization state), `CVE-2026-143943` (bracketed IPv6 literal hostname verification), and `CVE-2026-143948` (encrypted PEM public-key input can block the event loop). The fixed Node 22 release is `v22.24.0`, with llhttp, OpenSSL, undici and zstd dependency updates.

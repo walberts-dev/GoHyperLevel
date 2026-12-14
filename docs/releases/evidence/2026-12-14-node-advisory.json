@@ -1,0 +1,19 @@
+{
+  "review_date": "2026-12-14",
+  "source": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+  "publication_status": "PUBLISHED: official Node.js 2026-12-09 security release",
+  "severity": "HIGH",
+  "affected_release_lines": ["22.x", "24.x", "26.x"],
+  "fixed_node_22": "v22.24.0",
+  "fixed_candidate_runtime": "v22.24.0",
+  "fixed_candidate_openssl": "3.5.10",
+  "advisories": [
+    {"cve": "CVE-2026-143941", "summary": "HTTP/2 respondWithFD in-flight file-read use-after-free; unauthenticated remote crash", "applicability": "No HyperLevel HTTP/2 server respondWithFD path found; fixed runtime still required"},
+    {"cve": "CVE-2026-143942", "summary": "TLS client-certificate renegotiation can retain authorized state after an unauthorized certificate", "applicability": "No Node TLS server requestCert/client-certificate renegotiation configuration found; Caddy terminates ingress"},
+    {"cve": "CVE-2026-143943", "summary": "Bracketed IPv6 literal can bypass IP SAN matching in HTTPS/TLS hostname verification", "applicability": "No bracketed IPv6 hostname configuration found in reviewed source; outbound Node TLS remains within fixed runtime"},
+    {"cve": "CVE-2026-143948", "summary": "Encrypted PEM public-key input can block the event loop while prompting or reading", "applicability": "No untrusted encrypted PEM path found; public-key parsing exists, so the fixed runtime is retained"}
+  ],
+  "dependency_updates_noted_by_node": ["llhttp", "openssl", "undici", "zstd"],
+  "superseded_record": "The pre-2026-12-09 unnamed-advisory uncertainty is historical only and is not an open decision gate.",
+  "decision": "PASS_FOR_NODE_SECURITY_GATE; production remains separately gated by host and release acceptance"
+}

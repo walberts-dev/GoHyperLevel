@@ -1,0 +1,46 @@
+{
+  "review_date": "2026-12-14",
+  "candidate_tag": "neoworx-hyperlevel:node2240-candidate-20261214",
+  "source_commit": "ff43232cb3a103a3ee54322ee5d5979cc8886d22",
+  "candidate_digest": "sha256:0597efac97590a9cba65016d6707f2818815ce6cb813d0bb870366ff35e80589",
+  "rollback_image": "neoworx-hyperlevel:english-501e100-teamcal-r35",
+  "rollback_digest": "sha256:7afa5586ddbb932f6703e4d7710ec05c53b0758f2402ecd862502fbd113695de",
+  "provenance": {
+    "r35_commit": "501e100",
+    "r35_is_ancestor": true,
+    "scope": ["English/German localisation", "public booking", "team calendar", "payments", "routing", "waitlist", "booking", "rescheduling", "cancellation", "existing security protections"]
+  },
+  "security": {
+    "node": "v22.24.0",
+    "openssl": "3.5.10",
+    "trivy": "PASS: 0 critical, 0 high, 0 medium, 0 low, 0 unknown",
+    "sbom": "PASS: CycloneDX and SPDX present",
+    "container_hardening": "PASS in disposable staging"
+  },
+  "functional": {
+    "existing_focused_regression": "PASS: 7 suites, 111 tests",
+    "public_english_default": "PASS",
+    "public_german_override": "PASS",
+    "fictional_booking_management_cancellation": "PASS",
+    "browser_render_exact_candidate": "BLOCKED: local browser automation surface timed out; prior r35 browser evidence is preserved but not relabeled as exact-candidate evidence",
+    "broad_repository_regression": "NOT_ACCEPTED: unrelated provider/integration suites were still running and produced failures before the run was stopped"
+  },
+  "recovery": {
+    "health": "PASS",
+    "restart": "PASS",
+    "backup_sha256": "986E370C638E03E05E43B74F7197C9CA05C02D5FB247131BE7CAFF57B32D5D30",
+    "restore_to_new_volume": "PASS",
+    "restore_health": "PASS: HTTP 200"
+  },
+  "host_and_external": {
+    "dns_a": "PASS: app.neoworx.ai and aios.neoworx.ai resolved to 102.201.50.122",
+    "https": "PASS: HEAD returned 200 for both domains",
+    "vps_attestation": "BLOCKED: authorized ed25519 key was unavailable to the isolated review shell; no production access or mutation occurred"
+  },
+  "production_decision": "NO-GO",
+  "remaining_blockers": [
+    "Complete accepted exact-candidate release-surface regression and browser rendering evidence.",
+    "Run read-only RackZar host, Caddy, Compose, effective-runtime, dependency, backup, monitoring and recovery attestation from an SSH session that can access the authorized ed25519 key.",
+    "Obtain final reviewer approval; do not deploy, merge or push as part of this review."
+  ]
+}

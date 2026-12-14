@@ -11,12 +11,27 @@
 - **Offline acceptance:** deterministic qualification and the guarded persistence boundary pass synthetic in-memory checks for writes-disabled behavior, replay, duplicate contacts and partial-failure reconciliation. HyperLevel source/API audit PASS; authenticated runtime preflight and synthetic persistence remain pending. No duplicate CRM register was created.
   - **CRM decision:** HyperLevel is the primary client CRM; the private secondary register is spreadsheet `1sY9eeUR_UivVJgwvupwlWLReiOMFHNdanrftBLjS-oM`, tab `Leads`. The inactive n8n preflight is `mokpjYu6UCWfRVQK`; the durable PostgreSQL-backed n8n Data Table queue and independent sink adapter are prepared in [n8n client intake queue](n8n-client-intake-queue.md) and `server/services/client-intake-queue.ts`, but remain unprovisioned and inactive.
 - **Shared NTOS/client boundary:** assessment, sanitized optional LLM, draft-only email and idempotent calendar components are prepared in [shared integrations](ntos-client-shared-integrations.md); Stage 2 and external communications remain inactive.
+- **NTOS full readiness:** role-specific deterministic scoring, seven no-send communication drafts and duplicate-send guards are implemented; inactive fallback execution `57` passed with zero writes/sends, and the consolidated local acceptance passed 69/69 tests. Full NTOS remains **NO-GO** pending Baserow update/views, private AI/email/calendar approvals and Stage 2 owner verification. Evidence: `releases/evidence/2026-12-14-ntos-full-acceptance.json`.
 
 ## HyperLevel Node runtime release gate
 
-- **Status:** NO-GO for deployment; preserved v22.23.5 candidate remains unchanged.
-- **Current work:** v22.24.0 preparation procedure and blocked local-capability evidence are recorded in [Node 22.24.0 procedure](releases/2026-12-13-node2240-candidate-procedure.md) and [evidence](releases/evidence/2026-12-13-local-node2240-preparation.json).
-- **Reason:** this Windows environment has no reachable Docker engine, Node/npm or alternative container runtime; build, digest, scans, SBOM, runtime, staging and recovery gates are pending. No production access or deployment was performed.
+- **Status:** NO-GO for deployment; the preserved v22.23.5/r35 image remains unchanged and the separate v22.24.0 candidate is under final review.
+- **Current work:** candidate `neoworx-hyperlevel:node2240-candidate-20261214` from `ff43232` has digest `sha256:0597efac97590a9cba65016d6707f2818815ce6cb813d0bb870366ff35e80589`; build, typecheck, license check, runtime health/restart, SBOMs, zero Trivy findings, 111 focused tests, hardened staging, isolated backup/restore, rollback identity, and fictional English/German public booking journeys pass. Evidence is in [candidate manifest](releases/evidence/2026-12-14-node2240-candidate/candidate-manifest.json) and [final review](releases/evidence/2026-12-14-hyperlevel-final-review.json).
+- **Reason:** the Node advisory gate is superseded by the fixed runtime. Production remains gated on complete accepted release-surface regression/browser evidence and RackZar host/configuration attestation; no deployment or production mutation occurred.
+
+## WVOS hosted-deployment gate
+
+- **Status:** BLOCKED — the discovered `VWOS - Walberts Ventures Master OS` workspace is empty and contains no runnable source, package manifest, local listener, hosting configuration or deployment artifact.
+- **Impact:** the reported localhost failure cannot be reproduced or repaired from this PC, and a secure hosted deployment cannot be prepared without the correct WVOS source/artifact location. No hosted deployment was attempted.
+- **Owner gate:** provide the authoritative WVOS workspace or repository; then perform a read-only startup/health audit before preparing an isolated hosted preview.
+
+## Autonomous verification — 2026-12-14
+
+- **NTOS Stage 1:** read-only n8n audit confirms workflow `I6b8Gqrsw0Jpwe5e` is active, published, HMAC-protected, raw-body enabled, and retains the live-write, replay, duplicate-candidate and serial-execution guards. Latest prior signed production executions `44` and `46` are successful; no new execution was triggered. Recruitment advertising is **GO**; Stage 2 and external communications remain inactive.
+- **NTOS assessment/communications:** provider-independent role scoring and no-send communication/idempotency modules pass focused tests; inactive n8n fallback `3rGfYnKhIt1qcVoU` execution `57` passed without writes or external sends. Full NTOS remains approval-gated.
+- **Client acquisition:** active workflow `KNI64MAvT2CG1Zpm` remains capture-only; CRM, queue and external communication gates remain closed.
+- **HyperLevel candidate:** Docker Desktop engine `29.9.3` was verified on `desktop-linux`; the isolated candidate passed 4 focused suites and 61 tests, with no existing n8n/PostgreSQL container changes.
+- **Portfolio register:** affected AIOS, NTOS, LEADS and VPS rows were reconciled in the existing master register on 2026-12-14; no new portfolio system was created.
 
 Real project management inside every sub-account – lists, boards, calendar and Gantt over the same tasks, a
 timer with timesheets, and invoices made from the hours. It extends the tasks HyperLevel always had (contacts

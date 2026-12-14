@@ -1,5 +1,9 @@
 # Embedded Node OpenSSL applicability review
 
+## Consolidated 14 December decision
+
+The pre-9-December unnamed Node advisory is superseded. The official 9 December release publishes four HIGH CVEs affecting Node 22.x and fixes them in `v22.24.0`. The final candidate uses Node `v22.24.0` and OpenSSL `3.5.10`; the Node security gate is therefore closed for this candidate. Production remains **NO-GO** for the separate host/configuration and exact-candidate release-surface/browser acceptance gates. [Node advisory evidence](evidence/2026-12-14-node-advisory.json) · [Final candidate evidence](evidence/2026-12-14-hyperlevel-final-review.json)
+
 **Production recommendation as of 4 December 2026: NO-GO.** The thirteen published OpenSSL 3.5.10 fixes have no identified reachable path in the reviewed HyperLevel runtime. They do not independently require an emergency Node rebuild or a wait for 9 December. The forthcoming Node 22.x release has a separate announced HIGH-severity issue whose scope is unpublished. In addition, the live ingress, runtime overrides and production recovery arrangements have yet to be attested. Hold public promotion until both items are resolved. [OpenSSL 3.5 advisories](https://www.openssl-library.org/news/vulnerabilities-3.5/) · [Node.js release notice](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases)
 
 ## Reviewed boundary

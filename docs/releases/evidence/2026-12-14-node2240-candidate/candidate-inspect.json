@@ -1,0 +1,82 @@
+[
+    {
+        "Id": "sha256:0597efac97590a9cba65016d6707f2818815ce6cb813d0bb870366ff35e80589",
+        "RepoTags": [
+            "neoworx-hyperlevel:node2240-candidate-20261214"
+        ],
+        "RepoDigests": [
+            "neoworx-hyperlevel@sha256:0597efac97590a9cba65016d6707f2818815ce6cb813d0bb870366ff35e80589"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-14T13:38:52.148881764Z",
+        "Config": {
+            "ExposedPorts": {
+                "4700/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_ENV=production",
+                "PGHL_DATA_DIR=/data",
+                "PGHL_BEHIND_PROXY=1",
+                "PORT=4700"
+            ],
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Cmd": [
+                "node",
+                "--no-warnings",
+                "docker-start.mjs"
+            ],
+            "Volumes": {
+                "/data": {}
+            },
+            "WorkingDir": "/app",
+            "Labels": {
+                "org.opencontainers.image.description": "The open-source, self-hosted alternative to GoHighLevel and HubSpot",
+                "org.opencontainers.image.licenses": "AGPL-3.0-only",
+                "org.opencontainers.image.source": "https://github.com/BAISESYSTEMS/GoHyperLevel",
+                "org.opencontainers.image.title": "HyperLevel"
+            },
+            "StopSignal": "SIGTERM",
+            "ArgsEscaped": true,
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "node -e \"fetch('http://127.0.0.1:'+(process.env.PORT||4700)+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""
+                ],
+                "Interval": 30000000000,
+                "Timeout": 5000000000,
+                "StartPeriod": 20000000000,
+                "Retries": 3
+            }
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 321104964,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:5488920b7c98824d6f2445d8af090c0d5f00a7607e32ab444434c226205ddb25",
+                "sha256:92191496288a3f494c26b55b0d2d148e068dd124f20780e1dbf04c818ad92403",
+                "sha256:e6dcc56fedf957e29ebd0945fe65946bbeb3918d09079cdfbe29318eb631cbd2"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-14T13:39:04.422461208Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:0597efac97590a9cba65016d6707f2818815ce6cb813d0bb870366ff35e80589",
+            "size": 855
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "8g9rku36smgk0kev93njwkv74",
+                    "CreatedAt": "2026-12-14T13:39:12.603538295Z"
+                }
+            ]
+        }
+    }
+]

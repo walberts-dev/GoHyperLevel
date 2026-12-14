@@ -1,0 +1,33 @@
+{
+    "context":  "desktop-linux",
+    "clientVersion":  "29.9.3",
+    "serverVersion":  "29.9.3",
+    "serverOs":  "linux",
+    "serverArch":  "amd64",
+    "preservedContainers":  [
+                                {
+                                    "name":  "hyperlevel-teamcal-r35-staging",
+                                    "image":  "neoworx-hyperlevel:english-501e100-teamcal-r35",
+                                    "status":  "Exited (0) 9 days ago",
+                                    "ports":  ""
+                                },
+                                {
+                                    "name":  "hyperlevel-onboarding-20261204155558",
+                                    "image":  "neoworx-hyperlevel:english-e6a7bca-alpine-r32-zlib",
+                                    "status":  "Exited (255) 37 minutes ago",
+                                    "ports":  "4700/tcp"
+                                },
+                                {
+                                    "name":  "neoworx-aios-local-n8n-1",
+                                    "image":  "docker.n8n.io/n8nio/n8n:latest",
+                                    "status":  "Up 37 minutes",
+                                    "ports":  "127.0.0.1:5678-\u003e5678/tcp"
+                                },
+                                {
+                                    "name":  "neoworx-aios-local-postgres-1",
+                                    "image":  "postgres:17-alpine",
+                                    "status":  "Up 37 minutes (healthy)",
+                                    "ports":  "5432/tcp"
+                                }
+                            ]
+}

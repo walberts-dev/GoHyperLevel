@@ -1,6 +1,6 @@
 # Node 22.24.0 Candidate Procedure
 
-Status: preparation recorded; candidate build and release gates remain pending.
+Status: candidate built and locally validated; production release gates remain open.
 
 This procedure is for a separate HyperLevel candidate only. It must not replace or modify the preserved `hyperlevel-local-release` artifacts, production services, n8n, PostgreSQL or existing backups.
 
@@ -13,7 +13,7 @@ This procedure is for a separate HyperLevel candidate only. It must not replace 
 5. Run the existing vulnerability scans and compare findings against the accepted baseline. Generate an SPDX or CycloneDX SBOM and retain it with the candidate evidence.
 6. Verify Node and OpenSSL versions in each runtime image, then run the existing application regression, English/German booking, security and container-hardening checks.
 7. Run isolated staging acceptance with fictional data only. Verify startup, persistence, restart recovery, backup restore and rollback without touching production resources.
-8. Record pass/fail evidence and review the four HIGH Node advisories before any deployment decision. A passing build does not authorize production deployment.
+8. Record pass/fail evidence and review the four HIGH Node advisories before any deployment decision. The advisory is now resolved by Node `v22.24.0`; a passing candidate still does not authorize production deployment.
 
 ## Required evidence
 
@@ -24,6 +24,6 @@ This procedure is for a separate HyperLevel candidate only. It must not replace 
 - Rollback reference to the preserved v22.23.5 candidate.
 - Reviewer decision: `GO` or `NO-GO` for a separately authorized deployment.
 
-## Current local limitation
+## Current review status
 
-The Windows environment has a Docker client but no reachable Docker engine, and does not have Node/npm/TypeScript or an available alternative container runtime. Therefore this procedure is not claimed executed locally, and no v22.24.0 hash or scan result is asserted.
+The exact candidate was built from `ff43232cb3a103a3ee54322ee5d5979cc8886d22`, scanned with zero recorded Trivy findings, and exercised in disposable hardened containers. Runtime, restart, isolated backup/restore, rollback identity, and fictional public English/German booking journeys pass. The broad repository-wide suite was not accepted as release evidence because it entered unrelated provider/integration tests and produced failures; the release-surface regression/browser gate remains open until its complete result is recorded. RackZar attestation also remains open because the authorized key was not available to the isolated elevated shell.

@@ -1,5 +1,11 @@
 # NeoWorx HyperLevel Windows release register
 
+## 14 December 2026 reconciliation
+
+The pre-9-December Node 22 security uncertainty is superseded by the official 9 December Node.js release. The four HIGH advisories are `CVE-2026-143941`, `CVE-2026-143942`, `CVE-2026-143943` and `CVE-2026-143948`; Node `v22.24.0` is the fixed 22.x release. The final candidate `neoworx-hyperlevel:node2240-candidate-20261214` is recorded at digest `sha256:0597efac97590a9cba65016d6707f2818815ce6cb813d0bb870366ff35e80589` with rollback image `neoworx-hyperlevel:english-501e100-teamcal-r35` at `sha256:7afa5586ddbb932f6703e4d7710ec05c53b0758f2402ecd862502fbd113695de`.
+
+The candidate is descended from r35 commit `501e100`; the r35 English/German localisation, public booking, team calendar, payments, routing, waitlist, booking, rescheduling, cancellation and security changes remain in the final source ancestry. Candidate build, scan, SBOM, hardened disposable runtime, isolated restore and fictional public booking journeys pass. Production remains **NO-GO** pending accepted exact-candidate release-surface/browser evidence and RackZar host/configuration attestation. See [final review evidence](evidence/2026-12-14-hyperlevel-final-review.json).
+
 ## NTOS end-to-end operational readiness (11 December 2026)
 
 The post-acceptance review is recorded in [NTOS operational readiness](../ntos-recruitment-operational-readiness.md) and [operational readiness evidence](evidence/2026-12-11-local-ntos-operational-readiness.json). Stage 1 is live for the scheduled Monday 14 December 2026 advertising window. Synthetic cleanup remains owner-controlled because the current Baserow credential cannot delete. Founder review uses the existing Candidates and Applications tables and founder packet; acknowledgement, notifications, shortlisting, personalized communication, Stage 2, interview scheduling, assessment, selection and onboarding remain human-gated. No automated external communication was activated and no new infrastructure or subscription was introduced.
