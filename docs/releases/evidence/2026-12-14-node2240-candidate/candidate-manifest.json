@@ -25,12 +25,12 @@
     "focused_regression":  "PASS: 7 suites, 111 tests, 0 failed, 0 skipped",
     "r35_ancestry":  "PASS: 501e100 is an ancestor of ff43232",
     "final_candidate_digest":  "sha256:0597efac97590a9cba65016d6707f2818815ce6cb813d0bb870366ff35e80589",
-    "release_surface_regression":  "PARTIAL: exact-candidate public English/German booking, management and cancellation PASS; broad repository run not accepted because unrelated provider suites were still running and produced failures",
+    "release_surface_regression":  "PARTIAL: focused 111-test regression, exact-candidate HTTP journeys and isolated Playwright Chromium English/German rendering PASS; broader 468-file repository run not accepted because local Docker/Node resource exhaustion and provider-dependent waits prevented a complete report",
     "hardened_staging":  "PASS: disposable candidate-only containers, UID 1000, read-only root, cap-drop ALL, no-new-privileges, tmpfs /tmp, isolated network and volumes",
     "isolated_backup_restore":  "PASS: disposable archive restored to a new volume and candidate health returned 200",
     "rollback_reference":  "PASS: neoworx-hyperlevel:english-501e100-teamcal-r35 -> sha256:7afa5586ddbb932f6703e4d7710ec05c53b0758f2402ecd862502fbd113695de",
-    "host_attestation":  "BLOCKED: authorized SSH key was unavailable to the review shell; no production service was changed",
+    "host_attestation":  "PENDING_OPERATOR_EXECUTION: consolidated read-only SSH wrapper prepared; no production service was changed",
     "production_preflight":  "PARTIAL: local A records and HTTPS returned 200 for app.neoworx.ai and aios.neoworx.ai; VPS Caddy, Compose and effective-runtime attestation remains open",
     "production_deployment":  "NOT_PERFORMED",
-    "production_gate":  "NO-GO_PENDING_HOST_ATTESTATION_AND_RELEASE_SURFACE_REGRESSION"
+    "production_gate":  "NO-GO_PENDING_BROAD_REGRESSION_REPORT_AND_HOST_ATTESTATION"
 }

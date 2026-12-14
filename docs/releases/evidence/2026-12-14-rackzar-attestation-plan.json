@@ -1,0 +1,31 @@
+{
+  "review_date": "2026-12-14",
+  "scope": "read-only RackZar host, ingress, runtime, dependency, backup, monitoring and recovery attestation",
+  "target": "root@vps01.neoworx.ai",
+  "script": "scripts/windows/Get-HyperLevelVpsReadOnlyAttestation.ps1",
+  "execution_status": "PENDING_OPERATOR_EXECUTION",
+  "reported_preflight": {
+    "pending_updates": 21,
+    "reported_security_updates": 1,
+    "reported_reboot_required": true,
+    "maintenance_action": "defer updates and reboot until an approved maintenance window"
+  },
+  "planned_read_only_observations": [
+    "host identity, architecture and resources",
+    "Docker and Compose versions, containers, networks, volumes and image identities",
+    "listening sockets, DNS, HTTPS response and TLS verification summary",
+    "Caddy validation without printing configuration",
+    "Compose file paths and service/unit status without environment values",
+    "persistent mounts and n8n/PostgreSQL dependency preservation",
+    "backup and monitoring paths, timers and freshness metadata without file contents"
+  ],
+  "prohibited": [
+    "apt update or upgrade",
+    "reboot",
+    "service restart",
+    "configuration write",
+    "credential or secret output"
+  ],
+  "candidate_digest": "sha256:0597efac97590a9cba65016d6707f2818815ce6cb813d0bb870366ff35e80589",
+  "rollback_digest": "sha256:7afa5586ddbb932f6703e4d7710ec05c53b0758f2402ecd862502fbd113695de"
+}

@@ -22,8 +22,8 @@
     "public_english_default": "PASS",
     "public_german_override": "PASS",
     "fictional_booking_management_cancellation": "PASS",
-    "browser_render_exact_candidate": "BLOCKED: local browser automation surface timed out; prior r35 browser evidence is preserved but not relabeled as exact-candidate evidence",
-    "broad_repository_regression": "NOT_ACCEPTED: unrelated provider/integration suites were still running and produced failures before the run was stopped"
+    "browser_render_exact_candidate": "PASS: isolated Playwright Chromium v1.51.1-noble against exact candidate demo; English and German DOM language/content verified",
+    "broad_repository_regression": "NOT_ACCEPTED: complete 468-file suite did not produce a report; bounded triage exposed local Docker/Node ENOMEM under parallel workers and prior provider-dependent fallback paths; see evidence/2026-12-14-regression-triage.json"
   },
   "recovery": {
     "health": "PASS",
@@ -39,8 +39,8 @@
   },
   "production_decision": "NO-GO",
   "remaining_blockers": [
-    "Complete accepted exact-candidate release-surface regression and browser rendering evidence.",
-    "Run read-only RackZar host, Caddy, Compose, effective-runtime, dependency, backup, monitoring and recovery attestation from an SSH session that can access the authorized ed25519 key.",
+    "Complete a resource-bounded broader repository regression run and classify its remaining failures; release-surface and browser evidence now pass.",
+    "Execute the prepared read-only RackZar host, Caddy, Compose, effective-runtime, dependency, backup, monitoring and recovery attestation from the authorised SSH session.",
     "Obtain final reviewer approval; do not deploy, merge or push as part of this review."
   ]
 }

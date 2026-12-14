@@ -1,0 +1,45 @@
+{
+  "review_date": "2026-12-14",
+  "candidate": "neoworx-hyperlevel:node2240-candidate-20261214",
+  "candidate_digest": "sha256:0597efac97590a9cba65016d6707f2818815ce6cb813d0bb870366ff35e80589",
+  "source_commit": "ff43232cb3a103a3ee54322ee5d5979cc8886d22",
+  "scope": {
+    "repository_test_files_observed": 468,
+    "release_surface_focus": [
+      "public booking and team calendar",
+      "English/German localisation",
+      "payments, routing, waitlist, booking, rescheduling and cancellation",
+      "authentication and security"
+    ]
+  },
+  "accepted_evidence": {
+    "focused_release_regression": "PASS: 7 suites, 111 tests",
+    "http_public_journeys": "PASS: exact candidate fictional English/German booking, management and cancellation journeys",
+    "browser_public_journeys": "PASS: disposable mcr.microsoft.com/playwright:v1.51.1-noble Chromium run; English lang/content and German lang/content verified against isolated demo",
+    "security_and_recovery": "PASS: existing candidate scan, SBOM, hardening, restart, backup and isolated restore evidence"
+  },
+  "broader_run_attempts": [
+    {
+      "run": "full Vitest JSON run in Node 22.24.0 disposable container",
+      "result": "NOT_ACCEPTED",
+      "evidence": "Extended run spawned workers for more than 50 minutes without producing a result file; interrupted to avoid indefinite external/provider waits"
+    },
+    {
+      "run": "bounded full Vitest diagnostic at 15 seconds per test/hook",
+      "result": "NOT_ACCEPTED",
+      "evidence": "No JSON result before local Docker/Node resource exhaustion; parallel release-surface attempt emitted ENOMEM"
+    },
+    {
+      "run": "release-surface parallel triage",
+      "result": "ENVIRONMENT_LIMITATION",
+      "evidence": "Node fs read failed with ENOMEM under disposable parallel workers; no application assertion was produced"
+    }
+  ],
+  "classification": {
+    "genuine_release_regression": "NONE OBSERVED in the accepted 111-test release regression, exact-candidate HTTP journeys or isolated Chromium journey",
+    "provider_or_external_dependency": "Prior broad-run logs identify offline/fallback paths for Twilio, Google Ads, ElevenLabs, Anthropic and review-reply integrations; these require provider credentials or network and are outside the booking release surface",
+    "environmental_limitation": "Broad completion is blocked by local Docker/Node worker memory/resource exhaustion and external-provider wait behavior; it is not marked PASS",
+    "remaining_release_gate": "Broader repository regression remains OPEN until a resource-bounded run produces a complete report"
+  },
+  "decision": "NO-GO_PENDING_BROAD_REGRESSION_REPORT_AND_RACKZAR_ATTESTATION"
+}
