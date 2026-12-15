@@ -8,7 +8,8 @@
       "existingGmailOrCalendarWorkflowsBeforeScaffold": 0,
       "safeInactiveScaffolds": {
         "gmail": "n7jHUSTVx2k7Mafy",
-        "calendar": "olea24wclrKTGAzZ"
+        "calendar": "olea24wclrKTGAzZ",
+        "calendarFreeBusy": true
       },
       "credentialCrudAvailable": false,
       "stage1Workflow": {
@@ -53,7 +54,8 @@
       "ntosDeterministicAssessment": "58",
       "clientDeterministicQualification": "59",
       "gmailDraft": "60",
-      "calendarDraft": "61"
+      "calendarDraft": "62",
+      "calendarDraftPriorVersion": "61"
     },
     "externalCommunications": 0,
     "calendarEventsCreated": 0,
