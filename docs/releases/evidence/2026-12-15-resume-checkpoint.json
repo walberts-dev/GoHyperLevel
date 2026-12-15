@@ -86,8 +86,10 @@
     "calendar": "created_and_authorized; event_and_freebusy_binding_verified",
     "mcpMutationResult": "freebusy_binding_completed_after_reading_persisted_event_binding",
     "temporaryProbesArchived": true,
-    "calendarId": "pending_owner_confirmation",
-    "timezone": "pending_owner_confirmation"
+    "calendarId": "neoworx.ai@gmail.com",
+    "timezone": "Africa/Johannesburg",
+    "explicitTimezoneHandling": true,
+    "finalCalendarNoSendExecution": "65"
   },
   "protectedPreviews": {
     "neobotix": {
