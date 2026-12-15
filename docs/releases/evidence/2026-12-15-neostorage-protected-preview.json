@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-15",
+  "scope": "NeoStorage protected functional preview",
+  "repository": "walberts-dev/neostorage-staging",
+  "sourceBranch": "codex/neostorage-protected-preview-20261215",
+  "sourceBase": "build/year-end-mvp-20261020",
+  "sourceCommit": "f856486995ea111661a8466241f3a5e4258e4b02",
+  "sourceChange": "Preview-only marketplace route exposes StorageJourney; public/main and release branches retain ComingSoon.",
+  "deployment": {
+    "projectId": "prj_sTYZASObwtfpkxgtlE1L8OOtuucn",
+    "deploymentId": "dpl_F1ddmQpBA6KgnVsrZ2EUF9WF8oQd",
+    "url": "https://neostorage-staging-pkwnl6xzu-walberts-dev-projects.vercel.app",
+    "alias": "https://neostorage-staging-git-codex-neost-c04349-walberts-dev-projects.vercel.app",
+    "state": "READY",
+    "protection": "Vercel SSO enabled; no public launch",
+    "target": "preview"
+  },
+  "rendering": {
+    "root": "PASS_HTTP_200",
+    "marketplace": "PASS_HTTP_200_FUNCTIONAL_SSR",
+    "marketplaceMarkers": [
+      "Find space. Start a conversation.",
+      "I Need Storage",
+      "I Have Storage",
+      "Step 1 of 6",
+      "Advanced search filters"
+    ],
+    "publicComingSoonPreserved": true
+  },
+  "journeyAcceptance": {
+    "desktop": "BLOCKED_HOSTED_API",
+    "mobile": "BLOCKED_HOSTED_API",
+    "buyer": "BLOCKED_HOSTED_API",
+    "supplier": "BLOCKED_HOSTED_API",
+    "apiEvidence": {
+      "/api/v1/session": 404,
+      "/api/v1/listings": 404
+    },
+    "rootCause": "The recovered implementation's server/local-api.mjs is explicitly a localhost:4311 development adapter; no hosted /api/v1 route exists in the TanStack application."
+  },
+  "safety": {
+    "productionPromotion": false,
+    "publicDomainChanged": false,
+    "existingReleaseBranchChanged": false,
+    "existingDataChanged": false,
+    "secretsRecorded": false
+  },
+  "nextRequiredWork": "Provide a durable, authenticated hosted API/database boundary for the protected preview, then rerun buyer and supplier desktop/mobile acceptance. Do not use the local demo adapter as a production substitute."
+}
