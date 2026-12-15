@@ -1,0 +1,18 @@
+{
+  "recordType": "NeoStorage recovery reconciliation",
+  "date": "2026-12-15",
+  "repository": "walberts-dev/neostorage-staging",
+  "approvedTag": "neostorage-approved-baseline-20261215",
+  "approvedCommit": "4fce594b3a0dd79d68d10a54ad0f4871eff4a551",
+  "reconciledBranch": "recovery/approved-reconciled-20261215",
+  "reconciledCommit": "b0025109fa7e6b0590863a8cc1da94dfa82c89b2",
+  "functionalSource": "build/year-end-mvp-20261020@a7e9b3e1036b3d99d54b167ca4672f014eadaa3a",
+  "protectedPreview": "https://neostorage-staging-6y1wt6ed8-walberts-dev-projects.vercel.app",
+  "deploymentId": "dpl_7xpwfaBZtpoiNdoC7C8org1gb7hj",
+  "validation": "34/34 tests, typecheck, build, protected HTTP 200, desktop/mobile browser PASS",
+  "founderVisualAcceptance": "PASS",
+  "publicRoutesOrDnsChanged": false,
+  "originalWorktreeModified": false,
+  "secretsIncluded": false,
+  "remainingGates": ["hosted /api/v1 backend", "full STOWIE provider/memory/tools", "hosted buyer/supplier acceptance"]
+}

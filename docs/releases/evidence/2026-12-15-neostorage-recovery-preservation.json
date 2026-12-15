@@ -72,8 +72,12 @@
     }
   },
   "reconciliation": {
-    "founderVisualAcceptance": "PENDING",
-    "reconcileWithMostAdvancedFunctionalBranch": "GATED_UNTIL_FOUNDER_ACCEPTANCE",
+    "founderVisualAcceptance": "PASS_2026-12-15",
+    "reconcileWithMostAdvancedFunctionalBranch": "PASS_B0025109",
+    "approvedTag": "neostorage-approved-baseline-20261215",
+    "reconciledBranch": "recovery/approved-reconciled-20261215",
+    "reconciledCommit": "b0025109fa7e6b0590863a8cc1da94dfa82c89b2",
+    "protectedPreview": "https://neostorage-staging-6y1wt6ed8-walberts-dev-projects.vercel.app",
     "publicComingSoonPreserved": true,
     "fullStowieProviderMemorySecureUploadAndProductionTools": "NOT_IMPLEMENTED_IN_RECOVERED_LOCAL_PREVIEW",
     "protectedPreview": "UNCHANGED"

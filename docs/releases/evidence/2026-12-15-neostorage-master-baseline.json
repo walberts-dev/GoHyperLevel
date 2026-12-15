@@ -1,6 +1,6 @@
 {
   "baselineId": "NEOSTORAGE-MASTER-2026-12-15",
-  "status": "RECOVERED_SPLIT_BASELINE_WITH_EXPLICIT_GAPS",
+  "status": "APPROVED_RECONCILED_PROTECTED_PREVIEW_READY_WITH_EXPLICIT_GAPS",
   "repository": "walberts-dev/neostorage-staging",
   "referencePack": {
     "sourceRoot": "C:\\MEGA-DRIVE\\BUSINESS\\WALBERTS VENTURES HQ\\02_VENTURES\\NeoStorage\\02_WORKING\\REFERENCE",
@@ -118,10 +118,10 @@
     "megaSearch": "NeoStorage reference folder contains the five verified reference files above; no historical STOWIE graphics, screenshots or source checkout was present"
   },
   "reconciliationDecision": {
-    "definitiveBaseline": "This manifest is the version-controlled provenance index. It now records the separate Codex Desktop dirty worktree as the most advanced recovered local visual-plus-functional candidate, while keeping approved visual, committed functional, hosted preview and original D:/MEGA asset provenance separate.",
+    "definitiveBaseline": "This manifest is the version-controlled provenance index. It records the founder-approved recovered visual/STOWIE source, the committed functional source, and their validated private reconciliation while keeping original D:/MEGA asset provenance and public ComingSoon routes separate.",
     "preserved": ["approved visual source", "functional year-end source", "public ComingSoon branches", "protected preview branch", "MEGA reference pack", "existing archives and unrelated worktree changes"],
-    "blocked": ["founder visual acceptance", "clean reconciliation of dirty Codex worktree", "full STOWIE AI/provider/memory/tool implementation", "hosted buyer/supplier acceptance"],
-    "safeNextStep": "Founder reviews the recovered dated captures and local worktree candidate; after acceptance, create a clean preview-only reconciliation branch from the preserved worktree without altering the public ComingSoon route or production services."
+    "blocked": ["full STOWIE AI/provider/memory/tool implementation", "hosted /api/v1 backend and persistent data boundary", "hosted buyer/supplier acceptance"],
+    "safeNextStep": "Continue backend and STOWIE implementation on the private reconciled branch; keep public ComingSoon routes and production services unchanged until hosted acceptance is complete."
   },
   "preservationRecovery": {
     "evidence": "docs/releases/evidence/2026-12-15-neostorage-recovery-preservation.json",
@@ -139,6 +139,18 @@
     "founderAcceptance": "PENDING",
     "reconciliation": "GATED_UNTIL_FOUNDER_ACCEPTANCE",
     "publicDeployment": false
+  },
+  "approvedReconciliation": {
+    "evidence": "docs/releases/evidence/2026-12-15-neostorage-approved-reconciliation.json",
+    "approvedTag": "neostorage-approved-baseline-20261215",
+    "approvedCommit": "4fce594b3a0dd79d68d10a54ad0f4871eff4a551",
+    "reconciledBranch": "recovery/approved-reconciled-20261215",
+    "reconciledCommit": "b0025109fa7e6b0590863a8cc1da94dfa82c89b2",
+    "tests": "34/34 PASS; typecheck PASS; build PASS; desktop/mobile browser PASS",
+    "protectedPreview": "https://neostorage-staging-6y1wt6ed8-walberts-dev-projects.vercel.app",
+    "founderVisualAcceptance": "PASS",
+    "publicRoutesOrDnsChanged": false,
+    "remainingGaps": ["hosted /api/v1 backend", "full STOWIE provider/memory/tools", "hosted buyer/supplier acceptance"]
   },
   "safety": {
     "megaReadOnly": true,

@@ -14,7 +14,7 @@ authoritative; no duplicate dashboard or replacement implementation is created.
 - Original syntax and test suite pass 62/62.
 - Viewport metadata, mobile markup, ARIA labels and responsive CSS are present.
 - Touch/visual browser validation passes with signed Chrome desktop and iPhone 13 emulation; no external requests were observed.
-- Portfolio recovery coordination (2026-12-15): NeoStorage's recovered visual/STOWIE candidate is preserved separately and linked from the AIOS register; WVOS source, runtime data and hosted-access gate were not modified by that recovery.
+- Portfolio recovery coordination (2026-12-15): NeoStorage's recovered visual/STOWIE candidate is founder-approved and reconciled in a private branch with a protected Vercel preview; WVOS source, runtime data and hosted-access gate were not modified by that recovery.
 
 ## Implemented in the preserved checkout
 

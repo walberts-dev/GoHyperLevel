@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-15",
+  "system": "NeoStorage / NSOS",
+  "status": "APPROVED_RECONCILED_PROTECTED_PREVIEW_READY",
+  "repository": "walberts-dev/neostorage-staging",
+  "approvedBaseline": {
+    "recoveryCommit": "4fce594b3a0dd79d68d10a54ad0f4871eff4a551",
+    "immutableTag": "neostorage-approved-baseline-20261215",
+    "tagPush": "PASS_PRIVATE_REMOTE"
+  },
+  "functionalSource": {
+    "branch": "build/year-end-mvp-20261020",
+    "commit": "a7e9b3e1036b3d99d54b167ca4672f014eadaa3a"
+  },
+  "reconciledSource": {
+    "branch": "recovery/approved-reconciled-20261215",
+    "commit": "b0025109fa7e6b0590863a8cc1da94dfa82c89b2",
+    "push": "PASS_PRIVATE_REMOTE",
+    "preserved": [
+      "approved recovered visual and STOWIE identity",
+      "StorageJourney and host journey UI",
+      "functional buyer/supplier persistence and matching",
+      "separate Arrangement records and idempotent proposal/acceptance",
+      "paused-listing guards and audit attribution"
+    ]
+  },
+  "validation": {
+    "nodeTests": { "passed": 34, "failed": 0, "status": "PASS" },
+    "typecheck": "PASS",
+    "productionBuild": "PASS",
+    "browserDesktop": "PASS_1440x1000",
+    "browserMobile": "PASS_390x844_NO_HORIZONTAL_OVERFLOW",
+    "browserMarkers": ["Premium Space Right Next Door", "STOWIE", "host journey"],
+    "pageErrors": [],
+    "disposableTestEnvironment": true
+  },
+  "protectedPreview": {
+    "deploymentId": "dpl_7xpwfaBZtpoiNdoC7C8org1gb7hj",
+    "url": "https://neostorage-staging-6y1wt6ed8-walberts-dev-projects.vercel.app",
+    "alias": "https://neostorage-staging-git-recovery-ap-76227b-walberts-dev-projects.vercel.app",
+    "state": "READY",
+    "verifiedCommit": "b0025109fa7e6b0590863a8cc1da94dfa82c89b2",
+    "protectedFetch": "PASS_HTTP_200_HTML_MARKERS_VERIFIED",
+    "publicRouteOrDnsChange": false
+  },
+  "preservation": {
+    "originalWorktreeUntouched": true,
+    "publicComingSoonPreserved": true,
+    "megaReconciliationRecord": "WALBERTS VENTURES HQ/02_VENTURES/NeoStorage/02_WORKING/REFERENCE/05-RECOVERED-CODEX-WORKTREE-2026-12-15/RECONCILIATION-RECORD-2026-12-15.json",
+    "secretsRecorded": false
+  },
+  "remainingGates": [
+    "hosted /api/v1 backend boundary and persistent production-safe data store",
+    "full STOWIE provider, memory, secure-upload and authorized-tool implementation",
+    "hosted buyer/supplier acceptance against the protected backend"
+  ]
+}
