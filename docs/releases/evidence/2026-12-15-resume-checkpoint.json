@@ -82,10 +82,12 @@
     "tokenInspected": false
   },
   "ownerAuthorizedGoogleCredentials": {
-    "gmail": "created_and_authorized; binding_pending_opaque_id",
-    "calendar": "created_and_authorized; binding_pending_opaque_id",
-    "mcpMutationResult": "blocked_by_required_credential_id",
-    "temporaryProbesArchived": true
+    "gmail": "created_and_authorized; node_binding_verified",
+    "calendar": "created_and_authorized; event_and_freebusy_binding_verified",
+    "mcpMutationResult": "freebusy_binding_completed_after_reading_persisted_event_binding",
+    "temporaryProbesArchived": true,
+    "calendarId": "pending_owner_confirmation",
+    "timezone": "pending_owner_confirmation"
   },
   "protectedPreviews": {
     "neobotix": {
