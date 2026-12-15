@@ -1,0 +1,99 @@
+{
+  "baselineId": "NEOSTORAGE-MASTER-2026-12-15",
+  "status": "RECOVERED_SPLIT_BASELINE_WITH_EXPLICIT_GAPS",
+  "repository": "walberts-dev/neostorage-staging",
+  "referencePack": {
+    "sourceRoot": "C:\\MEGA-DRIVE\\BUSINESS\\WALBERTS VENTURES HQ\\02_VENTURES\\NeoStorage\\02_WORKING\\REFERENCE",
+    "verifiedCopiedAt": "2026-11-03T20:07:02",
+    "files": [
+      {
+        "path": "START-HERE.md",
+        "sha256": "2BECB0C30B029E375FDD060097911EF2D7B61C12177975EEED420BEBC47B20E2",
+        "role": "filing and source-preservation rules"
+      },
+      {
+        "path": "02-SOURCES/NSOS-Recovered-Requirements-v1.1.md",
+        "sha256": "674D8F04EBC5AEF3DD11679C5810C611348F9E7CAB1E6FF76B4773A7A21B5F1E",
+        "role": "reconciled requirements and acceptance mapping"
+      },
+      {
+        "path": "02-SOURCES/NSOS-Source-Recovery-Audit-2026-10-13.md",
+        "sha256": "F16B575584D7E203B58EF1CD8846201342FBE47C3D3D1D9404E2E6E359756AD0",
+        "role": "original conversation and screen/source recovery audit"
+      },
+      {
+        "path": "02-SOURCES/Recovered-Strategy-Brief-from-CLAUDE.md",
+        "sha256": "E7C47B97B602AC8741234097E56AD6FD1593300C1E1AA6A57D160C7D3B01EC00",
+        "role": "approved product and premium UI direction"
+      },
+      {
+        "path": "04-RELEASES/NSOS-Code-Audit-and-Journey-Validation-2026-10-13.md",
+        "sha256": "8A24D9C6A1A8C053A781CFCF72AB939414D97E5E758435A2D7CC1FBCB260713B",
+        "role": "implementation and journey validation evidence"
+      }
+    ]
+  },
+  "fiveBlueprintAssets": [
+    {
+      "name": "NeoStorage Experience Book",
+      "status": "REFERENCED_RECOVERED_NOT_STANDALONE",
+      "evidence": "NSOS source-recovery audit records the Experience/UX source and screen inventory; the standalone July asset is not present in the verified 3 November MEGA pack."
+    },
+    {
+      "name": "NeoStorage Design System",
+      "status": "PARTIALLY_RECOVERED",
+      "evidence": "CLAUDE.md and the recovery audit recover premium dark-green/lime visual direction, Storage Journey Selector, cards, carousel, responsive and animation requirements; a standalone final Design System file was not found."
+    },
+    {
+      "name": "Marketplace Data Model",
+      "status": "REFERENCED_RECOVERED_NOT_STANDALONE",
+      "evidence": "Recovery records identify the later locked Volume 6 source and its authority over earlier numbering; the standalone document was not present in the verified MEGA pack or accessible local mirror."
+    },
+    {
+      "name": "Marketplace Ontology",
+      "status": "REFERENCED_RECOVERED_NOT_STANDALONE",
+      "evidence": "Recovery records identify the later locked Volume 5 ontology/taxonomy source; the standalone document was not present in the verified MEGA pack or accessible local mirror."
+    },
+    {
+      "name": "STOWIE Intelligence Framework",
+      "status": "CONTRACTS_RECOVERED_IMPLEMENTATION_NOT_LOCATED",
+      "evidence": "NSOS/NMOS records recover contextual STOWIE, discovery, matching, risk, memory, uncertainty and post-decision contracts; no executable STOWIE source, prompt pack, hook, model, avatar or animation was found."
+    }
+  ],
+  "implementationBaselines": {
+    "approvedVisual": {
+      "source": "Lovable project 7a0e1585-5b8e-4a68-95e5-1da1c1ab384f / main",
+      "commit": "8fa05e38c74346b0c21822c2bf6b15f492ed5e02",
+      "evidence": "Lovable edit history through 2026-07-07, Vercel deployment dpl_4KDATWFp57f5X9GJwuSmBqT2XCmD and recorded preview screenshot",
+      "visualMarkers": ["dark forest/charcoal gradients", "lime accent system", "premium hero", "responsive navigation", "storage/location search", "listing-card and carousel direction"]
+    },
+    "mostAdvancedFunctional": {
+      "branch": "build/year-end-mvp-20261020",
+      "commit": "a7e9b3e1036b3d99d54b167ca4672f014eadaa3a",
+      "ciRun": "39486883050",
+      "evidence": "guided requirement journey, seeker/host demo flow, local persistence, matching and NSOS CI checks",
+      "limitation": "localhost-only SQLite/API adapter; no hosted /api/v1 boundary; no full STOWIE implementation"
+    }
+  },
+  "historicalCodeSearch": {
+    "stowiePathHistory": "GitHub path queries for src/features/stowie and stowie returned zero commits",
+    "currentTrees": "Visual and functional trees contain no STOWIE implementation path; only generic UI avatar component and storage/landing components are present",
+    "framework": "TanStack Start, React, Tailwind, Motion, Radix, Vite are present in package manifests; their presence is not evidence that STOWIE was implemented",
+    "lovableDocuments": "No project images, documents, archives or code documents were returned outside the Git source tree",
+    "localSessionSearch": "No matching NeoStorage/STOWIE blueprint or July implementation records found in accessible archived sessions or local project sources",
+    "megaSearch": "NeoStorage reference folder contains the five verified reference files above; no historical STOWIE graphics, screenshots or source checkout was present"
+  },
+  "reconciliationDecision": {
+    "definitiveBaseline": "This manifest is the version-controlled provenance index; it does not claim missing standalone assets or executable STOWIE code were recovered.",
+    "preserved": ["approved visual source", "functional year-end source", "public ComingSoon branches", "protected preview branch", "MEGA reference pack", "existing archives and unrelated worktree changes"],
+    "blocked": ["visual/STOWIE merge", "frontend-dependent development", "hosted buyer/supplier acceptance"],
+    "safeNextStep": "Recover the five original July assets or obtain explicit founder approval to implement only the verified contracts; then create a preview-only reconciliation branch with visual shell and functional journey kept as separate routes."
+  },
+  "safety": {
+    "megaReadOnly": true,
+    "remoteProductionChanged": false,
+    "publicLaunch": false,
+    "secretsRecorded": false,
+    "existingWorkPreserved": true
+  }
+}
