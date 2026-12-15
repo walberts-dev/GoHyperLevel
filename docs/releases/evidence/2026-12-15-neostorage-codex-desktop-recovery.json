@@ -21,8 +21,9 @@
       "archivedSessionDirectory": "C:\\Users\\Walberts\\.codex\\archived_sessions",
       "historicalWindowMatches": "No active or archived session file dated 2026-10-21 through 2026-11-04 was located by the targeted NeoStorage/STOWIE search.",
       "activeReferences": [
-        "2026-12-04 retained session records reference the Codex NeoStorage workspace, STOWIE source files and implementation paths.",
-        "2026-12-15 retained session records reference the same project workspace and recovered source context."
+        "C:\\Users\\Walberts\\.codex\\sessions\\2026\\12\\04\\rollout-2026-12-04T15-05-02-01a24128-7e54-7ec3-a618-3389e378bc3b.jsonl references the Codex NeoStorage workspace, STOWIE source files and implementation paths.",
+        "C:\\Users\\Walberts\\.codex\\sessions\\2026\\12\\15\\rollout-2026-12-15T22-11-58-01a27b55-4712-7943-87e4-913aa0e23925.jsonl references the same project workspace and the five blueprint asset names.",
+        "C:\\Users\\Walberts\\.codex\\sessions\\2026\\12\\15\\rollout-2026-12-15T15-06-33-01a279cf-d57d-7881-bd3b-554f34edbf35.jsonl contains retained portfolio context but no recovered source patch was needed because the concrete worktree was found."
       ],
       "sessionRecordsModified": false
     },
