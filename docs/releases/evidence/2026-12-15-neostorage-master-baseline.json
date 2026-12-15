@@ -82,21 +82,46 @@
     "assetCount": 10,
     "totalBackedUpFiles": 36,
     "integrity": "PASS_ALL_36_SHA256_MATCH",
-    "implementationStatus": "Visual identity and UI compositions recovered; executable STOWIE implementation remains unlocated."
+    "implementationStatus": "Original visual identity and UI compositions recovered from D:; a separate Codex Desktop worktree also contains a concrete local STOWIE preview implementation, but it is dirty, uncommitted and not hosted."
+  },
+  "codexDesktopRecovery": {
+    "evidence": "docs/releases/evidence/2026-12-15-neostorage-codex-desktop-recovery.json",
+    "baselineId": "CODEX-DESKTOP-NSOS-20261021-WORKTREE",
+    "source": "C:\\Users\\Walberts\\.codex\\.chatgpt-projects\\g-p-6a34e1edb6d48191b23a0e82812fb0d5\\nsos-build",
+    "branch": "build/nsos-v1-enquiry-20261008",
+    "head": "b0eb76f986a084c4ec167cca3778f97b48dfdecc",
+    "workingTree": "DIRTY_UNCOMMITTED_RECOVERY_SOURCE",
+    "trackedModifiedFiles": 35,
+    "diffStat": "1904 insertions, 964 deletions",
+    "implementationStatus": "RECOVERED_LOCAL_VISUAL_AND_FUNCTIONAL_CANDIDATE",
+    "verifiedComponents": [
+      "src/components/landing/StowieHomepageIntro.tsx",
+      "src/components/storage/StowieIntro.tsx",
+      "src/components/landing/Hero.tsx",
+      "src/components/storage/StorageJourney.tsx",
+      "src/navy-glass.css",
+      "public/images/stowie/stowie-idle-transparent.png",
+      "public/images/stowie/stowie-speaking-transparent.png"
+    ],
+    "limits": [
+      "No full STOWIE AI provider, memory, secure upload, tool authorization or production integration is evidenced.",
+      "The worktree is not a clean release and has not been merged, pushed or deployed.",
+      "Founder visual acceptance remains required."
+    ]
   },
   "historicalCodeSearch": {
-    "stowiePathHistory": "GitHub path queries for src/features/stowie and stowie returned zero commits",
-    "currentTrees": "Visual and functional trees contain no STOWIE implementation path; only generic UI avatar component and storage/landing components are present",
+    "stowiePathHistory": "GitHub path queries for src/features/stowie returned zero commits, but the local Codex Desktop project workspace contains concrete STOWIE source under src/components/landing and src/components/storage.",
+    "currentTrees": "The recovered Codex workspace contains StowieHomepageIntro.tsx, StowieIntro.tsx, navy-glass.css, four STOWIE avatar assets and expanded StorageJourney integration; the committed remote trees remain separate and do not contain this dirty worktree state.",
     "framework": "TanStack Start, React, Tailwind, Motion, Radix, Vite are present in package manifests; their presence is not evidence that STOWIE was implemented",
     "lovableDocuments": "No project images, documents, archives or code documents were returned outside the Git source tree",
-    "localSessionSearch": "No matching NeoStorage/STOWIE blueprint or July implementation records found in accessible archived sessions or local project sources",
+    "localSessionSearch": "Archived session search returned no matching NeoStorage/STOWIE records. Active retained sessions reference the Codex workspace and concrete file names; the actual implementation evidence is the preserved project workspace and dated audit captures.",
     "megaSearch": "NeoStorage reference folder contains the five verified reference files above; no historical STOWIE graphics, screenshots or source checkout was present"
   },
   "reconciliationDecision": {
-    "definitiveBaseline": "This manifest is the version-controlled provenance index; it does not claim missing standalone assets or executable STOWIE code were recovered.",
+    "definitiveBaseline": "This manifest is the version-controlled provenance index. It now records the separate Codex Desktop dirty worktree as the most advanced recovered local visual-plus-functional candidate, while keeping approved visual, committed functional, hosted preview and original D:/MEGA asset provenance separate.",
     "preserved": ["approved visual source", "functional year-end source", "public ComingSoon branches", "protected preview branch", "MEGA reference pack", "existing archives and unrelated worktree changes"],
-    "blocked": ["visual/STOWIE merge", "frontend-dependent development", "hosted buyer/supplier acceptance"],
-    "safeNextStep": "Recover the five original July assets or obtain explicit founder approval to implement only the verified contracts; then create a preview-only reconciliation branch with visual shell and functional journey kept as separate routes."
+    "blocked": ["founder visual acceptance", "clean reconciliation of dirty Codex worktree", "full STOWIE AI/provider/memory/tool implementation", "hosted buyer/supplier acceptance"],
+    "safeNextStep": "Founder reviews the recovered dated captures and local worktree candidate; after acceptance, create a clean preview-only reconciliation branch from the preserved worktree without altering the public ComingSoon route or production services."
   },
   "safety": {
     "megaReadOnly": true,

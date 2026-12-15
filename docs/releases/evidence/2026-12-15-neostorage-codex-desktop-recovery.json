@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-15",
+  "scope": "Read-only recovery of NeoStorage implementation work from Codex Desktop project stores, active and archived session records, historical worktrees and STOWIE source locations",
+  "priorityWindow": "2026-10-21 through 2026-11-04",
+  "sources": {
+    "codexProjectWorkspace": {
+      "path": "C:\\Users\\Walberts\\.codex\\.chatgpt-projects\\g-p-6a34e1edb6d48191b23a0e82812fb0d5\\nsos-build",
+      "gitBranch": "build/nsos-v1-enquiry-20261008",
+      "gitHead": "b0eb76f986a084c4ec167cca3778f97b48dfdecc",
+      "gitHeadDate": "2026-10-08T14:56:51+02:00",
+      "workingTreeState": "DIRTY_UNCOMMITTED_RECOVERY_SOURCE",
+      "trackedModifiedFiles": 35,
+      "trackedDiffStat": "1904 insertions, 964 deletions",
+      "untrackedImplementationAndAssetTreesPresent": true,
+      "recoveryEvidence": "Concrete source files, generated public assets and dated visual captures are present; this is implementation evidence, not a requirements-only record.",
+      "preserved": true,
+      "modified": false
+    },
+    "codexSessions": {
+      "activeSessionDirectory": "C:\\Users\\Walberts\\.codex\\sessions",
+      "archivedSessionDirectory": "C:\\Users\\Walberts\\.codex\\archived_sessions",
+      "historicalWindowMatches": "No active or archived session file dated 2026-10-21 through 2026-11-04 was located by the targeted NeoStorage/STOWIE search.",
+      "activeReferences": [
+        "2026-12-04 retained session records reference the Codex NeoStorage workspace, STOWIE source files and implementation paths.",
+        "2026-12-15 retained session records reference the same project workspace and recovered source context."
+      ],
+      "sessionRecordsModified": false
+    },
+    "historicalDirectories": {
+      "authoritativeLocalCheckout": "Not found outside the Codex project workspace.",
+      "documentsNeoStorage": "C:\\Users\\Walberts\\Documents\\1.Business\\NeoStorage\\CLAUDE.md only; no application checkout or Git metadata.",
+      "stowieSource": "D:\\My_COMPANIES\\HWA TRUST\\WALBERTS VENTURES\\06. NEOSTORAGE\\Stowie AI",
+      "stowieSourceCode": false,
+      "stowieSpecifications": false
+    }
+  },
+  "recoveredImplementation": {
+    "baselineId": "CODEX-DESKTOP-NSOS-20261021-WORKTREE",
+    "status": "RECOVERED_LOCAL_IMPLEMENTATION_NOT_HOSTED",
+    "implementationDateEvidence": {
+      "stowieHomepageIntroMtime": "2026-10-21T15:52:32.3673055+02:00",
+      "storageJourneyMtime": "2026-10-21T16:16:09.5868251+02:00",
+      "navyGlassCssMtime": "2026-10-21T15:59:11.6290157+02:00",
+      "transparentSpeakingAssetMtime": "2026-10-21T15:50:49+02:00"
+    },
+    "sourceFiles": [
+      {
+        "path": "src/components/landing/StowieHomepageIntro.tsx",
+        "role": "implemented STOWIE homepage preview",
+        "sha256": "5F08BB6985EA8C7EBA9FB1EE2D5ABCCF3CCF6F94E3B071E6335896E7749F4499"
+      },
+      {
+        "path": "src/components/storage/StowieIntro.tsx",
+        "role": "implemented contextual storage-journey STOWIE fallback",
+        "sha256": "97C6AD2A5B5ADC9B0BBB3AAC4B6B8F54C40070E7BC36F673748FF31E1328C4C2"
+      },
+      {
+        "path": "src/components/landing/Hero.tsx",
+        "role": "homepage composition binding slideshow, journey selector and STOWIE",
+        "sha256": "1938EA8BE602608E9D7122EB11FDF9410866377211E0A18C2AEAB1A616D3BDFB"
+      },
+      {
+        "path": "src/components/storage/StorageJourney.tsx",
+        "role": "expanded seeker/host journey with account, arrangements, confirmation and STOWIE guidance",
+        "sha256": "CED0DA4C9CBD762043084CF6B53C571D375E7E377869FF5D234BE4B5D69BECAB"
+      },
+      {
+        "path": "src/navy-glass.css",
+        "role": "navy-glass visual system, responsive STOWIE window and reduced-motion rules",
+        "sha256": "CB47853D87755E81B4DCE5ACAA78C632281908744A571E6E2BD910D0EF11C073"
+      }
+    ],
+    "implementedBehaviors": [
+      "STOWIE floating launcher and expanded dialog",
+      "Idle and speaking avatar pose switching with voice-bar animation",
+      "Drag, minimise, close and mobile responsive behavior",
+      "Synthetic local preview replies for storage, listing, security and pricing questions",
+      "Attachment selection UI with removable filenames; no secure upload or external transfer",
+      "Intent animation between find and list with reduced-motion handling",
+      "Homepage integration with premium slideshow, journey selector and marketplace sections",
+      "Expanded StorageJourney account, seeker/host, arrangement, confirmation and contextual guidance paths",
+      "Premium navy/blue/lime visual system with responsive cards and marketplace presentation"
+    ],
+    "securityAndScopeLimits": [
+      "The STOWIE preview is local and synthetic; it is not evidence of an AI provider, memory, secure uploads or production tool permissions.",
+      "The NSOS checklist explicitly keeps full STOWIE conversation, permitted tools and memory unfinished.",
+      "No production route, deployment, DNS, public launch or live data was changed."
+    ]
+  },
+  "visualEvidence": {
+    "captures": [
+      "audit/STOWIE-locked-desktop-20261021.png",
+      "audit/STOWIE-reference-aligned-20261021.png",
+      "audit/STOWIE-compact-expanded-20261021.png",
+      "audit/STOWIE-transparent-expanded-20261021.png",
+      "audit/STOWIE-live-avatar-preview-20261021.png",
+      "audit/STOWIE-chatgpt-composer-20261021.png"
+    ],
+    "acceptanceStatus": "FOUNDER_VISUAL_REVIEW_REQUIRED",
+    "observedMarkers": [
+      "NeoStorage navy/glass surface and lime accent system",
+      "Premium responsive navigation and storage category cards",
+      "Distinctive female-presenting STOWIE avatar with idle/speaking treatment",
+      "Floating assistant window with storage-specific greeting, prompt input and attachment affordance"
+    ]
+  },
+  "reconciliation": {
+    "latestApprovedVisualSource": "Lovable/main 8fa05e38c74346b0c21822c2bf6b15f492ed5e02 remains the approved visual reference line.",
+    "mostAdvancedFunctionalSource": "The Codex Desktop dirty worktree is more advanced than the committed October branch for visual/STOWIE and account/journey work, but it is not a clean versioned release.",
+    "relationshipToCommittedFunctionalBranch": "The recovered worktree is based on b0eb76f and contains substantial uncommitted and untracked changes; it must be preserved and reviewed before any merge or release branch update.",
+    "relationshipToHostedPreview": "The current protected preview is not proof of this recovered implementation; it remains a separate deployed state and has not been replaced.",
+    "masterBaselineDecision": "Record the Codex Desktop worktree as the recovered local visual-plus-functional candidate, keep Lovable visual reference and committed year-end functional branch as separate provenance lines, and require founder review before reconciliation or deployment."
+  },
+  "safety": {
+    "readOnlyInvestigation": true,
+    "originalSessionRecordsModified": false,
+    "historicalSourceFilesModified": false,
+    "productionChanged": false,
+    "remoteRepositoriesChanged": false,
+    "secretsRecorded": false,
+    "resetsDeletesPrunesOrReinstalls": false
+  }
+}
