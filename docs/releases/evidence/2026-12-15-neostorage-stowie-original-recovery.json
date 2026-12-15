@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-15",
+  "scope": "Original STOWIE AI asset recovery and preservation",
+  "sourceRoot": "D:\\My_COMPANIES\\HWA TRUST\\WALBERTS VENTURES\\06. NEOSTORAGE",
+  "stowieSource": "D:\\My_COMPANIES\\HWA TRUST\\WALBERTS VENTURES\\06. NEOSTORAGE\\Stowie AI",
+  "megaBackup": "C:\\MEGA-DRIVE\\BUSINESS\\WALBERTS VENTURES HQ\\02_VENTURES\\NeoStorage\\02_WORKING\\REFERENCE\\05-RECOVERED-STOWIE-2026-12-15",
+  "inventory": {
+    "stowieFiles": 10,
+    "parentArtworkFiles": 24,
+    "rootStowiePluginFiles": 2,
+    "totalBackedUpFiles": 36,
+    "totalBytes": 26640830,
+    "integrity": "PASS_ALL_36_SHA256_MATCH",
+    "sourceOriginalsModified": false,
+    "sourceCodeFilesFound": false,
+    "specificationFilesFound": false
+  },
+  "stowieAssets": [
+    {
+      "file": "Stowie AI/ChatGPT Image Oct 21, 2026, 03_24_11 AM.png",
+      "type": "transparent avatar pose",
+      "sha256": "5E253E1D5EC57397C57D007B99CA3B49B887320220753AE722877B40CB591DC7"
+    },
+    {
+      "file": "Stowie AI/ChatGPT Image Oct 21, 2026, 03_24_39 AM.png",
+      "type": "transparent avatar speaking pose",
+      "sha256": "7E1F270A20DD7E8245233335F6E2473870ABBF8A6CD3E2ED8C795D86644B6A02"
+    },
+    {
+      "file": "Stowie AI/gpt-image-2_A_professional_corporate_AI_Agent_avatar_icon_close-up_portrait._The_character_i-0.jpg",
+      "type": "alternate assistant/avatar concept artwork",
+      "sha256": "90149526B131D91686BABB4FC373A41F98040954FB086A733340CCF9A4219AF6"
+    },
+    {
+      "file": "Stowie AI/Stowie Chatbox1.png",
+      "type": "chatbox UI composition with avatar, greeting and storage prompt",
+      "sha256": "BD087DE9A1CD3A6B1ACBC8E10299D716297647E67B09777C94046B097610C0DE"
+    },
+    {
+      "file": "Stowie AI/Stowie Chatbox2.png",
+      "type": "compact chatbox UI composition with prompt input",
+      "sha256": "72BEDBFA26B9606B2133B0F33D05F33E26B0346BD20F8B27FB2C903C5DE6CE58"
+    },
+    {
+      "file": "Stowie AI/StowieAI.png",
+      "type": "wide STOWIE assistant interface/banner",
+      "sha256": "8AA143B18F7D9439EFE65C34EEE0FAC4A7E0E51F6C1CDB65BAA71EAA51908ABF"
+    },
+    {
+      "file": "Stowie AI/StowieAI.svg",
+      "type": "editable vector STOWIE assistant interface/banner",
+      "sha256": "AE806771A3A5AB606728125205AF1CE814D3AE20F1A5F683527C48C944F4FBAD"
+    },
+    {
+      "file": "Stowie AI/Stowie Chatbox1.svg",
+      "type": "editable vector chatbox composition",
+      "sha256": "27B9493C9932D76DEB8761E14B6965E04CDAFDA5A36EA5799F7102A303E0FA85"
+    },
+    {
+      "file": "Stowie AI/Stowie Chatbox2.svg",
+      "type": "editable vector compact chatbox composition",
+      "sha256": "1CDC690B35E74244ED0446A41BEF595EFB7D74F85ED64BFBCA71F1047F243B19"
+    },
+    {
+      "file": "Stowie AI/Stowie Chatbox.svg",
+      "type": "editable vector full-page/chatbox artwork",
+      "sha256": "203D8F1DD89C2899D15F15B511E0FFF9EECAD561B1975C9DC553DFB7BB9018EE"
+    }
+  ],
+  "visualEvidence": {
+    "recoveredIdentity": [
+      "Female-presenting blue-eyed AI assistant avatar",
+      "Dark navy/blue technical uniform with lime-green accent piping",
+      "Matching blue/lime NeoStorage assistant palette",
+      "Named STOWIE assistant with storage-discovery copy",
+      "Floating compact chatbox and wide banner treatments",
+      "Find/list storage conversational call-to-action"
+    ],
+    "founderReviewFiles": [
+      "Stowie AI/Stowie Chatbox1.png",
+      "Stowie AI/Stowie Chatbox2.png",
+      "Stowie AI/StowieAI.png",
+      "Stowie AI/ChatGPT Image Oct 21, 2026, 03_24_11 AM.png",
+      "Stowie AI/ChatGPT Image Oct 21, 2026, 03_24_39 AM.png"
+    ],
+    "animations": "No embedded SVG animation tags found; recovered assets are static poses/compositions suitable for a future Motion-based implementation."
+  },
+  "parentNeoStorageRecovery": {
+    "artworkBackedUp": true,
+    "artworkDestination": "05-RECOVERED-STOWIE-2026-12-15/NeoStorage Artwork/Artwork",
+    "additionalStowieFiles": ["StowieAI Plugin.png", "StowieAI Plugin.svg"],
+    "unrelatedFilesExcluded": ["Admin", "Partners", "WebPics"],
+    "sourceCodeOrSpecifications": "No source code or specification files were present in the D: parent tree; only visual/artwork and business-reference files were found."
+  },
+  "reconciliation": {
+    "approvedVisualBaseline": "Lovable/main 8fa05e38c74346b0c21822c2bf6b15f492ed5e02",
+    "functionalBaseline": "build/year-end-mvp-20261020 a7e9b3e1036b3d99d54b167ca4672f014eadaa3a",
+    "stowieBaseline": "Original visual identity and UI assets now recovered; executable implementation, prompts, hooks, services and models remain absent from this source location and require further source recovery or explicit implementation approval.",
+    "preservation": "Original D: files were not modified. Binary assets were backed up to MEGA and are not duplicated into Git history."
+  },
+  "safety": {
+    "sourceReadOnly": true,
+    "megaBackupScoped": true,
+    "productionChanged": false,
+    "publicLaunch": false,
+    "secretsRecorded": false
+  }
+}

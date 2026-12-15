@@ -56,8 +56,8 @@
     },
     {
       "name": "STOWIE Intelligence Framework",
-      "status": "CONTRACTS_RECOVERED_IMPLEMENTATION_NOT_LOCATED",
-      "evidence": "NSOS/NMOS records recover contextual STOWIE, discovery, matching, risk, memory, uncertainty and post-decision contracts; no executable STOWIE source, prompt pack, hook, model, avatar or animation was found."
+      "status": "VISUAL_ASSETS_RECOVERED_EXECUTABLE_IMPLEMENTATION_NOT_LOCATED",
+      "evidence": "NSOS/NMOS records recover contextual STOWIE, discovery, matching, risk, memory, uncertainty and post-decision contracts. Original avatar, chatbox and interface assets are now recovered from D: and backed up to MEGA; no executable STOWIE source, prompt pack, hook, service or model was found."
     }
   ],
   "implementationBaselines": {
@@ -74,6 +74,15 @@
       "evidence": "guided requirement journey, seeker/host demo flow, local persistence, matching and NSOS CI checks",
       "limitation": "localhost-only SQLite/API adapter; no hosted /api/v1 boundary; no full STOWIE implementation"
     }
+  },
+  "recoveredStowieAssets": {
+    "source": "D:\\My_COMPANIES\\HWA TRUST\\WALBERTS VENTURES\\06. NEOSTORAGE\\Stowie AI",
+    "megaBackup": "C:\\MEGA-DRIVE\\BUSINESS\\WALBERTS VENTURES HQ\\02_VENTURES\\NeoStorage\\02_WORKING\\REFERENCE\\05-RECOVERED-STOWIE-2026-12-15",
+    "assetManifest": "docs/recovery/STOWIE-ORIGINAL-ASSET-MANIFEST-2026-12-15.json",
+    "assetCount": 10,
+    "totalBackedUpFiles": 36,
+    "integrity": "PASS_ALL_36_SHA256_MATCH",
+    "implementationStatus": "Visual identity and UI compositions recovered; executable STOWIE implementation remains unlocated."
   },
   "historicalCodeSearch": {
     "stowiePathHistory": "GitHub path queries for src/features/stowie and stowie returned zero commits",
