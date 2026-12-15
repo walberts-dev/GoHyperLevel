@@ -1,0 +1,126 @@
+{
+  "schema": "holiday-readiness-v1",
+  "date": "2026-12-15",
+  "deadline": "2026-12-18T12:00:00+02:00",
+  "scope": "NTOS, HyperLevel, WVOS and existing marketplace repository reconciliation",
+  "ntos": {
+    "stage1Workflow": {
+      "id": "I6b8Gqrsw0Jpwe5e",
+      "active": true,
+      "publication": "published",
+      "versionId": "1ddccf13-a6c2-403c-8395-465630c12790",
+      "nodeCount": 26,
+      "webhook": "ntos-express-interest-v1",
+      "rawBody": true,
+      "hmacCredentialBound": true,
+      "baserowCredentialBound": true,
+      "guardsObserved": [
+        "liveWritesEnabled",
+        "serialExecutionConfirmed",
+        "synthetic-data rejection",
+        "application replay protection",
+        "exact-email duplicate-candidate protection"
+      ],
+      "auditAction": "read-only; no execution triggered"
+    },
+    "stage2Workflow": {
+      "id": "E2CgxIuiobOfzY4Z",
+      "active": false,
+      "publication": "not_published",
+      "nodeCount": 33
+    },
+    "assessmentFallback": {
+      "id": "3rGfYnKhIt1qcVoU",
+      "active": false,
+      "publication": "not_published",
+      "nodeCount": 3,
+      "externalSideEffects": false
+    },
+    "decision": "STAGE1_ELIGIBLE_FOR_APPROVED_ADVERTISING; FULL_NTOS_NO_GO",
+    "blockers": [
+      "NeoWorx email/sender and founder-recipient binding",
+      "NeoWorx Google Calendar credential and calendar-ID binding",
+      "one consolidated no-send acceptance",
+      "Stage 2 owner approval and publication decision"
+    ]
+  },
+  "hyperlevel": {
+    "candidate": "neoworx-hyperlevel:node2240-candidate-20261214",
+    "sourceCommit": "ff43232cb3a103a3ee54322ee5d5979cc8886d22",
+    "digest": "sha256:0597efac97590a9cba65016d6707f2818815ce6cb813d0bb870366ff35e80589",
+    "node": "v22.24.0",
+    "focusedRegression": "PASS: 7 suites, 111 tests",
+    "securityScans": "PASS: SBOMs and Trivy zero findings",
+    "broaderRegression": "PARTIAL; resource/provider waits prevented an accepted complete report",
+    "hostAttestation": "PENDING_OPERATOR_EXECUTION",
+    "productionDeployment": "NOT_PERFORMED",
+    "decision": "NO_GO"
+  },
+  "wvos": {
+    "source": "C:\\WVOS\\dashboard",
+    "revision": "0b77c903bfbff340da3a9a00697494c8a432e261",
+    "branch": "codex/wvos-holiday-mobile-20261215",
+    "localEndpoint": "http://127.0.0.1:4186",
+    "localHealth": "PASS",
+    "regression": "PASS: 64/64",
+    "mobileContract": "PASS: viewport, responsive markup, ARIA and CSS",
+    "mobileVisualBrowser": "PASS: signed Chrome desktop and iPhone 13 emulation",
+    "navigation": "PASS: Home, Ventures, Systems, AI and More",
+    "resolveWithAi": "PASS: sanitized packet generation and copy-only founder action",
+    "pwaManifest": "PASS: standalone manifest and preserved icons",
+    "externalRequestsDuringAcceptance": 0,
+    "browserHarness": "Playwright 1.66.0 with signed local Chrome; temporary package/browser directory outside the project",
+    "rollbackCopy": "C:\\WVOS\\rollback\\app.js.rollback-20261215-113859",
+    "sha256": {
+      "public/app.js": "65AE337D228635E510F52D976435030A378AF59DF07A386F9058B60D8567EDA5",
+      "public/styles.css": "A4D8C4EAB32862E73D6E9E435B072126CFF454A7118353E33852E71C4FF68A22",
+      "public/index.html": "D0CD3EE148CF5E4CE645A55EA475D2242A6B88FEBB1BD2E459ED470973CF2D6E",
+      "public/manifest.webmanifest": "28918A9AD5053E69C78F4E0AFA7FA115087E900227834C58062BFED38E391B80",
+      "server.mjs": "8FB073F153D50705D4F9A500E928807ADC49C3754D5AFF4F1D4260B19A965C10"
+    },
+    "hostedDeployment": "BLOCKED: target, auth/RBAC, persistence, secrets, backup/recovery and monitoring approval absent",
+    "sourceModified": true,
+    "pushed": false,
+    "deployed": false
+  },
+  "marketplaces": {
+    "neobotix": {
+      "path": "C:\\Users\\Walberts\\Documents\\ChatGPT\\NEOBOTIX.IO - Marketplace",
+      "repository": "walberts-dev/neobotix-marketplace",
+      "branch": "codex/functional-marketplace-mvp",
+      "head": "4acf71f3970c68e14b2c7e3a5c26020b8c8483a1",
+      "workingTree": "pre-existing deletions in public assets; preserved",
+      "tests": "PASS: 29/29",
+      "deployment": "existing SSO-protected preview verified; no new deployment created",
+      "previewUrl": "https://neobotix-marketplace-dhzulr4zo-walberts-dev-projects.vercel.app",
+      "previewCommit": "b0452dec0afe4ae593649beed7eea3aec3f58c8f",
+      "previewHttp": "PASS: 200; noindex"
+    },
+    "neostorage": {
+      "repository": "walberts-dev/neostorage-staging",
+      "visibility": "private",
+      "defaultBranch": "main",
+      "authoritativeReleaseBranch": "build/nmos-release-1.2-evidence-20261020",
+      "releaseHead": "b0eb76f986a084c4ec167cca3778f97b48dfdecc",
+      "status": "VERIFIED_REMOTE_ONLY",
+      "deployment": "existing SSO-protected release-branch preview verified; no new deployment created",
+      "previewUrl": "https://neostorage-staging-gky1g9r9r-walberts-dev-projects.vercel.app",
+      "previewCommit": "b0eb76f986a084c4ec167cca3778f97b48dfdecc",
+      "previewHttp": "PASS: 200",
+      "action": "use existing repository; no duplicate checkout or public deployment created"
+    }
+  },
+  "rackzar": {
+    "capacityAttestation": "BLOCKED_PRIVATE_KEY_UNLOCK",
+    "observed": "SSH agent unavailable in this execution context; explicit ed25519 identity requires private unlock",
+    "productionMutation": false,
+    "pending": "run the prepared read-only attestation from the already-unlocked owner PowerShell session"
+  },
+  "safety": {
+    "productionChanged": false,
+    "externalCommunicationsSent": false,
+    "stage2Activated": false,
+    "secretsRecorded": false,
+    "newAccountsOrPaidServices": false
+  }
+}

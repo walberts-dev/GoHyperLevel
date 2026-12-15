@@ -66,6 +66,24 @@
   "blockers": [
     "Private n8n credential creation and Google consent are not exposed through the available MCP surface.",
     "RackZar read-only attestation remains pending the existing SSH key unlock.",
-    "No protected hosted preview was created for NeoBotics or NeoStorage; no deployment approval or target credential is available."
-  ]
+    "Protected previews exist and are SSO-gated; no new deployment or public alias was created."
+  ],
+  "protectedPreviews": {
+    "neobotix": {
+      "projectId": "prj_CwjplwI52ACkSWo8DMXNWp8Nn2tY",
+      "deployment": "dpl_2qVwKdrYGqEeFFfQg27EDM5mqi6K",
+      "commit": "b0452dec0afe4ae593649beed7eea3aec3f58c8f",
+      "url": "https://neobotix-marketplace-dhzulr4zo-walberts-dev-projects.vercel.app",
+      "protection": "Vercel SSO enabled",
+      "externalCheck": "HTTP 200; x-robots-tag noindex; no public launch"
+    },
+    "neostorage": {
+      "projectId": "prj_sTYZASObwtfpkxgtlE1L8OOtuucn",
+      "deployment": "dpl_FkRSur3i8TQyRRbem2yBaCMsGx3w",
+      "commit": "b0eb76f986a084c4ec167cca3778f97b48dfdecc",
+      "url": "https://neostorage-staging-gky1g9r9r-walberts-dev-projects.vercel.app",
+      "protection": "Vercel SSO enabled",
+      "externalCheck": "HTTP 200; release-branch preview verified; no public launch"
+    }
+  }
 }
