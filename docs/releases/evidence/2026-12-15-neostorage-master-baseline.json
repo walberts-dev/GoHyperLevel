@@ -123,6 +123,23 @@
     "blocked": ["founder visual acceptance", "clean reconciliation of dirty Codex worktree", "full STOWIE AI/provider/memory/tool implementation", "hosted buyer/supplier acceptance"],
     "safeNextStep": "Founder reviews the recovered dated captures and local worktree candidate; after acceptance, create a clean preview-only reconciliation branch from the preserved worktree without altering the public ComingSoon route or production services."
   },
+  "preservationRecovery": {
+    "evidence": "docs/releases/evidence/2026-12-15-neostorage-recovery-preservation.json",
+    "snapshotRoot": "C:\\Users\\Walberts\\Documents\\ChatGPT\\NeoStorage-Recovery-20261215",
+    "megaMirror": "C:\\MEGA-DRIVE\\BUSINESS\\WALBERTS VENTURES HQ\\02_VENTURES\\NeoStorage\\02_WORKING\\REFERENCE\\05-RECOVERED-CODEX-WORKTREE-2026-12-15",
+    "manifestSha256": "D8503DB4B4EFDF97AC0EEC5E3ABFCBC73FB353BDF7F2942B181E1C29BC1BF7F2",
+    "fileComparison": "PASS_ZERO_MISMATCHES",
+    "sourceFilesHashed": 198,
+    "sourceBytesHashed": 10813533,
+    "recoveryBranch": "recovery/codex-desktop-20261215",
+    "recoveryCommit": "4fce594b3a0dd79d68d10a54ad0f4871eff4a551",
+    "remotePush": "PASS_PRIVATE_BRANCH",
+    "localPreview": "http://localhost:5173/",
+    "browserAcceptance": "PASS_DESKTOP_1440x1000_AND_MOBILE_390x844",
+    "founderAcceptance": "PENDING",
+    "reconciliation": "GATED_UNTIL_FOUNDER_ACCEPTANCE",
+    "publicDeployment": false
+  },
   "safety": {
     "megaReadOnly": true,
     "remoteProductionChanged": false,

@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-15",
+  "system": "NeoStorage / NSOS",
+  "status": "RECOVERY_PRESERVED_LOCAL_PREVIEW_READY_FOUNDER_REVIEW_PENDING",
+  "source": {
+    "originalWorktree": "C:\\Users\\Walberts\\.codex\\.chatgpt-projects\\g-p-6a34e1edb6d48191b23a0e82812fb0d5\\nsos-build",
+    "originalWorktreeModified": false,
+    "isolatedSnapshot": "C:\\Users\\Walberts\\Documents\\ChatGPT\\NeoStorage-Recovery-20261215",
+    "sourceFilesHashed": 198,
+    "sourceBytesHashed": 10813533,
+    "excludedFromSourceSnapshot": [
+      ".git",
+      "node_modules",
+      ".env.local",
+      ".output",
+      ".wrangler",
+      ".tanstack",
+      ".local"
+    ],
+    "secretReview": {
+      "status": "PASS",
+      "envLocalExcluded": true,
+      "privateKeyAndKnownTokenMarkersFound": false,
+      "gitDiffCheck": "PASS"
+    }
+  },
+  "snapshotVerification": {
+    "megaMirror": "C:\\MEGA-DRIVE\\BUSINESS\\WALBERTS VENTURES HQ\\02_VENTURES\\NeoStorage\\02_WORKING\\REFERENCE\\05-RECOVERED-CODEX-WORKTREE-2026-12-15",
+    "manifest": "RECOVERY-MANIFEST-2026-12-15.json",
+    "manifestSha256": "D8503DB4B4EFDF97AC0EEC5E3ABFCBC73FB353BDF7F2942B181E1C29BC1BF7F2",
+    "stagingManifestSha256": "D8503DB4B4EFDF97AC0EEC5E3ABFCBC73FB353BDF7F2942B181E1C29BC1BF7F2",
+    "megaManifestSha256": "D8503DB4B4EFDF97AC0EEC5E3ABFCBC73FB353BDF7F2942B181E1C29BC1BF7F2",
+    "fileComparison": "PASS_ZERO_MISMATCHES",
+    "historicalAssetsPreserved": true
+  },
+  "recoveryBranch": {
+    "repository": "walberts-dev/neostorage-staging",
+    "branch": "recovery/codex-desktop-20261215",
+    "commit": "4fce594b3a0dd79d68d10a54ad0f4871eff4a551",
+    "pushed": true,
+    "pullRequestOrMerge": "NOT_CREATED_OR_MERGED",
+    "publicDeployment": false,
+    "sourceCommitScope": "97 reviewed source/config/test/asset files; generated build output and .env.local excluded"
+  },
+  "validation": {
+    "unitAndIntegration": "PASS_33_OF_33",
+    "typecheck": "PASS",
+    "build": "PASS",
+    "localPreview": {
+      "url": "http://localhost:5173/",
+      "container": "neostorage-recovery-local",
+      "runtime": "existing node:22.24.0-bookworm-slim image",
+      "sourceMount": "isolated recovery branch only",
+      "http": "PASS_200"
+    },
+    "browserAcceptance": {
+      "desktop": "PASS_1440x1000",
+      "desktopChecks": ["premium heading", "five storage slides", "STOWIE visible", "host journey route"],
+      "mobile": "PASS_390x844",
+      "mobileChecks": ["no document horizontal overflow", "hero and journey cards render"],
+      "pageErrors": [],
+      "screenshots": {
+        "desktop": {
+          "path": "C:\\Users\\Walberts\\Documents\\ChatGPT\\NeoStorage-Recovery-Branch-20261215\\visual-evidence-20261215\\neostorage-desktop.png",
+          "sha256": "081F18AF7C5A31CBDE7A78E1281CC39B4DDDFF5A8661D68A5D032275E8C7BA5D"
+        },
+        "mobile": {
+          "path": "C:\\Users\\Walberts\\Documents\\ChatGPT\\NeoStorage-Recovery-Branch-20261215\\visual-evidence-20261215\\neostorage-mobile.png",
+          "sha256": "FDCEE1091F3E1E60BDFD2B4D3BF18B16A611BFC3678D05F81658ADA654C4E186"
+        }
+      }
+    }
+  },
+  "reconciliation": {
+    "founderVisualAcceptance": "PENDING",
+    "reconcileWithMostAdvancedFunctionalBranch": "GATED_UNTIL_FOUNDER_ACCEPTANCE",
+    "publicComingSoonPreserved": true,
+    "fullStowieProviderMemorySecureUploadAndProductionTools": "NOT_IMPLEMENTED_IN_RECOVERED_LOCAL_PREVIEW",
+    "protectedPreview": "UNCHANGED"
+  },
+  "deadlines": {
+    "protectedMobilePreviewTarget": "2026-12-18",
+    "functionalMvpTarget": "2027-01-12"
+  },
+  "safety": {
+    "productionChanged": false,
+    "dnsChanged": false,
+    "publicDeployment": false,
+    "originalWorktreeChanged": false,
+    "credentialsRecorded": false,
+    "unrelatedResourcesModified": false
+  }
+}
