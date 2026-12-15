@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-15",
+  "scope": "NeoStorage visual and STOWIE recovery investigation",
+  "repository": "walberts-dev/neostorage-staging",
+  "access": "read-only except previously authorised protected-preview branch/deployment",
+  "visualBaseline": {
+    "status": "RECOVERED",
+    "source": "NeoStorage Lovable project",
+    "projectId": "7a0e1585-5b8e-4a68-95e5-1da1c1ab384f",
+    "commit": "8fa05e38c74346b0c21822c2bf6b15f492ed5e02",
+    "branch": "main",
+    "latestLovableEdit": "2026-07-07T17:30:10Z",
+    "vercelDeployment": {
+      "deploymentId": "dpl_4KDATWFp57f5X9GJwuSmBqT2XCmD",
+      "commit": "8fa05e38c74346b0c21822c2bf6b15f492ed5e02",
+      "target": "production deployment record; not promoted or changed in this investigation"
+    },
+    "approvedVisualEvidence": {
+      "lovableScreenshot": "https://screenshot2.lovable.dev/9ebe98b2-0ba4-4019-8fd4-71b4f6090609/id-preview-8fa05e38--7a0e1585-5b8e-4a68-95e5-1da1c1ab384f.lovable.app-1783445444679.png",
+      "observed": [
+        "Premium dark forest/charcoal full-bleed hero",
+        "Lime NeoStorage wordmark and accent system",
+        "Responsive navigation with marketplace, categories, how-it-works and waitlist actions",
+        "Large two-tone hero headline, location/storage search bar and primary/secondary CTAs",
+        "Premium visual hierarchy, gradients and atmospheric background treatment"
+      ]
+    },
+    "historicalVisualEdits": [
+      {"commit": "aba298c0332b26ad223f5a3198855e3420018a7a", "message": "Redesigned dark UI with lime accent"},
+      {"commit": "97f69bab325c5d941de826f27288aa9a076f74d1", "message": "Polished NeoStorage UI v2"},
+      {"commit": "95607b83534a710f5e60bf4a8a12b4e6455a674d", "message": "Brightened images and fixed UI"},
+      {"commit": "26e1e66206f5ef5fc0fa695adaa2717af77fd1f0", "message": "Updated search field styling"},
+      {"commit": "3701ba1e14b2c578465104b952f7fbcc11112a92", "message": "Reduced hero headline size"},
+      {"commit": "8fa05e38c74346b0c21822c2bf6b15f492ed5e02", "message": "Replaced green outline cards"}
+    ],
+    "designRecord": "C:\\Users\\Walberts\\Documents\\1.Business\\NeoStorage\\CLAUDE.md",
+    "designRecordRequirements": [
+      "Premium, modern, clean, professional, AI-first, high-end marketplace",
+      "Dark green and charcoal gradients with lime accents",
+      "Flowing transitions, modern cards, premium animations and strong hierarchy",
+      "Bright relevant imagery and animated responsive listing carousel",
+      "Mobile-first and desktop-responsive experience"
+    ]
+  },
+  "functionalBaseline": {
+    "status": "RECOVERED_SEPARATELY",
+    "branch": "build/year-end-mvp-20261020",
+    "commit": "a7e9b3e1036b3d99d54b167ca4672f014eadaa3a",
+    "ciRun": "39486883050",
+    "relationship": "three commits ahead of b0eb76f986a084c4ec167cca3778f97b48dfdecc; inherits the visual line but exposes StorageJourney via the preview-only route change",
+    "capabilities": [
+      "Guided six-step seeker requirement journey",
+      "Host listing and enquiry journey",
+      "Search, inbox and conversation panels",
+      "Local durable persistence, replay-safe journey API and NSOS checks"
+    ],
+    "knownLimitation": "The local API is explicitly a localhost:4311 development adapter; hosted /api/v1 session and listings endpoints are absent."
+  },
+  "currentPreviewDiscrepancy": {
+    "branch": "codex/neostorage-protected-preview-20261215",
+    "commit": "f856486995ea111661a8466241f3a5e4258e4b02",
+    "deploymentId": "dpl_F1ddmQpBA6KgnVsrZ2EUF9WF8oQd",
+    "url": "https://neostorage-staging-pkwnl6xzu-walberts-dev-projects.vercel.app",
+    "root": "The approved visual landing page is present and HTTP 200.",
+    "marketplace": "The preview route intentionally renders plain StorageJourney SSR with 'Local development journey', 'I Need Storage' and 'I Have Storage' rather than the approved visual marketplace shell.",
+    "founderAcceptanceImpact": "The current /marketplace preview is not valid visual evidence for the approved NeoStorage UI; the visual failure is a route/rendering mismatch, not proof that the visual baseline was absent.",
+    "noFrontendChangeInThisInvestigation": true
+  },
+  "stowieRecovery": {
+    "status": "SPECIFICATION_RECOVERED_IMPLEMENTATION_NOT_LOCATED",
+    "authoritativeSources": [
+      "NSOS V1 — MASTER BUILD SPECIFICATION, Drive document 12KDdYdgrs-2GCfslxtwGRcqxhk5Qzbax7_fF1lrlAwk",
+      "NMOS-FOUNDATION-SPECIFICATION.txt, Drive file 1iHWOgYmYAYBd8YEDFLdFGPbeXMmU0klT",
+      "NSOS-Source-Recovery-Audit-2026-10-13.md, Drive file 1WJXdqiCyvxl7Reux90Ph8sn_TAe9fN-Q",
+      "Recovered-NSOS-Requirements.md, Drive file 12w2s47p7Y4jZnPkG1pXsPZckUT2IT5Od",
+      "NMOS-Master-Architecture-v1.1.md, Drive file 1a2keuRLa0V9q5kCSCOAIcCD1CPhX-l_0"
+    ],
+    "recoveredContracts": [
+      "STOWIE is the NeoStorage intelligence layer with Public, Seeker, Host and Operational contextual manifestations.",
+      "STOWIE explains, guides, clarifies, interprets, assists and recommends within authorised boundaries; it must not be the only way to operate the marketplace.",
+      "Storage discovery, matching, evaluation, host/listing workflows, safety/risk intervention and post-decision arrangements are contextual STOWIE surfaces.",
+      "Memory boundaries, uncertainty, permission checks, no private-data leakage and human/escalation controls are mandatory.",
+      "The recovered audit identifies screens 022, 056, 059, 061 and 065 as STOWIE/discovery/matching/safety/context surfaces."
+    ],
+    "searchedSources": {
+      "githubBranchesAndHistory": "No STOWIE-named files, commit messages or branch artifacts found in the accessible repository history; current year-end tree contains only the deterministic/local storage implementation.",
+      "lovableHistory": "All accessible edits and source snapshots through 8fa05e3 inspected; no STOWIE implementation, avatar, animation or assistant asset found.",
+      "megaNeoStorage": "Read-only inventory completed; folder contains specifications, recovery audits and release notes only, with no STOWIE-named graphics, screenshots or implementation checkout.",
+      "localSources": "No NeoStorage checkout, stash or local STOWIE asset directory found; only CLAUDE.md and reference records are present.",
+      "weweb": "No connected WeWeb project or plugin was available for inspection."
+    },
+    "preservationRule": "Do not invent or replace STOWIE visual identity, avatar, animations, conversational workflows or intelligence rules. Require source/artifact recovery or explicit founder approval before implementation."
+  },
+  "safety": {
+    "remoteSourceMutation": false,
+    "publicLaunch": false,
+    "productionDeployment": false,
+    "existingDataChanged": false,
+    "secretsRecorded": false,
+    "existingReposAndArchivesPreserved": true
+  },
+  "decision": {
+    "visualBaseline": "APPROVED_SOURCE_IDENTIFIED",
+    "functionalBaseline": "ADVANCED_SOURCE_IDENTIFIED",
+    "stowie": "AUTHORITATIVE_SPECIFICATION_IDENTIFIED; VISUAL/ASSET/IMPLEMENTATION ARTIFACT NOT YET LOCATED",
+    "frontendWork": "BLOCKED_PENDING_STOWIE_ARTIFACT_RECOVERY_AND_ROUTE_RECONCILIATION",
+    "nextSafeStep": "Create a preview-only reconciliation branch that preserves the approved visual marketplace shell and exposes the functional StorageJourney under a separate protected journey path; do not merge, promote or publish until visual evidence and STOWIE provenance are reviewed."
+  }
+}
