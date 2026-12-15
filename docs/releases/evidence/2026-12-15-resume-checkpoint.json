@@ -70,6 +70,17 @@
     "RackZar read-only attestation remains pending the existing SSH key unlock.",
     "Protected previews exist and are SSO-gated; no new deployment or public alias was created."
   ],
+  "dependencySeparation": {
+    "ntosRecruitment": ["Tally/HMAC", "Baserow", "deterministic assessment", "founder review", "NeoWorx Gmail", "NeoWorx Calendar"],
+    "clientAcquisition": ["HyperLevel CRM", "Google Sheets secondary sink"],
+    "clientSystemsGateNtos": false
+  },
+  "n8nRestProbe": {
+    "apiV1Credentials": 401,
+    "restCredentials": 401,
+    "bypassAttempted": false,
+    "tokenInspected": false
+  },
   "protectedPreviews": {
     "neobotix": {
       "projectId": "prj_CwjplwI52ACkSWo8DMXNWp8Nn2tY",
