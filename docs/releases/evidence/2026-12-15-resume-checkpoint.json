@@ -81,6 +81,12 @@
     "bypassAttempted": false,
     "tokenInspected": false
   },
+  "ownerAuthorizedGoogleCredentials": {
+    "gmail": "created_and_authorized; binding_pending_opaque_id",
+    "calendar": "created_and_authorized; binding_pending_opaque_id",
+    "mcpMutationResult": "blocked_by_required_credential_id",
+    "temporaryProbesArchived": true
+  },
   "protectedPreviews": {
     "neobotix": {
       "projectId": "prj_CwjplwI52ACkSWo8DMXNWp8Nn2tY",
