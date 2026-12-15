@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-15",
+  "scope": "NeoStorage implementation recovery and protected-preview audit",
+  "repository": "walberts-dev/neostorage-staging",
+  "access": "read-only",
+  "branches": {
+    "main": "8fa05e38c74346b0c21822c2bf6b15f492ed5e02",
+    "build/nmos-release-1.2-evidence-20261020": "b0eb76f986a084c4ec167cca3778f97b48dfdecc",
+    "build/nsos-v1-enquiry-20261008": "b0eb76f986a084c4ec167cca3778f97b48dfdecc",
+    "build/year-end-mvp-20261020": "a7e9b3e1036b3d99d54b167ca4672f014eadaa3a",
+    "v0/walberts-dev-d8b13a9a": "8fa05e38c74346b0c21822c2bf6b15f492ed5e02"
+  },
+  "recoveryFinding": {
+    "mostAdvancedFunctionalBranch": "build/year-end-mvp-20261020",
+    "commit": "a7e9b3e1036b3d99d54b167ca4672f014eadaa3a",
+    "relationshipToReleaseBranch": "three commits ahead of b0eb76f986a084c4ec167cca3778f97b48dfdecc",
+    "functionalEvidence": [
+      "Guided requirement journey: What, Where, When, Budget, Requirements and Review",
+      "Seeker and Host demo journeys with search, listing creation, enquiry and conversations",
+      "Requirement persistence, idempotent matching and saved-data restart recovery",
+      "NSOS CI workflow for journey tests, typecheck and build",
+      "Existing MCP storage routes and foundation/server persistence retained"
+    ],
+    "limitations": [
+      "Local development adapter only",
+      "Demo identities are not production authentication",
+      "No production identity, verified supply, payments, bookings, escrow or insurance",
+      "Full marketplace V1 acceptance is not established"
+    ]
+  },
+  "localRecovery": {
+    "documents1BusinessNeoStorage": "found; contains CLAUDE.md only; no Git checkout, uncommitted implementation or stash found",
+    "chatbotAndBuilderHistory": "Lovable project found and inspected read-only",
+    "lovableProjectId": "7a0e1585-5b8e-4a68-95e5-1da1c1ab384f",
+    "lovableLatestCommit": "8fa05e38c74346b0c21822c2bf6b15f492ed5e02",
+    "lovableLatestEdit": "2026-07-07 UI/MCP edits; no later accessible Lovable history",
+    "weweb": "No connected WeWeb plugin or accessible WeWeb project was found"
+  },
+  "previewAudit": {
+    "projectId": "prj_sTYZASObwtfpkxgtlE1L8OOtuucn",
+    "releasePreview": {
+      "deployment": "dpl_FkRSur3i8TQyRRbem2yBaCMsGx3w",
+      "commit": "b0eb76f986a084c4ec167cca3778f97b48dfdecc",
+      "protection": "Vercel SSO",
+      "http": 200,
+      "finding": "Root loads, but production /marketplace route contains ComingSoon and module ComingSoon-B_SJv3Ud.js"
+    },
+    "yearEndSource": {
+      "commit": "a7e9b3e1036b3d99d54b167ca4672f014eadaa3a",
+      "protection": "Vercel SSO on existing preview",
+      "finding": "The source route intentionally selects StorageJourney only in DEV and ComingSoon in a production build"
+    },
+    "conclusion": "The founder's outdated-UI observation is explained by the production route guard; matching remote/deployment commits did not prove the functional journey was rendered. No deployment or source mutation was performed."
+  },
+  "safety": {
+    "remoteWrites": false,
+    "previewDeployment": false,
+    "publicLaunch": false,
+    "productionTrafficChanged": false,
+    "secretsRecorded": false,
+    "existingReposAndDataPreserved": true
+  },
+  "nextGate": "Create a reviewable preview-only route/build change from a7e9b3e, validate the full buyer/supplier journey and mobile UX, then request protected-preview deployment approval; do not promote or publish."
+}
