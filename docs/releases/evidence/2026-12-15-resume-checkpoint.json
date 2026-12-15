@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-15",
+  "scope": "autonomous resume checkpoint",
+  "mcp": {
+    "n8n": {
+      "status": "PASS",
+      "workflowDiscovery": "PASS",
+      "existingGmailOrCalendarWorkflowsBeforeScaffold": 0,
+      "safeInactiveScaffolds": {
+        "gmail": "n7jHUSTVx2k7Mafy",
+        "calendar": "olea24wclrKTGAzZ"
+      },
+      "credentialCrudAvailable": false,
+      "stage1Workflow": {
+        "id": "I6b8Gqrsw0Jpwe5e",
+        "active": true,
+        "preserved": true
+      },
+      "stage2Workflow": {
+        "id": "E2CgxIuiobOfzY4Z",
+        "active": false,
+        "preserved": true
+      }
+    },
+    "baserow": {
+      "status": "PASS",
+      "databaseId": 523783,
+      "tables": {
+        "candidates": 1135267,
+        "applications": 1340503
+      },
+      "applicationsViews": [2799864, 2799865, 2799866, 2799867, 2799868]
+    }
+  },
+  "wvos": {
+    "branch": "codex/wvos-holiday-mobile-20261215",
+    "commit": "0b77c903bfbff340da3a9a00697494c8a432e261",
+    "pushed": false,
+    "deployed": false,
+    "tests": "64/64 PASS",
+    "browser": "desktop and iPhone 13 emulation PASS",
+    "rollbackCopy": "C:\\WVOS\\rollback\\app.js.rollback-20261215-113859"
+  },
+  "safety": {
+    "externalCommunications": "disabled",
+    "stage2": "inactive",
+    "productionDeployment": "not performed",
+    "secretsRecorded": false
+  },
+  "consolidatedSyntheticNoSendAcceptance": {
+    "status": "PASS",
+    "executions": {
+      "ntosDeterministicAssessment": "58",
+      "clientDeterministicQualification": "59",
+      "gmailDraft": "60",
+      "calendarDraft": "61"
+    },
+    "externalCommunications": 0,
+    "calendarEventsCreated": 0,
+    "databaseWrites": 0,
+    "humanSelectionDecision": null,
+    "idempotencyKeys": "present"
+  },
+  "blockers": [
+    "Private n8n credential creation and Google consent are not exposed through the available MCP surface.",
+    "RackZar read-only attestation remains pending the existing SSH key unlock.",
+    "No protected hosted preview was created for NeoBotics or NeoStorage; no deployment approval or target credential is available."
+  ]
+}
