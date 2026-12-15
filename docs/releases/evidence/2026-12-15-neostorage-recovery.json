@@ -19,7 +19,8 @@
       "Seeker and Host demo journeys with search, listing creation, enquiry and conversations",
       "Requirement persistence, idempotent matching and saved-data restart recovery",
       "NSOS CI workflow for journey tests, typecheck and build",
-      "Existing MCP storage routes and foundation/server persistence retained"
+      "Existing MCP storage routes and foundation/server persistence retained",
+      "GitHub Actions NSOS checks run 39486883050 completed successfully on the recovered head"
     ],
     "limitations": [
       "Local development adapter only",
