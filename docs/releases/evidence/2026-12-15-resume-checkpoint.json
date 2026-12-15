@@ -9,7 +9,8 @@
       "safeInactiveScaffolds": {
         "gmail": "n7jHUSTVx2k7Mafy",
         "calendar": "olea24wclrKTGAzZ",
-        "calendarFreeBusy": true
+        "calendarFreeBusy": true,
+        "sheets": "RAp5jEAxYRCyP3aq"
       },
       "credentialCrudAvailable": false,
       "stage1Workflow": {
@@ -55,7 +56,8 @@
       "clientDeterministicQualification": "59",
       "gmailDraft": "60",
       "calendarDraft": "62",
-      "calendarDraftPriorVersion": "61"
+      "calendarDraftPriorVersion": "61",
+      "sheetsDraft": "63"
     },
     "externalCommunications": 0,
     "calendarEventsCreated": 0,
